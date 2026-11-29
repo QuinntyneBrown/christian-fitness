@@ -179,6 +179,59 @@ public sealed class ContentImporterTests : IDisposable
             (await _db.Stories.OrderBy(s => s.Slug).ToListAsync(Token)).Select(s => (s.Slug!, s.Placement)));
     }
 
+    [Fact]
+    public async Task Given_a_Lead_story_already_published_When_a_featured_story_is_imported_Then_it_takes_the_Lead_and_the_other_joins_the_latest()
+    {
+        var sample = Sample.Set();
+        await ImportAsync(sample with { Stories = [sample.Stories[1]] });
+
+        await ImportAsync(sample with { Stories = [sample.Stories[1], sample.Stories[0] with { Placement = "lead", Featured = true }] });
+
+        var stories = await _db.Stories.OrderBy(s => s.Slug).ToListAsync(Token);
+        Assert.Equal([("first-story", StoryPlacement.Lead), ("second-story", StoryPlacement.Latest)], stories.Select(s => (s.Slug!, s.Placement)));
+        Assert.All(stories, s => Assert.Equal(StoryStatus.Published, s.Status));
+    }
+
+    [Fact]
+    public async Task Given_staff_gave_the_Lead_up_When_the_featured_story_is_imported_again_Then_it_does_not_take_the_Lead_again()
+    {
+        var sample = Sample.Set();
+        var content = sample with { Stories = [sample.Stories[0] with { Placement = "lead", Featured = true }] };
+        await ImportAsync(content);
+        (await _db.Stories.SingleAsync(Token)).GiveUpLead();
+        await _db.SaveChangesAsync(Token);
+
+        var report = await ImportAsync(content);
+
+        Assert.Equal((0, StoryPlacement.Latest), (report.Added, (await _db.Stories.SingleAsync(Token)).Placement));
+    }
+
+    [Fact]
+    public async Task Given_a_story_with_a_shipped_image_When_imported_Then_it_has_that_image_cropped_to_the_whole_of_it()
+    {
+        var sample = Sample.Set();
+
+        await ImportAsync(sample with { Stories = [sample.Stories[0] with { ImageKey = ContentSet.FeaturedImageKey }] });
+
+        var story = await _db.Stories.SingleAsync(Token);
+        Assert.Equal((ContentSet.FeaturedImageKey, new StoryCrop(0, 0, 2400, 1350)), (story.ImageKey, story.ImageCrop));
+    }
+
+    [Fact]
+    public async Task Given_a_featured_story_naming_an_image_the_release_does_not_carry_When_imported_Then_it_is_left_out_and_the_Lead_stays()
+    {
+        var sample = Sample.Set();
+        await ImportAsync(sample with { Stories = [sample.Stories[1]] });
+
+        var report = await ImportAsync(sample with
+        {
+            Stories = [sample.Stories[0] with { Placement = "lead", Featured = true, ImageKey = "00000000000000000000000000000000.jpg" }],
+        });
+
+        Assert.Equal([new ContentSkip("story:first", "image_invalid")], report.Skipped);
+        Assert.Equal(StoryPlacement.Lead, (await _db.Stories.SingleAsync(Token)).Placement);
+    }
+
     private static class Sample
     {
         public static ContentSet Set() => new(

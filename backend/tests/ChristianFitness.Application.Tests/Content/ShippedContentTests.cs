@@ -37,6 +37,15 @@ public sealed class ShippedContentTests : IDisposable
     }
 
     [Fact]
+    public void Given_the_shipped_content_Then_one_story_is_featured_as_the_newest_Lead_with_an_image_it_credits()
+    {
+        var featured = Assert.Single(_content.Stories, s => s.Featured);
+        Assert.Equal((_content.Stories[^1].Key, "lead", ContentSet.FeaturedImageKey), (featured.Key, featured.Placement, featured.ImageKey));
+        Assert.Contains("(https://creativecommons.org/licenses/by/2.0/)", featured.Text, StringComparison.Ordinal);
+        Assert.Contains("(https://commons.wikimedia.org/wiki/File:", featured.Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Given_the_shipped_content_Then_keys_slugs_and_story_sources_are_unique_and_every_source_is_https()
     {
         string[] keys =

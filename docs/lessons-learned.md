@@ -3915,4 +3915,6 @@ Requirements `L2-081` to `L2-085`; ADR 0119 to 0124. 100% of the journey.
 - "Break each rule alone" caught nothing untested in the importer, and proved it.
 - "Prove an absence by exact keys" meant every new field showed up in the key-list tests at once.
 - Running the full suite against the built apps (`CF_SERVE_BUILT=1`) passed all 1,052 specs.
-
+- The release job has none of the app's storage: ship a release's images inside the assembly
+  (ADR 0125). A second guard can hide a broken rule from its test (the slug check hid re-importing),
+  so break the exact rule the test is about.

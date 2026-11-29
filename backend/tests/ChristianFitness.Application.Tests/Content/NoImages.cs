@@ -1,11 +1,12 @@
 using ChristianFitness.Application.Abstractions;
+using ChristianFitness.Application.Content;
 
 namespace ChristianFitness.Application.Tests.Content;
 
-/// <summary>No shipped piece has an image, so nothing asks the store.</summary>
+/// <summary>A store with nothing uploaded: it knows only the image the release carries.</summary>
 internal sealed class NoImages : IImageStore
 {
-    public Task<bool> ExistsAsync(string key, CancellationToken cancellationToken) => Task.FromResult(false);
+    public Task<bool> ExistsAsync(string key, CancellationToken cancellationToken) => Task.FromResult(key == ContentSet.FeaturedImageKey);
 
     public Task SaveAsync(string key, ReadOnlyMemory<byte> content, CancellationToken cancellationToken) => throw new InvalidOperationException();
 

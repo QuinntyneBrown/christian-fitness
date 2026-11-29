@@ -32,7 +32,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddSingleton<IPasswordHasherService, IdentityPasswordHasher>();
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IRegistrationReader, DatabaseRegistrations>();
-        services.AddSingleton<IImageStore, FileSystemImageStore>();
+        services.AddImageStore();
         // Feedback screenshots, private to staff (ADR 0109).
         services.AddSingleton<IFeedbackScreenshotStore, FileSystemFeedbackScreenshotStore>();
         // Members' data archives, private to each member (ADR 0117).
@@ -72,4 +72,8 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<IAuthorizationHandler, StaffAreaAuthorizationHandler>();
         return services;
     }
+
+    /// <summary>Where event, story and profile images are kept (ADR 0025).</summary>
+    public static IServiceCollection AddImageStore(this IServiceCollection services) =>
+        services.AddSingleton<IImageStore, FileSystemImageStore>();
 }

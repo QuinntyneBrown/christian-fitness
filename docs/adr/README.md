@@ -125,3 +125,4 @@ from the platform's best practice needs one (AGENTS.md, "Prefer best practice").
 | [0122](0122-what-verified-means-for-imported-listings.md) | For an imported listing Verified means only that public sources confirm it exists. |
 | [0123](0123-cf-team-is-the-only-starting-byline.md) | CF Team is the only starting byline; the four mock bylines are removed once; shipped content has no images. |
 | [0124](0124-correct-the-terms-in-place.md) | The Terms' two sentences about checking professionals corrected in place, dated, with no new version or notice because no email may be sent; for the owner to confirm. |
+| [0125](0125-ship-the-featured-story-image-with-the-release.md) | A featured story takes the home page's Lead once, and its licensed image ships inside the release, served by the image store with nothing written to storage. |
