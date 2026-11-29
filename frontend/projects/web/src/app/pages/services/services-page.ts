@@ -30,6 +30,7 @@ import {
   type ServiceRowView,
   serviceRowViewOf,
   verifiedText,
+  sourcedNoteOf,
 } from '@cf/domain';
 import type { Subscription } from 'rxjs';
 import type {
@@ -114,6 +115,10 @@ export default class ServicesPage {
     const id = this.selected()?.directoryListingId ?? null;
     return id === null ? '' : directoryListingHref(id);
   });
+  /** What the selected card says when they were listed from their public page (journey 37). */
+  protected readonly source = computed(() =>
+    sourcedNoteOf(this.selected()?.sourceUrl, 'professional'),
+  );
   protected readonly rows = computed(() =>
     this.listings().map((listing) => serviceRowViewOf(listing, this.category())),
   );

@@ -157,7 +157,7 @@ test.describe('Admin app, the story preview', () => {
     await editor.open(REVIEW_STORY.id);
 
     await expect(editor.previewLink).toHaveAttribute('target', '_blank');
-    await expect(editor.previewLink).toHaveAttribute('rel', 'noopener');
+    await expect(editor.previewLink).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(editor.previewLink).toHaveAccessibleName('Preview (opens in a new tab)');
     const [tab] = await Promise.all([
       page.context().waitForEvent('page'),

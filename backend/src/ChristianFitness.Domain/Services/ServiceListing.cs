@@ -13,10 +13,32 @@ public sealed class ServiceListing
 
     public Guid Id { get; private set; }
 
-    /// <summary>The application staff approved to publish it.</summary>
-    public Guid ApplicationId { get; private set; }
+    /// <summary>The application staff approved to publish it, or none for one listed from a public page.</summary>
+    public Guid? ApplicationId { get; private set; }
 
-    public Guid MemberId { get; private set; }
+    /// <summary>The professional's member account, or none for one listed from a public page (L2-083; ADR 0121).</summary>
+    public Guid? MemberId { get; private set; }
+
+    /// <summary>The public page its facts came from, or none for an approved application.</summary>
+    public string? SourceUrl { get; private set; }
+
+    public const int SourceUrlMaxLength = 500;
+
+    /// <summary>
+    /// A professional listed from what they publish themselves (L2-083; ADR 0121). They did not
+    /// apply and have no account here, so their own link is how a member reaches them.
+    /// </summary>
+    public static ServiceListing FromPublicSource(
+        Guid id, string name, string role, ServiceCategory category, string credentials, string where, string price, string about,
+        string contactUrl, string sourceUrl, DateTimeOffset publishedAt)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sourceUrl);
+        var listing = new ServiceListing { Id = id, SourceUrl = sourceUrl.Trim(), PublishedAt = publishedAt };
+        listing.Update(name, role, category, where, price, credentials, about, contactUrl);
+        return listing.ContactUrl is null
+            ? throw new ArgumentException("A listing from a public page needs the professional's own link.", nameof(contactUrl))
+            : listing;
+    }
 
     public string Name { get; private set; } = string.Empty;
 

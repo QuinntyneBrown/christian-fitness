@@ -44,7 +44,7 @@ internal sealed class ListPickableEventsHandler(IAppDbContext db, TimeProvider t
     {
         var now = time.GetUtcNow();
         var events = await db.Events.AsNoTracking()
-            .Where(e => e.Status == EventStatus.Published && e.StartsAt > now)
+            .Where(e => e.Status == EventStatus.Published && e.StartsAt > now && e.SignUpUrl == null)
             .OrderBy(e => e.StartsAt)
             .ThenBy(e => e.Id)
             .Take(ListPickableEventsQuery.Limit)

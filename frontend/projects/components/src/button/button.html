@@ -4,7 +4,7 @@
     [attr.class]="classes()"
     [href]="link"
     [attr.target]="newTab() ? '_blank' : null"
-    [attr.rel]="newTab() ? 'noopener' : null"
+    [attr.rel]="newTab() ? 'noopener noreferrer' : null"
     ><ng-container [ngTemplateOutlet]="label"
   /></a>
 } @else {

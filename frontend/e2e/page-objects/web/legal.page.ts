@@ -23,6 +23,12 @@ export class LegalPage {
   get eventTerms() {
     return this.page.locator('#events');
   }
+  get directoryTerms() {
+    return this.page.locator('#directory');
+  }
+  get shortVersion() {
+    return this.page.locator('.legal__points');
+  }
   get collection() {
     return this.page.locator('#collect');
   }

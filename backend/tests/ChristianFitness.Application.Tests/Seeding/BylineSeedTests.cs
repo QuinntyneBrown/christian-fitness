@@ -9,7 +9,7 @@ using Microsoft.Extensions.Time.Testing;
 namespace ChristianFitness.Application.Tests.Seeding;
 
 /// <summary>
-/// L2-077 AC2 (ADR 0094): a new deployment's seed adds the five starting bylines once; running it
+/// L2-077 AC2 (ADR 0094, ADR 0123): a new deployment's seed adds the CF Team byline once; running it
 /// again adds nothing and changes no byline an Admin has edited or removed, even when every byline
 /// was removed.
 /// </summary>
@@ -19,22 +19,15 @@ public sealed class BylineSeedTests : IDisposable
     private readonly AppDbContext _db = new(new DbContextOptionsBuilder<AppDbContext>().UseInMemoryDatabase($"byline-seed-{Guid.NewGuid():N}").Options);
 
     [Fact]
-    public async Task Given_a_new_deployment_When_seed_runs_Then_it_adds_the_five_starting_bylines_with_their_bios()
+    public async Task Given_a_new_deployment_When_seed_runs_Then_it_adds_only_the_CF_Team_byline()
     {
         var changes = await Runner().RunAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(1, changes);
-        var bylines = await _db.Bylines.OrderBy(b => b.NameKey).ToListAsync(TestContext.Current.CancellationToken);
+        var byline = await _db.Bylines.SingleAsync(TestContext.Current.CancellationToken);
         Assert.Equal(
-            [
-                ("CF Team", "Notices and event news from the Christian Fitness team."),
-                ("Marcus Bell", "Personal trainer who writes beginner guides and profiles of our professionals."),
-                ("Naomi Clarke", "Writes about community, church sport and the people behind both."),
-                ("Pastor Ruth Adeyemi", "Pastor and writer on faith, rest and the body."),
-                ("Priya Raman", "Nutrition writer and meal-prep volunteer in Mississauga."),
-            ],
-            bylines.Select(b => (b.Name, b.Bio)));
-        Assert.All(bylines, b => Assert.Null(b.PhotoKey));
+            (BylineSeed.TeamBylineId, "CF Team", "Notices and event news from the Christian Fitness team.", (string?)null),
+            (byline.Id, byline.Name, byline.Bio, byline.PhotoKey));
     }
 
     [Fact]
@@ -45,23 +38,21 @@ public sealed class BylineSeedTests : IDisposable
         var changes = await Runner().RunAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(0, changes);
-        Assert.Equal(5, await _db.Bylines.CountAsync(TestContext.Current.CancellationToken));
+        Assert.Equal(1, await _db.Bylines.CountAsync(TestContext.Current.CancellationToken));
     }
 
     [Fact]
     public async Task Given_an_Admin_edited_a_starting_byline_When_seed_runs_again_Then_the_edit_stays()
     {
         await Runner().RunAsync(TestContext.Current.CancellationToken);
-        var naomi = await _db.Bylines.SingleAsync(b => b.Name == "Naomi Clarke", TestContext.Current.CancellationToken);
-        naomi.Describe("Naomi Clarke-Hughes", "Community writer.", null);
+        var team = await _db.Bylines.SingleAsync(TestContext.Current.CancellationToken);
+        team.Describe("CF Desk", "The desk.", null);
         await _db.SaveChangesAsync(TestContext.Current.CancellationToken);
 
         var changes = await Runner().RunAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(0, changes);
-        Assert.Equal(
-            ["CF Team", "Marcus Bell", "Naomi Clarke-Hughes", "Pastor Ruth Adeyemi", "Priya Raman"],
-            await _db.Bylines.OrderBy(b => b.NameKey).Select(b => b.Name).ToListAsync(TestContext.Current.CancellationToken));
+        Assert.Equal(["CF Desk"], await _db.Bylines.Select(b => b.Name).ToListAsync(TestContext.Current.CancellationToken));
     }
 
     // An Admin removed every byline: the audit trail remembers, so the seed never puts them back.
@@ -93,7 +84,7 @@ public sealed class BylineSeedTests : IDisposable
         var changes = await Runner().RunAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(1, changes);
-        Assert.Equal(5, await _db.Bylines.CountAsync(TestContext.Current.CancellationToken));
+        Assert.Equal(1, await _db.Bylines.CountAsync(TestContext.Current.CancellationToken));
     }
 
     public void Dispose() => _db.Dispose();

@@ -13,7 +13,7 @@ Toronto Area. It is delivered as two web apps:
 
 - **Web app (members):** find and register for events (runs, workouts, basketball,
   mobility, workshops, retreats), keep going together in event group chats and direct
-  messages, build a profile, and book vetted Christian professionals (trainers,
+  messages, build a profile, and book health and fitness professionals (trainers,
   dietitians, physiotherapists, counsellors).
 - **Admin web app (staff):** publish and manage events, review professionals'
   applications and listings, and moderate members.

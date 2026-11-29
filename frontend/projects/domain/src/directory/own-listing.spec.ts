@@ -26,6 +26,7 @@ const profile = (over: Partial<ListingProfileDto> = {}): ListingProfileDto => ({
   hosting: [],
   connections: [],
   serviceListingId: null,
+  sourceUrl: null,
   following: false,
   isOwner: true,
   owner: { contactEmail: 'eastside@example.org', pendingName: null, pendingKind: null },

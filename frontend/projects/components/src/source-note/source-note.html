@@ -1,0 +1,18 @@
+<div class="source-note">
+  @if (text()) {
+    <p class="source-note__text">{{ text() }}</p>
+  }
+  <p class="source-note__links">
+    @if (sourceHref(); as href) {
+      <cf-link variant="text" external [href]="href">Source: {{ sourceHost() }}</cf-link>
+    }
+    @if (correctionHref(); as href) {
+      <cf-link variant="text" [href]="href" (click)="follow($event)"
+        >Ask for a correction or removal</cf-link
+      >
+    }
+  </p>
+  @if (hint()) {
+    <p class="source-note__hint">{{ hint() }}</p>
+  }
+</div>

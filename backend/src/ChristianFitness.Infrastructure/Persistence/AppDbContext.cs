@@ -1,6 +1,7 @@
 using ChristianFitness.Application.Abstractions;
 using ChristianFitness.Domain.Events;
 using ChristianFitness.Domain.Audit;
+using ChristianFitness.Domain.Content;
 using ChristianFitness.Domain.Directory;
 using ChristianFitness.Domain.Members;
 using ChristianFitness.Domain.News;
@@ -35,6 +36,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<ProfessionalApplication> ProfessionalApplications => Set<ProfessionalApplication>();
 
     public DbSet<ServiceListing> ServiceListings => Set<ServiceListing>();
+
+    public DbSet<ImportedContent> ImportedContent => Set<ImportedContent>();
 
     public DbSet<Notification> Notifications => Set<Notification>();
 

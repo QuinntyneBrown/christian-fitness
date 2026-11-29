@@ -5,7 +5,7 @@ Toronto Area, delivered as two web apps:
 
 - **Web app** (members): find and register for events (runs, workouts, basketball, mobility,
   workshops, retreats), keep going together in event group chats and direct messages, build a
-  profile, and book Christian professionals the team has vetted (trainers, dietitians, physios,
+  profile, and find health and fitness professionals, approved applicants or listed from their public pages (trainers, dietitians, physios,
   counsellors).
 - **Admin web app** (staff): publish and manage events, approve or decline professionals'
   applications and manage their listings, and moderate members (Active, Flagged, Suspended).

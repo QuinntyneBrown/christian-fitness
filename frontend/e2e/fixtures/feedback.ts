@@ -10,6 +10,8 @@ export const ABOUT_LABELS: Record<string, string> = {
   'page:events': 'Events',
   'page:events/series/:id': 'Event series',
   'page:profile': 'Profile',
+  'page:services/:id': 'Professional',
+  'page:directory/:id': 'Listing',
   'page:stories/:slug': 'Story',
 };
 

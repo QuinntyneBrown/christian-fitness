@@ -489,7 +489,7 @@ s = screen("listing-editor", "dialog", "Listing editor", opens_from="admin-servi
            source="Derived: the Manage Services frame's \"Add listing\" and \"Edit\" buttons; same drawer as the event editor.")
 
 
-@s("default", "Add a vetted professional: name, role, category, where, rate, credentials, about and a vetting confirmation.")
+@s("default", "Add a professional: name, role, category, where, rate, credentials, about and a check confirmation.")
 def _():
     return listing_editor()
 

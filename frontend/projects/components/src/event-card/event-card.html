@@ -43,7 +43,11 @@
     </p>
     <div class="event-card__spacer"></div>
     <div class="event-card__foot">
-      <span class="event-card__going">{{ going() }} going</span>
+      @if (going() === undefined) {
+        <span class="event-card__organizer">Another organizer</span>
+      } @else {
+        <span class="event-card__going">{{ going() }} going</span>
+      }
       <span [attr.class]="end().scarce ? 'event-card__left' : 'event-card__price'">{{
         end().text
       }}</span>

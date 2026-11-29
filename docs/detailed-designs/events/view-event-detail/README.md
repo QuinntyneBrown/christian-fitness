@@ -96,3 +96,5 @@ The handler returns the event only when published and adds the member's registra
 Every event carries its host, and the page shows the "Hosted by" card under the registration panel. A session also carries its series; the page shows the series card with the next three dates and "View series" or "Join the series" (`L2-010` AC4–AC6).
 
 ![Sequence diagram: show the host and the series](diagrams/sequence-host-and-series.png)
+
+**Other organizers' events (journey 37; `L2-082`, ADR 0120).** `EventDetailDto`, the list rows and Home's cards carry `external: { signUpUrl, sourceUrl, price }`. When present, the screen shows the organizer's sign-up and source links and published price, and no places, attendee list, registration or chat.

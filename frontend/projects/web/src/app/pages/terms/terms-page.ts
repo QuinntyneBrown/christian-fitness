@@ -19,7 +19,7 @@ export default class TermsPage {
     'Christian Fitness is free to join. Some events and services may carry a fee. Any fee is paid to the host directly.',
     'Treat people the way you’d want to be treated at church. No harassment, spam or selling in group chats.',
     'Exercise has risks. Know your limits and talk to a doctor before starting something new.',
-    'Professionals in the directory are independent. We check them, but they are responsible for their own work.',
+    'Professionals in the directory and Services are independent and responsible for their own work. We reviewed the applications of those who applied; others we listed from their public pages without checking their credentials.',
     'We can remove content or accounts that break these terms, and you can leave whenever you like.',
   ];
   protected readonly sections = [
@@ -59,7 +59,8 @@ export default class TermsPage {
       id: 'directory',
       title: 'The directory and services',
       paragraphs: [
-        'Professionals listed here work independently. The team reviews applications before publishing a listing.',
+        'Professionals listed here work independently. The team reviews applications before publishing an applicant’s listing. We also list some professionals and organizations from what they publish themselves. They did not apply, we have not checked their credentials, and a listing is not an endorsement. For them, a Verified mark means only that public sources show they exist.',
+        'Corrected November 29, 2026 to describe listings made from public pages.',
         'Any agreement for services is between you and the provider.',
       ],
     },

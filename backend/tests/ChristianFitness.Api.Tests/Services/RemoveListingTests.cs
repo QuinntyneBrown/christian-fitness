@@ -37,7 +37,7 @@ public sealed class RemoveListingTests(RegisterForEventFactory factory) : IClass
         using var approved = await AdminEvents.SendAsync(staff, HttpMethod.Post, $"/api/admin/services/applications/{application}/approve", staffCookie);
         Assert.Equal(HttpStatusCode.OK, approved.StatusCode);
         var listing = (await approved.Content.ReadFromJsonAsync<JsonElement>(TestContext.Current.CancellationToken)).GetProperty("listingId").GetGuid();
-        var professional = await InDbAsync(db => db.ServiceListings.Where(l => l.Id == listing).Select(l => l.MemberId).SingleAsync(TestContext.Current.CancellationToken));
+        var professional = await InDbAsync(db => db.ServiceListings.Where(l => l.Id == listing).Select(l => l.MemberId!.Value).SingleAsync(TestContext.Current.CancellationToken));
         return (listing, professional, applicant, cookie);
     }
 

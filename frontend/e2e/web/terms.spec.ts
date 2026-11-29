@@ -32,3 +32,20 @@ for (const signedIn of [false, true]) {
     },
   );
 }
+
+// L2-067 AC8 with L2-083: the Terms claim no checking that did not happen.
+test('The Terms say listings made from public pages were not checked, and date the correction', async ({
+  page,
+}) => {
+  const legal = new LegalPage(page);
+  await legal.open('/terms');
+  await expect(legal.shortVersion).toContainText(
+    'others we listed from their public pages without checking their credentials',
+  );
+  await expect(legal.shortVersion).not.toContainText('We check them');
+  await expect(legal.directoryTerms).toContainText(
+    'They did not apply, we have not checked their credentials, and a listing is not an endorsement.',
+  );
+  await expect(legal.directoryTerms).toContainText('Corrected November 29, 2026');
+  await expect(legal.effective).toHaveText('Effective April 1, 2026');
+});

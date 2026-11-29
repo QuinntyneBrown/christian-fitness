@@ -111,6 +111,16 @@
             </div>
             <aside class="listing-profile-page__aside" aria-label="About this listing">
               <cf-description-list variant="spec" [items]="facts()" />
+              @if (source(); as from) {
+                <cf-source-note
+                  [text]="from.text"
+                  [sourceHref]="from.sourceHref"
+                  [sourceHost]="from.sourceHost"
+                  [correctionHref]="from.correctionHref"
+                  [hint]="from.hint"
+                  (navigate)="navigate($event)"
+                />
+              }
               @if (shown.servicesHref; as services) {
                 <p>
                   <cf-link variant="text" [href]="services" (click)="route($event, services)"

@@ -57,6 +57,8 @@ export * from './events/attendance-view';
 export * from './events/attendance-tracker';
 export * from './events/admin-event-row';
 export * from './events/event-card-view';
+export * from './events/external-event';
+export * from './sourced/sourced-note';
 export * from './events/attendee-label';
 export * from './events/event-detail-view';
 export * from './events/event-full';

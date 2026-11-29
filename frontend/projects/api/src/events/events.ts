@@ -35,6 +35,19 @@ export interface EventSummaryDto {
   imageKey: string | null;
   /** A session's series (By date, ADR 0093); null or absent for a standalone event and elsewhere. */
   series?: EventSeriesTagDto | null;
+  /** Another organizer's event (journey 37); null for one Christian Fitness runs. */
+  external: ExternalEventDto | null;
+}
+
+/**
+ * Where another organizer's event is signed up for and where its facts came from, with the price
+ * in their own words, or null when they publish none (journey 37). Both addresses are linked only
+ * when they are https.
+ */
+export interface ExternalEventDto {
+  signUpUrl: string;
+  sourceUrl: string;
+  price: string | null;
 }
 
 /** One page of the member list and the cursor that asks for the next, or none on the last. */

@@ -1,7 +1,9 @@
-import type { EventDetailDto } from '@cf/api';
+import type { EventDetailDto, ExternalEventDto } from '@cf/api';
+import { type WebsiteLink, websiteLinkOf } from '../directory/listing-profile-view';
 import { attendeeLabelOf } from './attendee-label';
 import { CATEGORY_LABELS, eventImageSrc, priceOf } from './event-card-view';
 import { EVENT_TIME_ZONE } from './event-when';
+import { externalPriceOf } from './external-event';
 
 /** What the event detail screen shows of an event, worded for the member (ADR 0031). */
 export interface EventDetailView {
@@ -32,6 +34,21 @@ export interface EventDetailView {
   attendees: string[];
   /** "Michael, Danielle and 140 others"; none when nobody is named, and then no stack shows. */
   attendeeLabel: string | null;
+  /**
+   * Another organizer's event (journey 37): then `price` is in their words and there are no spots,
+   * going count, attendees or registration. Null for one Christian Fitness runs.
+   */
+  external: ExternalEventView | null;
+}
+
+/** What the sign-up card says of another organizer's event. */
+export interface ExternalEventView {
+  organizedBy: string;
+  /** Whether they publish a price; without one the card says to see them, in smaller type. */
+  priced: boolean;
+  /** Where to sign up, or none when the address may not be linked. */
+  signUp: WebsiteLink | null;
+  source: WebsiteLink | null;
 }
 
 const PAY_NOTE =
@@ -54,7 +71,7 @@ export function eventDetailViewOf(event: EventDetailDto): EventDetailView {
     parts.formatToParts(new Date(event.startsAt)).map((part) => [part.type, part.value]),
   );
   const left = Math.max(event.capacity - event.going, 0);
-  return {
+  const view: EventDetailView = {
     imageSrc: eventImageSrc(event),
     type: CATEGORY_LABELS[event.category],
     heading: event.title,
@@ -71,5 +88,32 @@ export function eventDetailViewOf(event: EventDetailDto): EventDetailView {
     payNote: event.registration === 'reserved' ? PAY_NOTE : null,
     attendees: event.attendees,
     attendeeLabel: attendeeLabelOf(event.attendees, event.going),
+    external: null,
+  };
+  return event.external ? otherOrganizersView(view, event.external, event.host.name) : view;
+}
+
+/** The view with everything of ours taken out: their price, their sign-up and their source. */
+function otherOrganizersView(
+  view: EventDetailView,
+  external: ExternalEventDto,
+  organizer: string,
+): EventDetailView {
+  return {
+    ...view,
+    price: externalPriceOf(external),
+    spots: '',
+    going: '',
+    full: false,
+    registered: false,
+    payNote: null,
+    attendees: [],
+    attendeeLabel: null,
+    external: {
+      organizedBy: `Organized by ${organizer}. Christian Fitness doesn't run this event: sign up, pay and check the details with them.`,
+      priced: external.price !== null,
+      signUp: websiteLinkOf(external.signUpUrl),
+      source: websiteLinkOf(external.sourceUrl),
+    },
   };
 }

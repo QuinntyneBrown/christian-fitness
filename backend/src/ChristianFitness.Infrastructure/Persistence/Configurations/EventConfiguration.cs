@@ -23,6 +23,11 @@ internal sealed class EventConfiguration : IEntityTypeConfiguration<Event>
         builder.Property(e => e.Area).HasMaxLength(Event.AreaMaxLength).IsRequired();
         builder.Property(e => e.Summary).HasMaxLength(Event.SummaryMaxLength).IsRequired();
         builder.Property(e => e.ImageKey).HasMaxLength(Event.ImageKeyMaxLength);
+        // Where an imported event came from and where its organizer takes sign-ups (ADR 0120).
+        builder.Property(e => e.SourceUrl).HasMaxLength(Event.SourceUrlMaxLength);
+        builder.Property(e => e.SignUpUrl).HasMaxLength(Event.SourceUrlMaxLength);
+        builder.Property(e => e.ExternalPrice).HasMaxLength(Event.ExternalPriceMaxLength);
+        builder.Ignore(e => e.IsExternal);
         builder.Property(e => e.Status).HasConversion<string>().HasMaxLength(16).IsRequired();
         // Every event has a host; the team listing is the database's default too, so an older revision
         // inserting an event without one during a rollout still gets a host (ADR 0067, ADR 0082).

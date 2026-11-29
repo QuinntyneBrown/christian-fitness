@@ -66,45 +66,81 @@
               <p class="event-detail__about">{{ view.summary }}</p>
             </section>
           </div>
-          <aside class="event-detail__aside" aria-label="Registration">
+          <aside class="event-detail__aside" [attr.aria-label]="asideLabel()">
             <cf-card variant="pad-sm">
-              <div class="event-detail__head">
-                <p class="event-detail__price">{{ view.price }}</p>
-                <p class="event-detail__spots">{{ view.spots }}</p>
-              </div>
-              <div class="event-detail__register">
-                @if (view.registered) {
-                  <p class="event-detail__confirmed" role="status">
-                    <svg class="event-detail__check" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                    You're going
-                  </p>
-                  @if (view.payNote; as note) {
-                    <p class="event-detail__note">{{ note }}</p>
-                  }
-                  <cf-button variant="secondary" size="sm" [href]="chatHref()"
-                    >Group chat</cf-button
-                  >
-                  <cf-button variant="quiet" (click)="cancelRegistration()"
-                    >Can't make it</cf-button
-                  >
-                } @else if (view.full) {
-                  <p class="event-detail__full" role="status">This event is full</p>
-                } @else {
-                  @if (registerFailed()) {
-                    <p class="event-detail__error" role="alert">
-                      We couldn't register you. Try again in a moment.
+              @if (view.external; as other) {
+                <p
+                  [attr.class]="
+                    other.priced
+                      ? 'event-detail__price'
+                      : 'event-detail__price event-detail__price--words'
+                  "
+                >
+                  {{ view.price }}
+                </p>
+                <p class="event-detail__organizer">{{ other.organizedBy }}</p>
+                @if (other.signUp; as signUp) {
+                  <div class="event-detail__register">
+                    <cf-button size="lg" block newTab [href]="signUp.href"
+                      >Sign up with the organizer<svg
+                        class="event-detail__out"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M15 3h6v6" />
+                        <path d="M10 14 21 3" />
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg
+                      ><span class="visually-hidden">
+                        on {{ signUp.text }} (opens in a new tab)</span
+                      ></cf-button
+                    >
+                    <p class="event-detail__note event-detail__note--center" aria-hidden="true">
+                      Goes to {{ signUp.text }} in a new tab
                     </p>
-                  }
-                  <cf-button size="lg" block [busy]="registering()" (click)="register()">{{
-                    registering() ? 'Registering…' : 'Register'
-                  }}</cf-button>
+                  </div>
                 }
-              </div>
-              <p class="event-detail__going">{{ view.going }}</p>
-              @if (view.attendeeLabel; as label) {
-                <cf-avatar-stack [names]="view.attendees" [label]="label" />
+                @if (other.source; as source) {
+                  <cf-source-note [sourceHref]="source.href" [sourceHost]="source.text" />
+                }
+              } @else {
+                <div class="event-detail__head">
+                  <p class="event-detail__price">{{ view.price }}</p>
+                  <p class="event-detail__spots">{{ view.spots }}</p>
+                </div>
+                <div class="event-detail__register">
+                  @if (view.registered) {
+                    <p class="event-detail__confirmed" role="status">
+                      <svg class="event-detail__check" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                      You're going
+                    </p>
+                    @if (view.payNote; as note) {
+                      <p class="event-detail__note">{{ note }}</p>
+                    }
+                    <cf-button variant="secondary" size="sm" [href]="chatHref()"
+                      >Group chat</cf-button
+                    >
+                    <cf-button variant="quiet" (click)="cancelRegistration()"
+                      >Can't make it</cf-button
+                    >
+                  } @else if (view.full) {
+                    <p class="event-detail__full" role="status">This event is full</p>
+                  } @else {
+                    @if (registerFailed()) {
+                      <p class="event-detail__error" role="alert">
+                        We couldn't register you. Try again in a moment.
+                      </p>
+                    }
+                    <cf-button size="lg" block [busy]="registering()" (click)="register()">{{
+                      registering() ? 'Registering…' : 'Register'
+                    }}</cf-button>
+                  }
+                </div>
+                <p class="event-detail__going">{{ view.going }}</p>
+                @if (view.attendeeLabel; as label) {
+                  <cf-avatar-stack [names]="view.attendees" [label]="label" />
+                }
               }
             </cf-card>
             @if (host(); as by) {

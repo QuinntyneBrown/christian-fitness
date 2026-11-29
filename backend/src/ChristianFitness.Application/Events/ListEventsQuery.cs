@@ -31,7 +31,8 @@ public sealed record EventSummaryDto(
     int Capacity,
     int Going,
     string? ImageKey,
-    EventSeriesTagDto? Series = null);
+    EventSeriesTagDto? Series = null,
+    ExternalEventDto? External = null);
 
 /// <summary>One page of the member list and the cursor of the next, or none when this is the last.</summary>
 public sealed record EventPageDto(IReadOnlyList<EventSummaryDto> Events, string? NextCursor);
@@ -169,7 +170,7 @@ internal sealed class ListEventsHandler(IAppDbContext db, IRegistrationReader re
         var summaries = page
             .Select(e => new EventSummaryDto(
                 e.Id, e.Title, EventNames.Of(e.Category), e.StartsAt, e.Place, e.Area, e.PriceCents, e.Capacity,
-                going.GetValueOrDefault(e.Id), e.ImageKey, tags.GetValueOrDefault(e.Id)))
+                going.GetValueOrDefault(e.Id), e.ImageKey, tags.GetValueOrDefault(e.Id), ExternalEventDto.Of(e)))
             .ToList();
         var next = found.Count > ListEventsQuery.PageSize ? EventCursor.Of(page[^1].StartsAt, page[^1].Id) : null;
         return new EventPageDto(summaries, next);

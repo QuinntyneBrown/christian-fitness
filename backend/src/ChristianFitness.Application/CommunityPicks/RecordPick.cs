@@ -61,12 +61,18 @@ internal sealed class RecordPickHandler(IAppDbContext db, ICurrentMember current
         var now = time.GetUtcNow();
         var picked = await db.Events
             .Where(e => e.Id == request.EventId)
-            .Select(e => new { e.Status, e.StartsAt })
+            .Select(e => new { e.Status, e.StartsAt, e.SignUpUrl })
             .SingleOrDefaultAsync(cancellationToken).ConfigureAwait(false)
             ?? throw new RefusalException(RefusalCodes.EventNotFound, RefusalKind.NotFound);
         if (picked.Status != EventStatus.Published || picked.StartsAt <= now)
         {
             throw new RefusalException(RefusalCodes.EventNotPublished, RefusalKind.Conflict);
+        }
+
+        // A pick names a price and places left, which another organizer's event has not here (L2-082 AC4).
+        if (picked.SignUpUrl is not null)
+        {
+            throw new RefusalException(RefusalCodes.ExternalEvent, RefusalKind.Conflict);
         }
 
         var pick = CommunityPick.Record(request.EventId, request.Note ?? string.Empty, current.Id, now);

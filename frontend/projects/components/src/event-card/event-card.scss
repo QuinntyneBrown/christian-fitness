@@ -99,6 +99,8 @@
 
 .event-card__foot {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
   align-items: center;
   justify-content: space-between;
   border-top: var(--border-width-hairline) solid var(--color-border-default);
@@ -106,7 +108,13 @@
   font-size: var(--font-size-sm);
 }
 
-.event-card__going {
+.event-card__price {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.event-card__going,
+.event-card__organizer {
   color: var(--color-fg-muted);
 }
 

@@ -112,6 +112,23 @@ export class WebListingProfilePage extends ErrorScreen {
     });
   }
 
+  /** The source note of a listing made from public pages (journey 37). */
+  get sourceStatement(): Locator {
+    return this.main.locator('.source-note__text');
+  }
+
+  get sourceHint(): Locator {
+    return this.main.locator('.source-note__hint');
+  }
+
+  get sourceLink(): Locator {
+    return this.main.getByRole('link', { name: /^Source:/ });
+  }
+
+  get correctionLink(): Locator {
+    return this.main.getByRole('link', { name: 'Ask for a correction or removal' });
+  }
+
   async open(id: string): Promise<void> {
     await this.page.goto(`/directory/${id}`);
   }

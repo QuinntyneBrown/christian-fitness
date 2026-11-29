@@ -77,3 +77,5 @@ The handler refuses a suspended member, returns an existing registration unchang
 Both requests pass the capacity check, but only one save commits; the other hits the concurrency token, reloads, finds the event full and returns `event_full`.
 
 ![Sequence diagram: two members race for the last place](diagrams/sequence-last-place.png)
+
+**Other organizers' events (journey 37; `L2-082` AC2).** `RegisterForEventCommand` refuses one with 409 `external_event`.

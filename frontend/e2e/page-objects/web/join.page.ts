@@ -41,6 +41,8 @@ export class WebJoinPage {
   /** The error summary's links, one per invalid field. */
   readonly alertLinks: Locator;
   readonly lead: Locator;
+  /** What members do together, in the brand panel beside the form. */
+  readonly brandPoints: Locator;
   /** "Finish your profile": the Google account the profile is made with, and its parts. */
   readonly ssoAccount: Locator;
   readonly ssoAccountEmail: Locator;
@@ -72,6 +74,7 @@ export class WebJoinPage {
     this.alertTitle = this.alert.locator('.form-alert__title');
     this.alertLinks = this.alert.locator('.form-alert__list a');
     this.lead = this.form.locator('.auth__lead');
+    this.brandPoints = page.locator('.auth__points li');
     this.ssoAccount = this.form.locator('.sso-account');
     this.ssoAccountEmail = this.ssoAccount.locator('.sso-account__email');
     this.ssoAccountVia = this.ssoAccount.locator('.sso-account__via');

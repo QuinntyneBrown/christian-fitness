@@ -167,8 +167,7 @@ AC7).
   story holds the byline (checked in the handler's unit of work, so a story that took it a moment
   ago is caught); 400 `validation_failed` with `fieldCodes` `name_required` and `bio_required`.
   Photos reuse `ImageKeys.Detect` and `IImageStore` (JPEG, PNG or WebP, at most 5 MB).
-- **Seed** — the CLI's idempotent seed adds Naomi Clarke, Priya Raman, Marcus Bell, Pastor Ruth
-  Adeyemi and CF Team, and only when no byline exists and no audit entry names a `Byline`, so it
+- **Seed** — the CLI's idempotent seed adds CF Team (ADR 0123), and only when no byline exists and no audit entry names a `Byline`, so it
   never restores one an Admin removed or overwrites one an Admin edited (`L2-077` AC2; ADR 0094).
 - **Built in journey 21 (ADR 0094)** — `StaffArea.Publishing` for the `stories` segment; the
   Stories area in the Publish group, whose `/stories` redirects to Bylines until the Stories list

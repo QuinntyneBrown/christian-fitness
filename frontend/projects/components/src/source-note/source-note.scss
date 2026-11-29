@@ -1,0 +1,28 @@
+// The design system's source note (docs/design-system/assets/components.css, "Source note").
+:host {
+  display: block;
+}
+
+.source-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.source-note__text,
+.source-note__hint {
+  color: var(--color-fg-muted);
+}
+
+// 24 px apart, so the links' 44 px touch targets never overlap.
+.source-note__links {
+  display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}

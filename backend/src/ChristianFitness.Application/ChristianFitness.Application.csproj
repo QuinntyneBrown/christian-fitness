@@ -1,4 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- The content a release ships, which cf seed imports (ADR 0119). -->
+  <ItemGroup>
+    <EmbeddedResource Include="Content/Data/*.json" LogicalName="ChristianFitness.Content.%(Filename).json" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ChristianFitness.Domain\ChristianFitness.Domain.csproj" />
   </ItemGroup>

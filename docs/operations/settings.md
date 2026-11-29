@@ -60,9 +60,12 @@ and uses `Organisation:PostalAddress`, which is implemented with the API's setti
 
 `cf migrate` applies the pending EF Core migrations; `cf seed` inserts the seed data that is
 missing and changes nothing on a second run. The API never migrates on startup: run `migrate`,
-then `seed`, then start the API. The five starting bylines are added only while there are no
+then `seed`, then start the API. The starting byline, CF Team, is added only while there are no
 bylines and no Admin has ever added, edited or removed one, so a byline an Admin removed is not brought back
-(ADR 0094).
+(ADR 0094, ADR 0123). `cf seed` then removes the four mock bylines of earlier releases once, and
+imports the shipped content that is missing ([content guide](../content/README.md), ADR 0119). It
+needs no new setting and sends no email. It prints how many pieces it added and names each one it
+left out with a rule code; a left-out piece does not fail the command.
 
 `cf seed` creates the first Admin from `Seed__AdminEmail` with no password: staff sign in only
 with Google Workspace, and that Admin's first Google sign-in binds the account (L2-018, L2-049

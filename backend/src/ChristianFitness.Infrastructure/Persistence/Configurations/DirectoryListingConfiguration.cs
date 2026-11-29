@@ -23,6 +23,7 @@ internal sealed class DirectoryListingConfiguration : IEntityTypeConfiguration<D
         builder.Property(l => l.Area).HasMaxLength(DirectoryListing.AreaMaxLength).IsRequired();
         builder.Property(l => l.Description).HasMaxLength(DirectoryListing.DescriptionMaxLength).IsRequired();
         builder.PrimitiveCollection(l => l.Focus).IsRequired();
+        builder.Property(l => l.SourceUrl).HasMaxLength(DirectoryListing.SourceUrlMaxLength);
         builder.Property(l => l.WebsiteUrl).HasMaxLength(DirectoryListing.WebsiteMaxLength);
         builder.Property(l => l.PhotoKey).HasMaxLength(DirectoryListing.PhotoKeyMaxLength);
         builder.Property(l => l.ContactEmail).HasMaxLength(DirectoryListing.ContactEmailMaxLength);

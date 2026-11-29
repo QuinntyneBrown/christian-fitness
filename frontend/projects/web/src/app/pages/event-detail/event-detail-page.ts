@@ -18,6 +18,7 @@ import {
   SeriesCard,
   Skeleton,
   SkeletonRegion,
+  SourceNote,
 } from '@cf/components';
 import {
   type EventDetailView,
@@ -51,7 +52,8 @@ import { HttpEventsService } from '../../services/http-events.service';
  * Under the registration card, "Hosted by" names the event's host and leads to its profile
  * (L2-010 AC4; ADR 0089). A session shows its series card under the facts: its number, the next
  * three dates and one link to the series page, View series or Join the series (L2-010 AC5, AC6;
- * ADR 0096).
+ * ADR 0096). Another organizer's event (journey 37) shows their price, a sign-up link to their own
+ * site and the source instead: no spots, going count, attendees, registration or group chat.
  */
 @Component({
   selector: 'cf-event-detail-page',
@@ -68,6 +70,7 @@ import { HttpEventsService } from '../../services/http-events.service';
     SeriesCard,
     Skeleton,
     SkeletonRegion,
+    SourceNote,
   ],
   providers: [{ provide: EVENTS_SERVICE, useClass: HttpEventsService }],
   templateUrl: './event-detail-page.html',
@@ -92,6 +95,10 @@ export default class EventDetailPage {
   protected readonly host = signal<HostCardView | null>(null);
   /** A session's series card under the facts; none for a standalone event (L2-010 AC5, AC6; ADR 0096). */
   protected readonly series = signal<SeriesCardView | null>(null);
+  /** Another organizer's event has no registration here: its aside is where to sign up. */
+  protected readonly asideLabel = computed(() =>
+    this.event()?.external ? 'Sign up' : 'Registration',
+  );
   protected readonly chatHref = signal('');
   protected readonly registering = signal(false);
   protected readonly registerFailed = signal(false);

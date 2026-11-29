@@ -1,5 +1,6 @@
 using ChristianFitness.Domain.Events;
 using ChristianFitness.Domain.Audit;
+using ChristianFitness.Domain.Content;
 using ChristianFitness.Domain.Directory;
 using ChristianFitness.Domain.Members;
 using ChristianFitness.Domain.News;
@@ -53,6 +54,8 @@ public interface IAppDbContext
 
     /// <summary>The professionals published on Services (L2-025 AC2; ADR 0050).</summary>
     DbSet<ServiceListing> ServiceListings { get; }
+
+    DbSet<ImportedContent> ImportedContent { get; }
 
     /// <summary>The members' in-app notifications (ADR 0068, ADR 0083).</summary>
     DbSet<Notification> Notifications { get; }

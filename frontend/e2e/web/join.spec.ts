@@ -58,6 +58,20 @@ test.describe('Member app, join with valid details', () => {
     },
   );
 
+  // Journey 37: the panel claims nothing about who the professionals are.
+  test('the panel beside the form says what members can do here', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const join = new WebJoinPage(page);
+
+    await join.open();
+
+    await expect(join.brandPoints).toHaveText([
+      'Register for runs, workouts and retreats',
+      'Chat with your event groups',
+      'Find health and fitness professionals in the GTA',
+    ]);
+  });
+
   test('shows the form the mock draws, with every interest unpressed', async ({ page }) => {
     const join = new WebJoinPage(page);
 

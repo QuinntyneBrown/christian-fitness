@@ -42,7 +42,8 @@ public sealed record EventDetailDto(
     string? Registration,
     EventHostCardDto Host,
     EventSeriesCardDto? Series,
-    IReadOnlyList<string> Attendees)
+    IReadOnlyList<string> Attendees,
+    ExternalEventDto? External)
 {
     /// <summary>The event as the caller sees it: <paramref name="mine"/> is their registration, if any (L2-010 AC3).</summary>
     public static EventDetailDto Of(Event e, int going, RegistrationStatus? mine, DirectoryListing host, EventSeriesCardDto? series, IReadOnlyList<string> attendees)
@@ -58,7 +59,8 @@ public sealed record EventDetailDto(
             },
             EventHostCardDto.Of(host),
             series,
-            attendees);
+            attendees,
+            ExternalEventDto.Of(e));
     }
 }
 

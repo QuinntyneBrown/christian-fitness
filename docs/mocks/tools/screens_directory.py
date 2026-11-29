@@ -6,7 +6,7 @@ from cf_data import EASTSIDE, EV, KIND_BLURB, KIND_PLURAL, LISTING_KINDS, LISTIN
 from cf_ui import (CUR, busy_label, empty_block, error_block, form_alert, href, icon, image, listing_mark, loading_region,
                    member_shell, screen, verified_badge)
 from overlays import dialog, over_member
-from screens_member import SRC, ev_link, host_card, series_link, session_meter
+from screens_member import SRC, ev_link, host_card, series_link, session_meter, source_note
 
 
 # ===========================================================================
@@ -539,7 +539,16 @@ def hosting_rows(l: dict) -> str:
     return f'<ul class="hosting">{"".join(rows)}</ul>'
 
 
-def profile_page(l: dict, *, owner: bool = False, has_owner: bool = True, notice: str = "") -> str:
+def sourced_note(source: str) -> str:
+    """What a listing CF Team added from public pages says about itself; nothing for any other."""
+    if not source:
+        return ""
+    return "\n          " + source_note(
+        source, text="Listed by CF Team from public pages. Verified means we confirmed it exists from those sources; it isn't an endorsement.",
+        correction=href("feedback", "correction"), hint="Name the listing in your note.")
+
+
+def profile_page(l: dict, *, owner: bool = False, has_owner: bool = True, notice: str = "", source: str = "") -> str:
     sr_list, ev_list = hosted_by(l["id"])
     hosting = len(sr_list) + len(ev_list)
     verified = f'<span class="listing-head__verified">· {icon("badge-check")} Verified</span>' if l["verified"] else ""
@@ -593,7 +602,7 @@ def profile_page(l: dict, *, owner: bool = False, has_owner: bool = True, notice
             {website}
             <div><dt>Followers</dt><dd>{l["followers"]:,}</dd></div>
             <div><dt>On Christian Fitness</dt><dd>{l["since"]}</dd></div>
-          </dl>{also}
+          </dl>{also}{sourced_note(source)}
           {connected}
         </aside>
       </div>
@@ -623,6 +632,12 @@ def _():
 @s("one-off", "Christian Fitness, hosting a one-off event (the Easter Sunrise 5K) and not yet followed: the primary Follow button.")
 def _():
     return member_shell("directory", profile_page(LS["cf-team"]))
+
+
+@s("sourced", "A listing CF Team added from public pages, with a long source host that wraps: the Verified mark and what it means, the source and a way to ask for a correction or removal. No owner, so no Message.")
+def _():
+    return member_shell("directory", profile_page(LS["lakeshore-runners"], has_owner=False,
+                                                  source="lakeshore-runners-community-running-fellowship.example"))
 
 
 @s("unverified", "Northline Athletic, a company that is not verified and hosts nothing: no Verified mark, and the Hosting section says so.")

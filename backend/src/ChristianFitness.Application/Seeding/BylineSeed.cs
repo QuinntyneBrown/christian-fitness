@@ -5,24 +5,22 @@ using Microsoft.EntityFrameworkCore;
 namespace ChristianFitness.Application.Seeding;
 
 /// <summary>
-/// The starting bylines (L2-077 AC2; ADR 0094): Naomi Clarke, Priya Raman, Marcus Bell, Pastor Ruth
-/// Adeyemi and CF Team, with the mocks' bios, as one seed. It applies only on a deployment that has
-/// no byline and whose audit trail names no byline, so once an Admin has added, edited or removed
-/// any byline it never runs again: it restores nothing removed and overwrites nothing edited.
+/// The starting byline (L2-077 AC2; ADR 0094, ADR 0123): CF Team. It applies only on a deployment
+/// that has no byline and whose audit trail names no byline, so once an Admin has added, edited or
+/// removed any byline it never runs again: it restores nothing removed and overwrites nothing edited.
 /// </summary>
 public sealed class BylineSeed(TimeProvider time) : ISeed
 {
     /// <summary>The audit record type every byline change is recorded as (ADR 0023).</summary>
     private const string RecordType = nameof(Byline);
 
-    /// <summary>The five, by stable ids so a reader can tell the seeded set.</summary>
+    /// <summary>The CF Team byline, which every shipped story runs under (ADR 0123).</summary>
+    public static readonly Guid TeamBylineId = new("0193a9c0-0000-7000-8000-0000000b7005");
+
+    /// <summary>The starting set, by stable ids.</summary>
     public static readonly IReadOnlyList<(Guid Id, string Name, string Bio)> Starting =
     [
-        (new Guid("0193a9c0-0000-7000-8000-0000000b7001"), "Naomi Clarke", "Writes about community, church sport and the people behind both."),
-        (new Guid("0193a9c0-0000-7000-8000-0000000b7002"), "Priya Raman", "Nutrition writer and meal-prep volunteer in Mississauga."),
-        (new Guid("0193a9c0-0000-7000-8000-0000000b7003"), "Marcus Bell", "Personal trainer who writes beginner guides and profiles of our professionals."),
-        (new Guid("0193a9c0-0000-7000-8000-0000000b7004"), "Pastor Ruth Adeyemi", "Pastor and writer on faith, rest and the body."),
-        (new Guid("0193a9c0-0000-7000-8000-0000000b7005"), "CF Team", "Notices and event news from the Christian Fitness team."),
+        (TeamBylineId, "CF Team", "Notices and event news from the Christian Fitness team."),
     ];
 
     public string Key => "starting bylines";

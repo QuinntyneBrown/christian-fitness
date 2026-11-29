@@ -26,7 +26,7 @@ test.describe('Admin app, the application queue', () => {
     await expect(services.heading).toHaveText('Services');
     await expect.poll(() => services.title()).toBe('Services · Christian Fitness Admin');
     await expect(services.subtitle).toHaveText(
-      'Every professional is checked before members can see them.',
+      'Applications wait for your decision before members can see them.',
     );
     await expect(services.applicationsCount).toHaveText('3');
     await expect(services.applications).toHaveCount(3);

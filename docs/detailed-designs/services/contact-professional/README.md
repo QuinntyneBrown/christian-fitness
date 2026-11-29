@@ -94,3 +94,5 @@ The contact link stays on the server until the member chooses Contact; the page 
 - **`POST /api/services/{id}/booking-requests`** sends one `RequestBookingCommand`; `RequestBookingValidator` refuses a bad kind, a blank `when` (400 `validation_failed`) or text over its limit (400 `field_too_long`). `RequestBookingHandler` refuses `service_not_found` (404), `professional_not_linked` (409) and `recipient_unavailable` (403), then sends `SendDirectMessageCommand` (slice 14.1), so the request is a direct message and the conversation starts. Answer 201 `{ memberId }`. Nothing else is stored and the member's words are never logged.
 
 ![Sequence diagram: request a booking](diagrams/sequence-request-booking.png)
+
+**Professionals listed from public pages (journey 37; `L2-083` AC3).** With no account, message and booking are refused with `professional_not_linked`.

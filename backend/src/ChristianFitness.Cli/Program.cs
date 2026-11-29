@@ -3,7 +3,9 @@ using ChristianFitness.Application.Email;
 using ChristianFitness.Application.Legal;
 using ChristianFitness.Domain.Legal;
 using ChristianFitness.Infrastructure.Email;
+using ChristianFitness.Application.Abstractions;
 using ChristianFitness.Application.Admin;
+using ChristianFitness.Application.Content;
 using ChristianFitness.Application.Seeding;
 using ChristianFitness.Infrastructure;
 using ChristianFitness.Infrastructure.Persistence;
@@ -20,7 +22,8 @@ const string Usage = """
 
       announce-legal-change <privacy|terms> <yyyy-mm-dd>  Deliver a service notice to every member.
       migrate           Apply the pending database migrations.
-      seed              Insert the seed data that is missing; a second run changes nothing.
+      seed              Insert the seed data that is missing, remove the mock bylines once and import the
+                        shipped content that is missing; a second run changes nothing. Sends no email.
 
     Settings (environment variables): ConnectionStrings__Default; for seed also
     Seed__AdminEmail (the first Admin's Google Workspace account; without it no
@@ -126,6 +129,20 @@ else
 {
     var applied = await scope.ServiceProvider.GetRequiredService<SeedRunner>().RunAsync(CancellationToken.None).ConfigureAwait(false);
     Console.WriteLine($"Seeded: {applied} change(s).");
+
+    // The made-up records an earlier release seeded, then the shipped content (ADR 0119, ADR 0123).
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<IAppDbContext>();
+    var clock = services.GetRequiredService<TimeProvider>();
+    var cleaned = await new MockContentCleanup(context, clock).RunAsync(CancellationToken.None).ConfigureAwait(false);
+    Console.WriteLine($"Mock records removed: {cleaned}.");
+    var report = await new ContentImporter(context, clock, services.GetRequiredService<IImageStore>())
+        .RunAsync(ContentSet.Shipped(), CancellationToken.None).ConfigureAwait(false);
+    Console.WriteLine($"Content imported: {report.Added} piece(s); left out: {report.Skipped.Count}.");
+    foreach (var skip in report.Skipped)
+    {
+        Console.WriteLine($"  left out {skip.Key}: {skip.Reason}");
+    }
 }
 
 return 0;

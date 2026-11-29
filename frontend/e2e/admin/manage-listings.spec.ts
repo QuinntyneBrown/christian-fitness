@@ -49,7 +49,7 @@ test.describe('Admin app, listing suggestions', () => {
     await expect(listings.heading).toHaveText('Listings');
     await expect.poll(() => listings.title()).toBe('Listings · Christian Fitness Admin');
     await expect(listings.subtitle).toHaveText(
-      'Nothing goes in the directory until it passes all four checks.',
+      'A suggested listing goes in the directory only after it passes all four checks.',
     );
     await expect(listings.tabLinks).toHaveText(['Suggestions 3', 'Listed 12']);
     await expect(listings.currentTab).toHaveText('Suggestions 3');
@@ -787,7 +787,7 @@ test.describe('Admin app, Listed', () => {
     await expect(editor.focus).toHaveValue('Running, Beginners, Race training');
     await expect(editor.contact).toHaveValue('hello@lakeshorerunners.ca');
     await expect(editor.verifiedNote).toHaveText(
-      'The Verified mark comes from the four checks and cannot be changed here.',
+      'The Verified mark means staff checked the listing, or it was confirmed to exist from public sources. It cannot be changed here.',
     );
     await editor.name.fill('Lakeshore Runners');
     await editor.kind.selectOption({ label: 'Church Ministry' });

@@ -1,6 +1,7 @@
 import type { EventCategory, EventSummaryDto } from '@cf/api';
 import { seriesCadenceText } from './series-cadence';
 import { EVENT_TIME_ZONE } from './event-when';
+import { externalPriceOf } from './external-event';
 
 /** What an event card shows of an event, worded for the member (ADR 0027; mock `events/default`). */
 export interface EventCardView {
@@ -19,8 +20,9 @@ export interface EventCardView {
   time: string;
   heading: string;
   place: string;
-  going: number;
-  /** "Free" or "$10". */
+  /** How many are going; none for another organizer's event (journey 37). */
+  going?: number;
+  /** "Free" or "$10"; for another organizer's event, their words. */
   price: string;
   /** Spots left, only when few remain (10 or fewer). */
   spotsLeft?: number;
@@ -85,9 +87,13 @@ export function eventCardViewOf(event: EventSummaryDto): EventCardView {
     time: `${at['weekday']} ${at['hour']}:${at['minute']} ${at['dayPeriod']}`,
     heading: event.title,
     place: event.place,
-    going: event.going,
-    price: priceOf(event.priceCents),
-    ...(left <= FEW_SPOTS_LEFT ? { spotsLeft: Math.max(left, 0) } : {}),
+    ...(event.external
+      ? { price: externalPriceOf(event.external) }
+      : {
+          going: event.going,
+          price: priceOf(event.priceCents),
+          ...(left <= FEW_SPOTS_LEFT ? { spotsLeft: Math.max(left, 0) } : {}),
+        }),
     ...(event.series ? { series: eventSeriesLine(event.series) } : {}),
   };
 }

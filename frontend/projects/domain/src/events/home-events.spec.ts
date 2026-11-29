@@ -12,6 +12,7 @@ const EVENT: EventSummaryDto = {
   capacity: 200,
   going: 142,
   imageKey: null,
+  external: null,
 };
 
 // L2-007 AC1: how soon the next event starts, by Toronto calendar day (ADR 0044).

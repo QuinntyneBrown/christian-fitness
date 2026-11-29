@@ -160,6 +160,7 @@
         "empty",
         "error",
         "partial",
+        "external",
         "offline"
       ]
     },
@@ -182,6 +183,7 @@
         "loading",
         "empty",
         "error",
+        "external",
         "loading-more",
         "more-error",
         "capped",
@@ -208,6 +210,8 @@
         "reserved",
         "failed",
         "full",
+        "external",
+        "external-no-price",
         "loading",
         "error"
       ],
@@ -227,6 +231,8 @@
         "default",
         "selected",
         "filtered",
+        "sourced",
+        "sourced-long",
         "loading",
         "empty",
         "error"
@@ -857,6 +863,7 @@
         "no-owner",
         "person",
         "one-off",
+        "sourced",
         "unverified",
         "message-failed",
         "owner",

@@ -249,7 +249,7 @@ def iconography() -> list[str]:
         build.section("overview", "<p>Icons are Lucide-style outlines on a 24-unit grid with a 2px round stroke in <code>currentColor</code>, inlined as SVG with the <code>.icon</code> class. They support a label; they rarely replace one.</p>"),
         build.section("set", f'<p>Every icon the mocks use ({len(ICONS)}):</p><div class="ds-icon-grid">{sheet}</div>', "Icon set"),
         build.section("sizes", ex(icon("calendar-days", "icon--xs") + icon("calendar-days") + icon("calendar-days", "icon--md") + icon("calendar-days", "icon--lg"), "14 · 16 (default) · 18 · 20px"), "Sizes"),
-        build.section("usage", "<ul><li>Decorative icons next to text are <code>aria-hidden=\"true\"</code>.</li><li>Icon-only buttons carry <code>aria-label</code> with the verb.</li><li>One icon means one thing: the cross-free map pin is a place, the flag is a report, the badge-check is vetted.</li><li>The brand seal is not an icon; see <a href=\"../components/brand-lockup.html\">Brand lockup</a>.</li></ul>"),
+        build.section("usage", "<ul><li>Decorative icons next to text are <code>aria-hidden=\"true\"</code>.</li><li>Icon-only buttons carry <code>aria-label</code> with the verb.</li><li>One icon means one thing: the cross-free map pin is a place, the flag is a report, the badge-check is Verified.</li><li>The brand seal is not an icon; see <a href=\"../components/brand-lockup.html\">Brand lockup</a>.</li></ul>"),
         all_tokens_section("iconography"),
     ]
 

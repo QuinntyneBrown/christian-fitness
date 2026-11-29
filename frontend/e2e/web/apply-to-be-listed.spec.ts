@@ -50,9 +50,7 @@ test.describe('Member app, apply to be listed', () => {
 
     await services.open();
     await expect(services.heading).toHaveText('Services');
-    await expect(services.subtitle).toHaveText(
-      'Christian professionals, each one checked and listed by our team.',
-    );
+    await expect(services.subtitle).toHaveText('Find health and fitness professionals in the GTA.');
     await services.applyButton.click();
 
     await expect(dialog.byRole()).toBeVisible();

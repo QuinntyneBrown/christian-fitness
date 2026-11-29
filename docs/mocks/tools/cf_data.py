@@ -254,7 +254,7 @@ def _listing(id_, name, kind, tagline, about, area, initials, followers, since, 
 
 LISTINGS = [
     _listing("cf-team", "Christian Fitness", "Organization", "Faith-first fitness community for the GTA",
-             "We run free community events across Toronto and keep this directory honest: every listing is checked by our team before it goes live.",
+             "We run free community events across Toronto and keep this directory honest: tell us when a listing needs correcting.",
              "Toronto-wide", "CF", 2140, "Since 2024", ["Community runs", "Workshops", "Retreats"],
              [("chen", "Ambassador"), ("nair", "Ambassador"), ("kingdom-fuel", "Sponsor")], website="www.christian.fitness"),
     _listing("lakeshore-runners", "Lakeshore Runners Fellowship", "Organization",
@@ -302,6 +302,13 @@ LISTINGS = [
 ]
 LS = {x["id"]: x for x in LISTINGS}
 
+# The organizers of the other-organizer events (journey 37); not in LISTINGS so the directory's counts stay as drawn.
+LS["harbourfront-runners"] = _listing("harbourfront-runners", "Harbourfront Road Runners", "Organization", "Road races along the lake",
+                                      "A made-up running club.", "Waterfront", "HR", 0, "Since 2026", ["Running"], [])
+LS["gta-wellness-association"] = _listing(
+    "gta-wellness-association", "The Greater Toronto Community Wellness and Recreation Association", "Organization",
+    "Walks and clinics for every age", "A made-up association.", "Scarborough", "GT", 0, "Since 2026", ["Walking"], [])
+
 # Approved from a member's suggestion and claimed by its owner (L2-078); not in LISTINGS so the directory's counts stay as drawn.
 EASTSIDE = _listing("eastside-ladies", "Eastside Ladies Who Lift", "Organization",
                     "Saturday morning strength group out of Danforth Baptist",
@@ -344,10 +351,42 @@ STORIES = [
      "title": "A beginner’s guide to your first outdoor bootcamp, from what to bring to how sore you’ll be",
      "dek": "Coach Danielle answers the eight questions she hears most at Trillium Park."},
     {"id": "how-we-vet-every-listing", "public_id": "018f0000-0000-7000-8000-000000000103", "section": "Pros", "author": "CF Team", "ago": "3 days ago", "image": "trainer",
-     "title": "How we vet every professional in the Christian Fitness directory",
-     "dek": "Credentials, references and a conversation about faith: the four checks every listing passes."},
+     "title": "How we check the directory listings people suggest",
+     "dek": "Credentials, references and a conversation about faith: the four checks a suggested listing goes through."},
 ]
 ST = {x["id"]: x for x in STORIES}
+
+# Content gathered from public pages (journey 37). Every name and address here is made up; `.example`
+# domains never resolve. The long ones show how a long organizer or host name wraps.
+EXTERNAL_EVENT = {
+    "id": "lakeside-10k", "title": "Lakeside Charity 10K", "category": "Run", "day": "02", "month": "May", "weekday": "Sat",
+    "time": "9:00 AM", "place": "Coronation Park", "area": "Waterfront", "price": "From $45", "image": "run",
+    "registered": False, "host": "harbourfront-runners",
+    "summary": "A timed 10K along the lake raising money for a neighbourhood food bank. Walkers are welcome.",
+    "external": {"signup_host": "register.harbourfrontrunners.example", "source_host": "harbourfrontrunners.example"},
+}
+EXTERNAL_LONG = {
+    "id": "community-wellness-walk", "title": "Intergenerational Community Wellness Walk and Mobility Clinic",
+    "category": "Workshop", "day": "09", "month": "May", "weekday": "Sat", "time": "10:00 AM",
+    "place": "Scarborough Civic Centre", "area": "Scarborough", "price": None, "image": "stretch",
+    "registered": False, "host": "gta-wellness-association",
+    "summary": "A walk and a stretching clinic for every age. The organizer's page has the full schedule.",
+    "external": {"signup_host": "registration.greater-toronto-community-wellness-and-recreation.example",
+                 "source_host": "greater-toronto-community-wellness-and-recreation.example"},
+}
+SEE_ORGANIZER = "See organizer for price"
+
+SOURCED_PRO = {
+    "id": "morgan-ellis", "name": "Morgan Ellis", "first": "Morgan", "role": "Physiotherapist", "category": "Physio",
+    "where": "In person · Leslieville", "price": "See their website",
+    "credentials": "Registered Physiotherapist, as their page states",
+    "about": "Running and lifting injuries, with a graded plan to get back to training.", "initials": "ME",
+    "source_host": "leslievillephysio.example",
+}
+SOURCED_LONG = dict(
+    SOURCED_PRO, id="sam-adebayo", name="Sam Adebayo-Winterbourne", first="Sam", role="Strength and conditioning coach",
+    category="Training", where="In person · North York", initials="SA",
+    source_host="our-coaches.north-york-community-strength-and-conditioning.example")
 # Story bodies. A paragraph starting with "> " is a pull quote.
 STORY_BODY = {
     "how-we-vet-every-listing": [

@@ -260,6 +260,7 @@ function railRowOf(event: LandingEventDto): RailRow {
     capacity: 0,
     going: 0,
     imageKey: null,
+    external: null,
   };
   const card = eventCardViewOf(summary);
   return {
