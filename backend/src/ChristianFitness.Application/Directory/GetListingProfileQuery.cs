@@ -62,7 +62,8 @@ public sealed record ListingProfileDto(
     Guid? ServiceListingId,
     bool Following,
     bool IsOwner,
-    OwnListingDto? Owner);
+    OwnListingDto? Owner,
+    string? SourceUrl);
 
 /// <summary>
 /// What only the owner reads of their listing (L2-079 AC2; ADR 0095): its contact email, and the
@@ -164,7 +165,8 @@ internal static class ListingProfile
             isOwner ? new OwnListingDto(
                 listing.ContactEmail,
                 listing.PendingName,
-                listing.PendingKind is { } kind ? ListingKinds.SlugOf(kind) : null) : null);
+                listing.PendingKind is { } kind ? ListingKinds.SlugOf(kind) : null) : null,
+            listing.SourceUrl);
     }
 
     /// <summary>Every listed series the listing hosts, by next session, then id (ADR 0093, ADR 0096).</summary>

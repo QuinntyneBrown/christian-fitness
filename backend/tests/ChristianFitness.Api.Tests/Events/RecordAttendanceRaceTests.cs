@@ -55,6 +55,8 @@ public sealed class RecordAttendanceRaceTests(RecordAttendanceRaceTests.Factory 
         public DbSet<AuditEntry> AuditEntries => db.AuditEntries;
         public DbSet<ChristianFitness.Domain.Services.ProfessionalApplication> ProfessionalApplications => db.ProfessionalApplications;
         public DbSet<ChristianFitness.Domain.Services.ServiceListing> ServiceListings => db.ServiceListings;
+
+        public DbSet<ChristianFitness.Domain.Content.ImportedContent> ImportedContent => db.ImportedContent;
         public DbSet<ChristianFitness.Domain.Notifications.Notification> Notifications => db.Notifications;
         public DbSet<ChristianFitness.Domain.Directory.DirectoryListing> DirectoryListings => db.DirectoryListings;
         public DbSet<ChristianFitness.Domain.Directory.ListingSuggestion> ListingSuggestions => db.ListingSuggestions;

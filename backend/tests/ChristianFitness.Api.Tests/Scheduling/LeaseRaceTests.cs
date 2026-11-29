@@ -59,6 +59,8 @@ public sealed class LeaseRaceTests(LeaseRaceTests.Factory factory) : IClassFixtu
 
         public DbSet<ChristianFitness.Domain.Services.ServiceListing> ServiceListings => db.ServiceListings;
 
+        public DbSet<ChristianFitness.Domain.Content.ImportedContent> ImportedContent => db.ImportedContent;
+
         public DbSet<ChristianFitness.Domain.Notifications.Notification> Notifications => db.Notifications;
 
         public DbSet<ChristianFitness.Domain.Directory.DirectoryListing> DirectoryListings => db.DirectoryListings;

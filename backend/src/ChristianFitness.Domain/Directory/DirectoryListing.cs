@@ -57,6 +57,21 @@ public sealed class DirectoryListing
     /// <summary>Its website, an https address, or none.</summary>
     public string? WebsiteUrl { get; private set; }
 
+    /// <summary>The public page that confirmed it exists, when it was imported (L2-081; ADR 0122), or none.</summary>
+    public string? SourceUrl { get; private set; }
+
+    public const int SourceUrlMaxLength = 500;
+
+    /// <summary>Links it to the Services listing of the same professional, for "Also offers services" (ADR 0061).</summary>
+    public void OfferServices(Guid serviceListingId) => ServiceListingId = serviceListingId;
+
+    /// <summary>Records the public page that confirmed it exists.</summary>
+    public void ConfirmedBy(string sourceUrl)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sourceUrl);
+        SourceUrl = sourceUrl.Trim();
+    }
+
     /// <summary>The stored photo's key, or none: the mark then shows initials.</summary>
     public string? PhotoKey { get; private set; }
 

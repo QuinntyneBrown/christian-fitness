@@ -40,7 +40,7 @@ public sealed class ListingProfileTests(DirectoryFactory factory)
 
         Assert.Equal(HttpStatusCode.OK, status);
         Assert.Equal(
-            ["area", "connections", "description", "focus", "followers", "following", "hasOwner", "hosting", "hostingCount", "id", "isOwner", "isVerified", "kind", "listedYear", "name", "owner", "photoKey", "series", "serviceListingId", "tagline", "websiteUrl"],
+            ["area", "connections", "description", "focus", "followers", "following", "hasOwner", "hosting", "hostingCount", "id", "isOwner", "isVerified", "kind", "listedYear", "name", "owner", "photoKey", "series", "serviceListingId", "sourceUrl", "tagline", "websiteUrl"],
             profile.EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal));
         Assert.Equal(id, profile.GetProperty("id").GetGuid());
         Assert.Equal("organization", profile.GetProperty("kind").GetString());
