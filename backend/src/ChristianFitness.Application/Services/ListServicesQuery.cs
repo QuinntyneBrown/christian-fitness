@@ -11,7 +11,7 @@ namespace ChristianFitness.Application.Services;
 /// <summary>One published listing as a member browses it (L2-013 AC1, AC3; ADR 0000).</summary>
 public sealed record ServiceListingDto(
     Guid Id, string Name, string Role, string Category, string Where, string Price, string Credentials, string About, DateTimeOffset PublishedAt, bool HasContactLink,
-    Guid? DirectoryListingId);
+    Guid? DirectoryListingId, string? SourceUrl);
 
 /// <summary>
 /// The published directory listing each Services listing names for "Also in the directory" (ADR 0061,
@@ -27,7 +27,7 @@ internal static class DirectoryLinks
         }
 
         var ids = services.Select(s => s.Id).ToList();
-        var members = services.Select(s => s.MemberId).Distinct().ToList();
+        var members = services.Where(s => s.MemberId != null).Select(s => s.MemberId!.Value).Distinct().ToList();
         var candidates = await db.DirectoryListings.AsNoTracking()
             .Where(l => l.Status == ListingStatus.Published
                 && ((l.MemberId != null && members.Contains(l.MemberId.Value)) || (l.ServiceListingId != null && ids.Contains(l.ServiceListingId.Value))))
@@ -39,7 +39,8 @@ internal static class DirectoryLinks
         var links = new Dictionary<Guid, Guid>();
         foreach (var service in services)
         {
-            var match = candidates.FirstOrDefault(l => l.MemberId == service.MemberId || l.ServiceListingId == service.Id);
+            // Two records without a member share no owner: only a staff or import link joins them (ADR 0121).
+            var match = candidates.FirstOrDefault(l => (service.MemberId != null && l.MemberId == service.MemberId) || l.ServiceListingId == service.Id);
             if (match is not null)
             {
                 links[service.Id] = match.Id;
@@ -51,7 +52,7 @@ internal static class DirectoryLinks
 
     public static ServiceListingDto Dto(ServiceListing l, IReadOnlyDictionary<Guid, Guid> links) =>
         new(l.Id, l.Name, l.Role, l.Category.ToString(), l.Where, l.Price, l.Credentials, l.About, l.PublishedAt, l.ContactUrl != null,
-            links.TryGetValue(l.Id, out var directory) ? directory : null);
+            links.TryGetValue(l.Id, out var directory) ? directory : null, l.SourceUrl);
 }
 
 /// <summary>The published listings, at most <see cref="ListServicesQuery.Limit"/>, and how many match in all (ADR 0051).</summary>

@@ -54,7 +54,7 @@ internal sealed class ScheduleIssueValidator : IssueFieldsValidator<ScheduleIssu
                 var wanted = (ids ?? []).Distinct().ToList();
                 var now = time.GetUtcNow();
                 return wanted.Count == await db.Events
-                    .CountAsync(e => wanted.Contains(e.Id) && e.Status == EventStatus.Published && e.StartsAt > now, cancellationToken).ConfigureAwait(false);
+                    .CountAsync(e => wanted.Contains(e.Id) && e.Status == EventStatus.Published && e.StartsAt > now && e.SignUpUrl == null, cancellationToken).ConfigureAwait(false);
             })
             .WithErrorCode(IssueRules.EventUnavailable).WithMessage("Choose published events to come");
     }

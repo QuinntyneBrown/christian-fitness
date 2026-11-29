@@ -99,7 +99,7 @@ internal sealed class GetHomeHandler(IAppDbContext db, ICurrentMember current, I
         var going = await registrations.GoingForAsync([.. shown.Select(e => e.Id)], cancellationToken).ConfigureAwait(false);
         EventSummaryDto Summary(Event e) => new(
             e.Id, e.Title, EventNames.Of(e.Category), e.StartsAt, e.Place, e.Area, e.PriceCents, e.Capacity,
-            going.GetValueOrDefault(e.Id), e.ImageKey);
+            going.GetValueOrDefault(e.Id), e.ImageKey, External: ExternalEventDto.Of(e));
         return new HomeDto(next is null ? null : Summary(next), [.. suggested.Select(Summary)], groupUnread + directUnread);
     }
 }

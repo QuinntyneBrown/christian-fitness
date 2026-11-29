@@ -51,7 +51,7 @@ public sealed class ContactProfessionalTests(RegisterForEventFactory factory) : 
             await db.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
-        return (listing.Id, listing.MemberId, applicant, cookie);
+        return (listing.Id, listing.MemberId!.Value, applicant, cookie);
     }
 
     private async Task<(HttpClient Client, string Cookie)> MemberAsync(string email)

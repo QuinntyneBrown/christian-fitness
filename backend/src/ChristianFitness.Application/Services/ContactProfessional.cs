@@ -36,17 +36,17 @@ internal sealed class StartProfessionalConversationHandler(IAppDbContext db, ICu
             .SingleOrDefaultAsync(cancellationToken)
             .ConfigureAwait(false)
             ?? throw new RefusalException(RefusalCodes.ServiceNotFound, RefusalKind.NotFound);
-        if (!listing.Linked)
+        if (!listing.Linked || listing.MemberId is not { } professional)
         {
             throw new RefusalException(RefusalCodes.ProfessionalNotLinked, RefusalKind.Conflict);
         }
 
-        if (await DirectChat.OtherNameAsync(db, current.Id, listing.MemberId, cancellationToken).ConfigureAwait(false) is null)
+        if (await DirectChat.OtherNameAsync(db, current.Id, professional, cancellationToken).ConfigureAwait(false) is null)
         {
             throw DirectChat.Unavailable();
         }
 
-        return new ProfessionalConversationDto(listing.MemberId);
+        return new ProfessionalConversationDto(professional);
     }
 }
 

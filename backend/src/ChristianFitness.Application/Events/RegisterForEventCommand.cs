@@ -10,7 +10,7 @@ namespace ChristianFitness.Application.Events;
 /// <summary>
 /// The signed-in member takes a place at a published event and the answer is the event as they now
 /// see it (L2-011; ADR 0032). A suspended member is refused <c>account_suspended</c>, an unknown or
-/// unpublished event <c>event_not_found</c> and a full one <c>event_full</c>; registering again
+/// unpublished event <c>event_not_found</c>, another organizer's one <c>external_event</c> and a full one <c>event_full</c>; registering again
 /// changes nothing.
 /// </summary>
 public sealed record RegisterForEventCommand(Guid EventId) : IRequest<EventDetailDto>;
@@ -32,6 +32,12 @@ internal sealed class RegisterForEventHandler(IAppDbContext db, ICurrentMember c
             .SingleOrDefaultAsync(x => x.Id == request.EventId && x.Status == EventStatus.Published, cancellationToken)
             .ConfigureAwait(false)
             ?? throw new RefusalException(RefusalCodes.EventNotFound, RefusalKind.NotFound);
+        // Another organizer takes its sign-ups; a place held here would not exist (L2-082 AC2).
+        if (e.IsExternal)
+        {
+            throw new RefusalException(RefusalCodes.ExternalEvent, RefusalKind.Conflict);
+        }
+
         var host = await db.DirectoryListings.AsNoTracking()
             .SingleAsync(l => l.Id == e.HostListingId, cancellationToken)
             .ConfigureAwait(false);

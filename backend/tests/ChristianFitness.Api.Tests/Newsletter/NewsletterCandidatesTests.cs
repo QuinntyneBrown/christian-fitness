@@ -30,6 +30,14 @@ public class NewsletterCandidatesFactory : StoriesFactory
         await db.SaveChangesAsync(TestContext.Current.CancellationToken);
         return added.Id;
     }
+    internal async Task ListElsewhereAsync(Guid id)
+    {
+        using var scope = Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var e = await db.Events.FindAsync([id], TestContext.Current.CancellationToken);
+        e!.ListFrom("https://organizer.example.org/run", "https://organizer.example.org/run", null);
+        await db.SaveChangesAsync(TestContext.Current.CancellationToken);
+    }
 }
 
 /// <summary>
@@ -51,6 +59,8 @@ public sealed class NewsletterCandidatesTests(NewsletterCandidatesFactory factor
         var second = await factory.AddEventAsync("Desk event 2", TimeSpan.FromDays(2));
         var third = await factory.AddEventAsync("Desk event 3", TimeSpan.FromDays(3));
         var fourth = await factory.AddEventAsync("Desk event 4", TimeSpan.FromDays(4));
+        // Another organizer's event is not offered: the email would name a price it does not have (L2-082 AC4).
+        await factory.ListElsewhereAsync(await factory.AddEventAsync("Desk event elsewhere", TimeSpan.FromHours(6)));
         await factory.AddEventAsync("Desk event 5", TimeSpan.FromDays(5));
 
         var desk = await DeskAsync();

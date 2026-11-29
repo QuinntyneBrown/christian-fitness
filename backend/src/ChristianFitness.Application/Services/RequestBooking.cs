@@ -77,7 +77,7 @@ internal sealed class RequestBookingHandler(IAppDbContext db, ICurrentMember cur
             .SingleOrDefaultAsync(cancellationToken)
             .ConfigureAwait(false)
             ?? throw new RefusalException(RefusalCodes.ServiceNotFound, RefusalKind.NotFound);
-        if (!listing.Linked)
+        if (!listing.Linked || listing.MemberId is not { } professional)
         {
             throw new RefusalException(RefusalCodes.ProfessionalNotLinked, RefusalKind.Conflict);
         }
@@ -88,9 +88,9 @@ internal sealed class RequestBookingHandler(IAppDbContext db, ICurrentMember cur
             text += $"\n\n{request.Message.Trim()}";
         }
 
-        var answer = await sender.Send(new SendDirectMessageCommand(current.Id, listing.MemberId, text), cancellationToken).ConfigureAwait(false);
+        var answer = await sender.Send(new SendDirectMessageCommand(current.Id, professional, text), cancellationToken).ConfigureAwait(false);
         return answer.Code is null
-            ? new BookingRequestDto(listing.MemberId)
+            ? new BookingRequestDto(professional)
             : throw DirectChat.Unavailable();
     }
 }

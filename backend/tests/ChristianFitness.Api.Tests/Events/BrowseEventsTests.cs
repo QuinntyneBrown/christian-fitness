@@ -74,7 +74,7 @@ public sealed class BrowseEventsTests(BrowseEventsFactory factory) : IClassFixtu
         var ours = page.GetProperty("events").EnumerateArray().Where(e => e.GetProperty("id").GetString() is { } id && (id == later.ToString() || id == sooner.ToString())).ToList();
         Assert.Equal([sooner.ToString(), later.ToString()], ours.Select(e => e.GetProperty("id").GetString()));
         Assert.Equal(
-            ["area", "capacity", "category", "going", "id", "imageKey", "place", "priceCents", "series", "startsAt", "title"],
+            ["area", "capacity", "category", "external", "going", "id", "imageKey", "place", "priceCents", "series", "startsAt", "title"],
             ours[1].EnumerateObject().Select(p => p.Name).Order(StringComparer.Ordinal));
         // A standalone event is part of no series (ADR 0093).
         Assert.Equal(JsonValueKind.Null, ours[1].GetProperty("series").ValueKind);

@@ -80,6 +80,37 @@ public sealed class Event
     /// <summary>The longest topic a session takes.</summary>
     public const int TopicMaxLength = 200;
 
+    public const int SourceUrlMaxLength = 500;
+    public const int ExternalPriceMaxLength = 80;
+
+    /// <summary>The public page its facts came from, when it was imported (L2-081; ADR 0119), or none.</summary>
+    public string? SourceUrl { get; private set; }
+
+    /// <summary>
+    /// The organizer's own sign-up page. An event with one is run by someone else: members sign up
+    /// there, and Christian Fitness holds no places for it (L2-082; ADR 0120).
+    /// </summary>
+    public string? SignUpUrl { get; private set; }
+
+    /// <summary>The organizer's price as they publish it, or none when they publish none.</summary>
+    public string? ExternalPrice { get; private set; }
+
+    /// <summary>Whether someone else runs it and takes the sign-ups.</summary>
+    public bool IsExternal => SignUpUrl is not null;
+
+    /// <summary>
+    /// Marks it as another organizer's event, from the page at <paramref name="sourceUrl"/>. It takes
+    /// no Christian Fitness registration, so it has no price of ours; the capacity it keeps is never shown.
+    /// </summary>
+    public void ListFrom(string sourceUrl, string signUpUrl, string? price)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sourceUrl);
+        ArgumentException.ThrowIfNullOrWhiteSpace(signUpUrl);
+        SourceUrl = sourceUrl.Trim();
+        SignUpUrl = signUpUrl.Trim();
+        ExternalPrice = string.IsNullOrWhiteSpace(price) ? null : price.Trim();
+    }
+
     /// <summary>
     /// Counts the places taken; the store refuses a save whose count is no longer the one read, so
     /// two registrations for the last place cannot both commit (L2-011 AC3; ADR 0033).

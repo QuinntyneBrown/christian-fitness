@@ -18,6 +18,9 @@ public static class RefusalCodes
     /// <summary>The event has no place left (L2-011 AC2; ADR 0032).</summary>
     public const string EventFull = "event_full";
 
+    /// <summary>Another organizer runs the event and takes its sign-ups (L2-082 AC2; ADR 0120).</summary>
+    public const string ExternalEvent = "external_event";
+
     /// <summary>The event has started, so a place can no longer be given up (L2-012 AC2; ADR 0034).</summary>
     public const string EventStarted = "event_started";
 

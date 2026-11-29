@@ -5,6 +5,7 @@ using ChristianFitness.Application.Errors;
 using ChristianFitness.Domain.Members;
 using ChristianFitness.Domain.Services;
 using FluentValidation;
+using FluentValidation.Results;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -116,6 +117,13 @@ internal sealed class UpdateListingHandler(IAppDbContext db, ICurrentMember curr
         ArgumentNullException.ThrowIfNull(request);
         var listing = await db.ServiceListings.SingleOrDefaultAsync(l => l.Id == request.Id, cancellationToken).ConfigureAwait(false)
             ?? throw new RefusalException(RefusalCodes.ServiceNotFound, RefusalKind.NotFound);
+        // One listed from a public page is reached only through its own link (L2-083 AC4).
+        if (listing.SourceUrl is not null && string.IsNullOrWhiteSpace(request.ContactUrl))
+        {
+            throw new ValidationException(
+                [new ValidationFailure(nameof(request.ContactUrl), "Keep the professional's own link") { ErrorCode = EditListingRules.ContactLinkInvalid }]);
+        }
+
         ListServicesRules.TryCategory(request.Category.Trim(), out var category);
         listing.Update(request.Name, request.Role, category, request.Where, request.Price, request.Credentials, request.About, request.ContactUrl);
         audit.Record(current.Id, RecordType, listing.Id);
