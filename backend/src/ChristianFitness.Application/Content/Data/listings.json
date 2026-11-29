@@ -1,1 +1,883 @@
-[]
+[
+  {
+    "key": "onechurch-to-interest-groups",
+    "kind": "church-ministry",
+    "name": "OneChurch.to Sports and Fitness Groups",
+    "tagline": "Church interest groups for pickleball, seniors' exercise, ping pong and running",
+    "area": "Scarborough, Toronto",
+    "description": "OneChurch.to says it belongs to the Pentecostal Assemblies of Canada. Its interest groups include pickleball (with a 65+ group), a 65+ exercise group, ping pong and a running group. Group pages place gym sessions at 2885 Kennedy Road, and the running group connects online through a Strava club. Check each group's page for current days and times.",
+    "focus": [
+      "Pickleball",
+      "Seniors' exercise",
+      "Ping pong",
+      "Running"
+    ],
+    "websiteUrl": "https://onechurch.to/interest-groups/",
+    "sourceUrl": "https://onechurch.to/interest-groups/"
+  },
+  {
+    "key": "portico-55-plus-pickleball",
+    "kind": "church-ministry",
+    "name": "PORTICO Community Church: 55+ Pickleball",
+    "tagline": "Church-gym pickleball for players aged 55 and over",
+    "area": "Mississauga",
+    "description": "PORTICO Community Church says it is part of the Western Ontario District of the Pentecostal Assemblies of Canada. It offers pickleball for beginner and advanced players aged 55 and over in its Mississauga church gym; the fall 2026 run was listed for Tuesdays and Thursdays through December 17. Check the church's events pages for current runs and times.",
+    "focus": [
+      "Pickleball",
+      "Ages 55+",
+      "Church gym"
+    ],
+    "websiteUrl": "https://www.porticocanada.ca/",
+    "sourceUrl": "https://www.porticocanada.ca/all-campus-events/pickleball-nov3"
+  },
+  {
+    "key": "hope-city-church-brampton",
+    "kind": "church-ministry",
+    "name": "Hope City Church Brampton",
+    "tagline": "A Brampton church that has listed free pickleball, seniors' fitness and basketball",
+    "area": "Brampton",
+    "description": "Hope City Church Brampton has listed free recreation at its Bramalea Road site, including community pickleball, a fitness class for adults aged 55 and over, and a short basketball run for young adults aged 18 to 35. Some of these run for limited periods, so check the church's events page for what is on now.",
+    "focus": [
+      "Pickleball",
+      "Seniors' fitness",
+      "Basketball",
+      "Free"
+    ],
+    "websiteUrl": "https://www.hopecitybrampton.com",
+    "sourceUrl": "https://www.hopecitybrampton.com/event-details/community-pickleball-2026-09-22-18-00"
+  },
+  {
+    "key": "renew-church-milton-pickleball",
+    "kind": "church-ministry",
+    "name": "Renew Church: Pickleball in Milton",
+    "tagline": "Weekly adult pickleball hosted by a Milton church, for all levels",
+    "area": "Milton",
+    "description": "Renew Church describes itself as a Christian community in Milton. Through its Renew Connect initiative it hosts weekly adult pickleball for all experience levels, with spare paddles for newcomers. The church says games are outdoors in summer and in indoor gyms in colder months. Check its community activities page for the current time and place.",
+    "focus": [
+      "Pickleball",
+      "All levels",
+      "Community"
+    ],
+    "websiteUrl": "https://renewchurch.ca/milton-community-activities/",
+    "sourceUrl": "https://renewchurch.ca/milton-community-activities/"
+  },
+  {
+    "key": "cornerstone-recreation-markham",
+    "kind": "church-ministry",
+    "name": "Cornerstone Recreation",
+    "tagline": "A Markham church's recreation programs for getting active and building community",
+    "area": "Markham",
+    "description": "Cornerstone Christian Community Church runs Cornerstone Recreation at 9680 Ninth Line, with the line 'Getting Active. Getting Social. Building Community.' Its programs have included cardio fitness, free gentle fitness for ages 55+, pickleball, volleyball, men's basketball, table tennis and tai chi. Fees, ages and openings differ by program, and some fill up, so check the recreation page.",
+    "focus": [
+      "Fitness classes",
+      "Pickleball",
+      "Tai chi",
+      "Volleyball"
+    ],
+    "websiteUrl": "https://cornerstonechurch.ca/recreation/",
+    "sourceUrl": "https://cornerstonechurch.ca/recreation/"
+  },
+  {
+    "key": "cornerstone-chinese-alliance-sports",
+    "kind": "church-ministry",
+    "name": "Cornerstone Chinese Alliance Church Sports",
+    "tagline": "Drop-in volleyball and pickleball, plus summer church-league softball",
+    "area": "Markham",
+    "description": "Cornerstone Chinese Alliance Church invites people of any skill level to drop in for casual play. It lists volleyball on Mondays and pickleball on Saturdays, and it plays summer softball in the Christian Community Softball Association. The church says schedules can change, so check its sports page and confirm before a first visit.",
+    "focus": [
+      "Volleyball",
+      "Pickleball",
+      "Softball",
+      "Drop-in"
+    ],
+    "websiteUrl": "https://www.ccac.church/eng/ministry/sports/",
+    "sourceUrl": "https://www.ccac.church/eng/ministry/sports/"
+  },
+  {
+    "key": "toronto-christian-community-church-sports",
+    "kind": "church-ministry",
+    "name": "Toronto Christian Community Church Sports Ministry",
+    "tagline": "Basketball, pickleball, badminton and softball at a Markham church",
+    "area": "Markham",
+    "description": "The sports ministry of Toronto Christian Community Church, at 100 Acadia Avenue in Markham, lists Friday basketball (registration required), pickleball and badminton on selected Sundays, and junior and senior softball teams in the CCSA. See the sports ministry page for current times and sign-up.",
+    "focus": [
+      "Basketball",
+      "Pickleball",
+      "Badminton",
+      "Softball"
+    ],
+    "websiteUrl": "https://tccc.ca/en/sports-ministry/",
+    "sourceUrl": "https://tccc.ca/en/sports-ministry/"
+  },
+  {
+    "key": "north-toronto-chinese-baptist-sports",
+    "kind": "church-ministry",
+    "name": "North Toronto Chinese Baptist Church Sports Ministries",
+    "tagline": "Church basketball, volleyball and softball in North York",
+    "area": "North York, Toronto",
+    "description": "North Toronto Chinese Baptist Church presents its sports ministries as a place to build community and enjoy friendly competition. It lists Monday-night basketball and Wednesday-night volleyball at 88 Finch Avenue West, plus a softball team in the CCSA. It says basketball and volleyball are also a chance to connect around the gospel message, and everyone is welcome whatever their faith background. See its page for sign-up and waiver steps.",
+    "focus": [
+      "Basketball",
+      "Volleyball",
+      "Softball"
+    ],
+    "websiteUrl": "https://ntcbc.org/en/sports-ministries/",
+    "sourceUrl": "https://ntcbc.org/en/sports-ministries/"
+  },
+  {
+    "key": "yorkminster-park-health-wellness",
+    "kind": "church-ministry",
+    "name": "Yorkminster Park Baptist Church Health and Wellness",
+    "tagline": "Parish nursing, a walking club and healthy-eating sessions",
+    "area": "Midtown, Toronto",
+    "description": "The Health and Wellness Committee at Yorkminster Park Baptist Church, 1585 Yonge Street, supports the ministry of parish nursing. Highlights it lists include health and wellness seminars, a walking club, healthy-eating sessions and first aid training, offered through the year. The page gives no walking-club schedule and points readers to the church's news and events for dates.",
+    "focus": [
+      "Parish nursing",
+      "Walking club",
+      "Health education"
+    ],
+    "websiteUrl": "https://www.yorkminsterpark.com/receive/health-wellness.php",
+    "sourceUrl": "https://www.yorkminsterpark.com/receive/health-wellness.php"
+  },
+  {
+    "key": "church-of-the-incarnation-seniors-exercise",
+    "kind": "church-ministry",
+    "name": "Church of the Incarnation Seniors' Exercise",
+    "tagline": "Free weekly exercise classes for seniors at a North York parish",
+    "area": "North York, Toronto",
+    "description": "The Church of the Incarnation describes itself as an Anglican church in the Diocese of Toronto. It lists free exercise classes for seniors on Tuesday and Thursday mornings. Check the church's announcements page, or contact the church, for current times and any eligibility details.",
+    "focus": [
+      "Seniors' exercise",
+      "Free"
+    ],
+    "websiteUrl": "https://www.cotitoronto.com/services",
+    "sourceUrl": "https://www.cotitoronto.com/services"
+  },
+  {
+    "key": "st-johns-united-oakville-exercise",
+    "kind": "church-ministry",
+    "name": "St. John's United Church Group Exercise",
+    "tagline": "Free group exercise classes hosted by an Oakville church",
+    "area": "Oakville",
+    "description": "St. John's United Church in Oakville says it hosts free group exercise classes at 262 Randall Street in partnership with Lifemark Seniors Wellness. The page lists Monday and Thursday classes including an osteoporosis primer, Pump It Up, seated yoga and seated tai chi. Registration is by phone, and donations toward space costs are welcome. Check the church's page for current times.",
+    "focus": [
+      "Seniors' exercise",
+      "Free",
+      "Tai chi",
+      "Strength"
+    ],
+    "websiteUrl": "https://stjohnsunited.ca",
+    "sourceUrl": "https://www.stjohnsunited.ca/news/free-group-exercise-classes"
+  },
+  {
+    "key": "fellowship-crc-time-for-exercise",
+    "kind": "church-ministry",
+    "name": "Fellowship CRC Toronto: Time for Exercise",
+    "tagline": "A free Friday walking group with refreshments in Etobicoke",
+    "area": "Etobicoke, Toronto",
+    "description": "Fellowship Christian Reformed Church of Toronto hosts Time for Exercise, a weekly walking group that meets on Friday mornings at 800 Burnhamthorpe Road. New walkers are welcome and all fitness levels are accommodated. Walks last up to an hour and are followed by refreshments, with no fee or reservation. The meeting time differs in summer, so check the church's events page.",
+    "focus": [
+      "Walking group",
+      "Free",
+      "Fellowship"
+    ],
+    "websiteUrl": "https://www.fellowshipetobicoke.com",
+    "sourceUrl": "https://www.fellowshipetobicoke.com/events/time-for-exercise/2026-12-04"
+  },
+  {
+    "key": "peoples-church-new-to-canada-sports",
+    "kind": "church-ministry",
+    "name": "The Peoples Church: New to Canada Community Sports",
+    "tagline": "Monthly social time and indoor sports in a Toronto church gym",
+    "area": "North York, Toronto",
+    "description": "The Peoples Church, 374 Sheppard Avenue East, runs New to Canada Community Sports: monthly social time and indoor sports such as badminton, volleyball and table tennis with other newcomers to Canada. The page says registration is not required. Check it for upcoming dates and times, which can differ from month to month.",
+    "focus": [
+      "Newcomers",
+      "Badminton",
+      "Volleyball",
+      "Table tennis"
+    ],
+    "websiteUrl": "https://thepeopleschurch.ca/activity/newcomers-sports/",
+    "sourceUrl": "https://thepeopleschurch.ca/activity/newcomers-sports/"
+  },
+  {
+    "key": "olqw-young-at-heart-seniors",
+    "kind": "church-ministry",
+    "name": "Our Lady Queen of the World: Young at Heart",
+    "tagline": "Exercise and line dancing in a Catholic parish's seniors group",
+    "area": "Richmond Hill",
+    "description": "The Young at Heart Seniors Group at Our Lady Queen of the World, a Roman Catholic parish in Richmond Hill, lists weekly activities that include a Tuesday exercise class, a Wednesday line dancing and fitness program (in the parish hall and on Zoom) and Thursday stretching and fall-prevention exercise. The bulletin says participants must be registered parishioners and members of the group. Check a recent parish bulletin for details.",
+    "focus": [
+      "Seniors",
+      "Exercise class",
+      "Line dancing",
+      "Fall prevention"
+    ],
+    "websiteUrl": "https://olqueenoftheworld.archtoronto.org/en",
+    "sourceUrl": "https://olqueenoftheworld.archtoronto.org/siteassets/bulletins/2026_11_29.pdf"
+  },
+  {
+    "key": "ontario-adventist-health-ministries",
+    "kind": "church-ministry",
+    "name": "Ontario Conference Adventist Health Ministries",
+    "tagline": "Seventh-day Adventist health ministry resources across Ontario",
+    "area": "Oshawa; Ontario-wide",
+    "description": "The Health Ministries department of the Ontario Conference of the Seventh-day Adventist Church says its mission is to reach Ontario cities where the church is present, or is to be established, with the Adventist health message through trained volunteers it calls medical missionaries. Its page offers resources such as a 2026 RESTORED health booklet and a 90-day guide to healthier living. The conference head office is in Oshawa.",
+    "focus": [
+      "Health ministry",
+      "Healthy living",
+      "Church resources"
+    ],
+    "websiteUrl": "https://adventistontario.org/ministries/health",
+    "sourceUrl": "https://adventistontario.org/ministries/health"
+  },
+  {
+    "key": "sanctuary-toronto",
+    "kind": "organization",
+    "name": "Sanctuary Toronto",
+    "tagline": "A Christian community with a health clinic, valuing people who are excluded",
+    "area": "Downtown, Toronto",
+    "description": "Sanctuary describes itself as a Christian community, and says people who are poor and excluded are particularly valued in it. Its work includes street outreach, community meals and a health clinic started in 2001 with registered nurses. Check the site for current drop-in times before visiting or referring someone.",
+    "focus": [
+      "Community health",
+      "Outreach",
+      "Community meals"
+    ],
+    "websiteUrl": "https://www.sanctuarytoronto.org",
+    "sourceUrl": "https://www.sanctuarytoronto.org/what-we-do"
+  },
+  {
+    "key": "christian-community-softball-association",
+    "kind": "organization",
+    "name": "Christian Community Softball Association (CCSA)",
+    "tagline": "Summer and fall church softball across the Greater Toronto Area",
+    "area": "Greater Toronto Area",
+    "description": "The Christian Community Softball Association partners with local churches through softball. It says that each summer and fall it organizes over 300 games for 1,500 athletes from 48 member churches in the Greater Toronto Area, with youth and adult divisions. Teams must be sponsored by a Christian church, and the association says it welcomes players of all faiths. It was formerly the Chinese Christian Softball Association.",
+    "focus": [
+      "Softball",
+      "Church league",
+      "Youth",
+      "Adults"
+    ],
+    "websiteUrl": "https://ccsasoftball.net/",
+    "sourceUrl": "https://ccsasoftball.net/about/"
+  },
+  {
+    "key": "fca-canada",
+    "kind": "organization",
+    "name": "Fellowship of Christian Athletes Canada",
+    "tagline": "Christian sports ministry with youth and adult programs",
+    "area": "Mississauga and Oakville",
+    "description": "FCA Canada gives its mission as 'To lead every coach and athlete into a growing relationship with Jesus Christ and His church.' In the GTA its sports page has listed youth and adult basketball at Hope Church Mississauga, plus youth basketball and youth soccer in Oakville. It also lists programs in the Hamilton area. Check the site for current seasons and registration.",
+    "focus": [
+      "Basketball",
+      "Soccer",
+      "Youth sports",
+      "Camps"
+    ],
+    "websiteUrl": "https://www.canadafca.ca/",
+    "sourceUrl": "https://www.canadafca.ca/fcasports"
+  },
+  {
+    "key": "kerr-street-mission",
+    "kind": "organization",
+    "name": "Kerr Street Mission",
+    "tagline": "Oakville mission with children's clubs, youth programs and sports camp",
+    "area": "Oakville",
+    "description": "Kerr Street Mission calls itself Oakville's Mission of Hope. Its child and youth programs include kids' clubs with sports and games, youth and leadership programs, and day and sports camps. It also lists food and family services. Check its website for current registration, eligibility and any fees.",
+    "focus": [
+      "Youth programs",
+      "Sports camp",
+      "Food support"
+    ],
+    "websiteUrl": "https://www.kerrstreet.com",
+    "sourceUrl": "https://www.kerrstreet.com/child-youth/"
+  },
+  {
+    "key": "yonge-street-mission",
+    "kind": "organization",
+    "name": "Yonge Street Mission",
+    "tagline": "A Christian social service provider offering free health and wellness support",
+    "area": "Toronto",
+    "description": "Yonge Street Mission says it is led by its Christian faith and describes itself as a local Christian social service provider. Its wellness page offers free, confidential health and wellness support that does not require an OHIP card, including mental health services, dental care and youth medical care. Eligibility and clinic calendars are on its site.",
+    "focus": [
+      "Community health",
+      "Mental health",
+      "Dental",
+      "Youth"
+    ],
+    "websiteUrl": "https://www.ysm.ca",
+    "sourceUrl": "https://www.ysm.ca/get-help/wellness/"
+  },
+  {
+    "key": "ymca-of-greater-toronto",
+    "kind": "organization",
+    "name": "YMCA of Greater Toronto",
+    "tagline": "A charity with health and fitness centres across the GTA",
+    "area": "Greater Toronto Area",
+    "description": "The YMCA of Greater Toronto describes itself as a charity focused on well-being and belonging. It lists health and fitness centres including Brampton, Markham, Mississauga, Oshawa and several in Toronto, with group fitness, personal training, aquatics, older-adult activities and recreational sports. Fees vary by location.",
+    "focus": [
+      "Fitness centres",
+      "Aquatics",
+      "Group fitness",
+      "Charity"
+    ],
+    "websiteUrl": "https://ymcagta.org/",
+    "sourceUrl": "https://ymcagta.org/about-us"
+  },
+  {
+    "key": "brampton-benders-running-club",
+    "kind": "organization",
+    "name": "Brampton Benders Running Club",
+    "tagline": "Volunteer-led running and walking for all levels in Brampton",
+    "area": "Brampton",
+    "description": "The Brampton Benders is a volunteer-led nonprofit promoting running, walking and physical activity in Brampton and nearby communities. It lists weekly group runs on Tuesday and Wednesday evenings and on weekend mornings from different meeting points, and welcomes runners and walkers of different paces. People can try a run before becoming members. Check the run schedule for current times and places.",
+    "focus": [
+      "Running",
+      "Walking",
+      "All levels",
+      "Nonprofit"
+    ],
+    "websiteUrl": "https://www.bramptonbenders.com/",
+    "sourceUrl": "https://www.bramptonbenders.com/"
+  },
+  {
+    "key": "bronte-runners",
+    "kind": "organization",
+    "name": "Bronte Runners",
+    "tagline": "A free community running club in Oakville",
+    "area": "Oakville",
+    "description": "Bronte Runners describes itself as a free, all-paces community running club with no fees or forms. Its site lists Wednesday evening runs from downtown Oakville and weekend morning social runs from the Bronte Harbour waterfront, and describes a sister group, Oakville Runners. Check the site for current times and routes.",
+    "focus": [
+      "Running",
+      "Free",
+      "All paces"
+    ],
+    "websiteUrl": "https://bronterunners.vercel.app/",
+    "sourceUrl": "https://bronterunners.vercel.app/"
+  },
+  {
+    "key": "running-rats-run-club",
+    "kind": "organization",
+    "name": "Running Rats Run Club",
+    "tagline": "A free Tuesday-evening downtown run club, founded in 2002",
+    "area": "Downtown, Toronto",
+    "description": "Running Rats describes itself as a friendly, inclusive Toronto run club for all genders and a range of paces; it asks that you can comfortably run 7 km. It lists a free weekly run on Tuesday evenings all year, meeting inside the Eaton Centre, with no bag check. First-time runners are asked to complete a form. Check the site for arrival and start times.",
+    "focus": [
+      "Running",
+      "Free",
+      "All paces"
+    ],
+    "websiteUrl": "https://www.runningrats.com/",
+    "sourceUrl": "https://www.runningrats.com/"
+  },
+  {
+    "key": "longboat-road-runners",
+    "kind": "organization",
+    "name": "Longboat Road Runners",
+    "tagline": "A not-for-profit Toronto running club with Wednesday and Sunday runs",
+    "area": "Toronto",
+    "description": "Longboat Road Runners calls itself a not-for-profit organization that loves to run, with a history reaching back to the 1980s. It lists Wednesday evening runs and Sunday morning runs from Toronto meeting points, and offers optional coaching to members. Check its website for current times, meeting places and membership details.",
+    "focus": [
+      "Running",
+      "Distance training",
+      "Nonprofit"
+    ],
+    "websiteUrl": "https://longboatroadrunners.com/",
+    "sourceUrl": "https://longboatroadrunners.com/about-longboat/"
+  },
+  {
+    "key": "high-park-rogue-runners",
+    "kind": "organization",
+    "name": "High Park Rogue Runners",
+    "tagline": "A volunteer-led run club based in Toronto's High Park",
+    "area": "High Park, Toronto",
+    "description": "Founded in 2015, the High Park Rogue Runners are a volunteer-led club based in High Park. They list Wednesday and Friday evening workouts and a Sunday morning long run, and ask that people joining can already run at least 6 km without stopping. Runs and training are free, with an expectation that members help with fundraising and volunteering. Check the site for current times.",
+    "focus": [
+      "Running",
+      "Training",
+      "Volunteer-led"
+    ],
+    "websiteUrl": "https://www.highparkroguerunners.com/",
+    "sourceUrl": "https://www.highparkroguerunners.com/"
+  },
+  {
+    "key": "toronto-trail-runners",
+    "kind": "organization",
+    "name": "Toronto Trail Runners",
+    "tagline": "A Toronto trail-running group with weekday and Saturday runs",
+    "area": "Toronto",
+    "description": "Toronto Trail Runners lists weekly trail runs on Tuesday and Wednesday evenings and Saturday mornings, for new and experienced trail runners. Its home page traces the group to 2012 and runs on trails near Edwards Gardens, Sunnybrook, Serena Gundy and E.T. Seton parks. Meeting places vary and are announced on its social channels. Check its website for current times and locations.",
+    "focus": [
+      "Trail running",
+      "Outdoors"
+    ],
+    "websiteUrl": "https://www.torontotrailrunners.ca/",
+    "sourceUrl": "https://www.torontotrailrunners.ca/"
+  },
+  {
+    "key": "simple-fitness-track-and-field",
+    "kind": "organization",
+    "name": "Simple Fitness Track and Field Club",
+    "tagline": "Track and field training in Mississauga",
+    "area": "Mississauga",
+    "description": "Simple Fitness is a track and field club that says it aims to develop a high level of track and field training in the Greater Toronto Area and across Ontario. It listed a 2026 to 2027 winter indoor program in Mississauga for children and youth aged 6 to 18, with a start date of November 1, 2026. Check the club's website for current programs, fees and openings.",
+    "focus": [
+      "Track and field",
+      "Running",
+      "Youth training"
+    ],
+    "websiteUrl": "https://www.simplefitness77.ca/",
+    "sourceUrl": "https://www.simplefitness77.ca/"
+  },
+  {
+    "key": "rise-up-fitness-oshawa",
+    "kind": "company",
+    "name": "Rise Up Fitness",
+    "tagline": "An Oshawa gym that describes itself as faith-based, with Christian values",
+    "area": "Oshawa",
+    "description": "Rise Up Fitness describes itself as a faith-based gym in Oshawa, rooted in Christian values, that aims to help people steward their bodies as temples. It lists bootcamp, strength and conditioning, family fitness, personal training and a Weights and Worship community class. The gym says you do not have to be Christian to attend. Check its website for class times and prices.",
+    "focus": [
+      "Faith-based gym",
+      "Bootcamp",
+      "Strength",
+      "Personal training"
+    ],
+    "websiteUrl": "https://riseupfitness.ca/",
+    "sourceUrl": "https://riseupfitness.ca/"
+  },
+  {
+    "key": "academy-of-lions",
+    "kind": "company",
+    "name": "Academy of Lions",
+    "tagline": "A Dundas West gym focused on group training and community since 2008",
+    "area": "Dundas West, Toronto",
+    "description": "Academy of Lions says it has been growing community through physical culture and mindful living since 2008. Its Dundas Street West gym lists group classes including cross-training, conditioning, gymnastics, powerlifting and a run club, as well as personal training. Membership prices are published on its site.",
+    "focus": [
+      "Gym",
+      "Strength",
+      "Group classes",
+      "Personal training"
+    ],
+    "websiteUrl": "https://academyoflions.com/",
+    "sourceUrl": "https://academyoflions.com/"
+  },
+  {
+    "key": "high-octane-training-therapy",
+    "kind": "company",
+    "name": "High Octane Training + Therapy",
+    "tagline": "A Mississauga private gym with personal training and a health clinic",
+    "area": "Mississauga",
+    "description": "High Octane presents itself as an integrated health and fitness centre in Mississauga. It offers a large private gym, personal training and a young-athlete program, with an integrated clinic whose services include physiotherapy, chiropractic and massage therapy. Check its site for current offers.",
+    "focus": [
+      "Private gym",
+      "Personal training",
+      "Young athletes",
+      "Clinic"
+    ],
+    "websiteUrl": "https://highoctanetraining.ca/",
+    "sourceUrl": "https://highoctanetraining.ca/"
+  },
+  {
+    "key": "retraine-pickering",
+    "kind": "company",
+    "name": "Retraine",
+    "tagline": "A private training studio in Pickering serving Durham Region",
+    "area": "Pickering",
+    "description": "Retraine is a private training studio in Pickering that also names Ajax, Whitby, Oshawa and Scarborough as areas it serves. It focuses on strength, conditioning, mobility and nutrition coaching with a limited membership, and offers a free introduction.",
+    "focus": [
+      "Private studio",
+      "Strength",
+      "Mobility"
+    ],
+    "websiteUrl": "https://retraine.ca/",
+    "sourceUrl": "https://retraine.ca/"
+  },
+  {
+    "key": "pickering-personal-training",
+    "kind": "company",
+    "name": "Pickering Personal Training",
+    "tagline": "In-home and studio training in west Durham and West Hill",
+    "area": "Pickering, Ajax, Whitby",
+    "description": "Pickering Personal Training serves Pickering, Ajax, Whitby and West Hill in Scarborough. It was founded on in-home personal training and also lists studio sessions, dryland training, Muay Thai and kickboxing, nutrition support, fall-prevention programs for seniors and workplace workshops.",
+    "focus": [
+      "Personal training",
+      "In-home",
+      "Seniors"
+    ],
+    "websiteUrl": "https://www.pickeringpersonaltraining.ca/",
+    "sourceUrl": "https://www.pickeringpersonaltraining.ca/"
+  },
+  {
+    "key": "rtb-fitness-brampton",
+    "kind": "company",
+    "name": "RTB Fitness",
+    "tagline": "In-home and online personal training based in Brampton",
+    "area": "Brampton; GTA",
+    "description": "RTB Fitness offers in-home personal training in Brampton and says its services are available across the GTA and Ontario. It also lists online, gym-based, corporate and seniors' training, and nutrition coaching. Contact the business for prices.",
+    "focus": [
+      "In-home training",
+      "Online coaching",
+      "Seniors"
+    ],
+    "websiteUrl": "https://rtbelite.com/",
+    "sourceUrl": "https://rtbelite.com/"
+  },
+  {
+    "key": "merrithew",
+    "kind": "company",
+    "name": "Merrithew",
+    "tagline": "Pilates equipment and STOTT PILATES education, with a Scarborough address",
+    "area": "Scarborough, Toronto",
+    "description": "Merrithew says it is shaping the culture of mindful movement. It makes reformers and other exercise equipment, runs STOTT PILATES instructor education and offers digital workouts. Its site gives a Tapscott Road address in Scarborough.",
+    "focus": [
+      "Pilates equipment",
+      "Instructor education",
+      "Digital workouts"
+    ],
+    "websiteUrl": "https://www.merrithew.com/",
+    "sourceUrl": "https://www.merrithew.com/about"
+  },
+  {
+    "key": "salvation-army",
+    "kind": "church-ministry",
+    "name": "The Salvation Army (Santa Shuffle)",
+    "tagline": "A holiday fun run and elf walk supporting local Salvation Army work.",
+    "area": "Canada-wide, with a Toronto event",
+    "description": "The Salvation Army holds the Santa Shuffle in communities across Canada, in partnership with Running Room, to raise money for its local programs and services.",
+    "focus": [
+      "Charity run",
+      "Community support"
+    ],
+    "websiteUrl": "https://www.santashuffle.ca/",
+    "sourceUrl": "https://www.santashuffle.ca/"
+  },
+  {
+    "key": "lululemon",
+    "kind": "company",
+    "name": "lululemon",
+    "tagline": "Community movement events hosted by local stores.",
+    "area": "Scarborough and Markham",
+    "description": "lululemon lists free community sessions on Eventbrite. The two included here come from its Scarborough Town Centre store, with ScarboroRuns, and from lululemon Markville.",
+    "focus": [
+      "Community run",
+      "Strength training"
+    ],
+    "websiteUrl": "https://www.eventbrite.ca/o/lululemon-membership-108484314421",
+    "sourceUrl": "https://www.eventbrite.ca/o/lululemon-membership-108484314421"
+  },
+  {
+    "key": "resolution-run",
+    "kind": "organization",
+    "name": "Exhibition Place Resolution Run",
+    "tagline": "A New Year's Day 5K at Exhibition Place.",
+    "area": "Exhibition Place, Toronto",
+    "description": "A timed 5K held on New Year's Day. Exhibition Place lists it among its events, and the registration page credits the venue as a foundational partner.",
+    "focus": [
+      "5K",
+      "Road race"
+    ],
+    "websiteUrl": "https://raceroster.com/events/2027/165659/exhibition-place-resolution-run",
+    "sourceUrl": "https://www.explace.on.ca/"
+  },
+  {
+    "key": "running-room",
+    "kind": "company",
+    "name": "Running Room",
+    "tagline": "A running retailer that hosts community fun runs.",
+    "area": "Toronto",
+    "description": "Running Room hosts New Year's runs in a number of Canadian communities, including one from its Beaches store in Toronto.",
+    "focus": [
+      "Fun run",
+      "Running"
+    ],
+    "websiteUrl": "https://www.runningroom.com/",
+    "sourceUrl": "https://raceroster.com/events/2027/115560/running-room-new-years-run-toronto"
+  },
+  {
+    "key": "canada-running-series",
+    "kind": "company",
+    "name": "Canada Running Series",
+    "tagline": "Road races in Toronto and Vancouver.",
+    "area": "Toronto",
+    "description": "Canada Running Series aims to build community through running. Its Toronto calendar includes the Spring Run-Off, the Under Armour Toronto 10K and Move Your Paws.",
+    "focus": [
+      "Road racing",
+      "Community running"
+    ],
+    "websiteUrl": "https://canadarunningseries.com/",
+    "sourceUrl": "https://canadarunningseries.com/"
+  },
+  {
+    "key": "the-dam",
+    "kind": "organization",
+    "name": "The Dam",
+    "tagline": "Work with youth and young adults in Mississauga.",
+    "area": "Mississauga",
+    "description": "The Dam works with youth and young adults so that they can belong and grow, and says it has done this since 1995.",
+    "focus": [
+      "Youth",
+      "Community"
+    ],
+    "websiteUrl": "https://www.thedam.org/",
+    "sourceUrl": "https://www.thedam.org/about"
+  },
+  {
+    "key": "armagh",
+    "kind": "organization",
+    "name": "Armagh",
+    "tagline": "Transitional supportive housing for women in Peel.",
+    "area": "Peel Region",
+    "description": "Armagh provides transitional supportive housing in Peel for women, with or without children, who have experienced abuse.",
+    "focus": [
+      "Housing",
+      "Women",
+      "Families"
+    ],
+    "websiteUrl": "https://www.armaghhouse.ca/",
+    "sourceUrl": "https://www.armaghhouse.ca/"
+  },
+  {
+    "key": "regeneration",
+    "kind": "organization",
+    "name": "Regeneration Outreach Community",
+    "tagline": "Daily care for neighbours in need in Brampton.",
+    "area": "Brampton",
+    "description": "Regeneration offers meals, groceries, showers, help with identification, health care and community to people in Brampton facing homelessness, poverty or isolation.",
+    "focus": [
+      "Homelessness",
+      "Food",
+      "Community"
+    ],
+    "websiteUrl": "https://regenbrampton.com/",
+    "sourceUrl": "https://regenbrampton.com/"
+  },
+  {
+    "key": "doors-of-compassion",
+    "kind": "organization",
+    "name": "CFOC Doors of Compassion",
+    "tagline": "Shelter and food security support in Durham.",
+    "area": "Durham Region",
+    "description": "CFOC Doors of Compassion supports individuals and families facing homelessness, poverty or food insecurity through emergency shelter, a service hub and a food bank.",
+    "focus": [
+      "Shelter",
+      "Food security"
+    ],
+    "websiteUrl": "https://doorsofcompassion.ca/",
+    "sourceUrl": "https://doorsofcompassion.ca/"
+  },
+  {
+    "key": "food-for-life",
+    "kind": "organization",
+    "name": "Food for Life",
+    "tagline": "Food rescue serving Halton and Hamilton.",
+    "area": "Halton and Hamilton",
+    "description": "Food for Life is a food rescue charity that collects surplus healthy food and gets it to neighbours in Halton and Hamilton who need it.",
+    "focus": [
+      "Food rescue",
+      "Food security"
+    ],
+    "websiteUrl": "https://foodforlife.ca/",
+    "sourceUrl": "https://foodforlife.ca/"
+  },
+  {
+    "key": "vr-pro",
+    "kind": "company",
+    "name": "VR Pro",
+    "tagline": "The team behind the Chilly Half Marathon.",
+    "area": "Greater Toronto and Hamilton Area",
+    "description": "VR Pro presents the Chilly Half Marathon in Burlington.",
+    "focus": [
+      "Half marathon",
+      "Road racing"
+    ],
+    "websiteUrl": "https://www.vrpro.ca/",
+    "sourceUrl": "https://www.vrpro.ca/"
+  },
+  {
+    "key": "achilles-canada",
+    "kind": "organization",
+    "name": "Achilles Canada",
+    "tagline": "Running beyond disability.",
+    "area": "Toronto",
+    "description": "A non-profit that gives people with a range of disabilities the chance to enjoy the physical, mental and community benefits of running, with training and support from members of its local chapters. It is linked with the Toronto St. Patrick's Day Run.",
+    "focus": [
+      "Adaptive running",
+      "Charity"
+    ],
+    "websiteUrl": "https://achillescanada.ca/",
+    "sourceUrl": "https://achillescanada.ca/"
+  },
+  {
+    "key": "mississauga-marathon",
+    "kind": "organization",
+    "name": "Beneva Mississauga Marathon",
+    "tagline": "A spring road race weekend in Mississauga.",
+    "area": "Mississauga",
+    "description": "A race weekend offering a marathon, half marathon, 10K, 5K and the Tims Trots for children.",
+    "focus": [
+      "Marathon",
+      "Road racing"
+    ],
+    "websiteUrl": "https://www.mississaugamarathon.com/",
+    "sourceUrl": "https://www.mississaugamarathon.com/"
+  },
+  {
+    "key": "toronto-marathon",
+    "kind": "organization",
+    "name": "Toronto Marathon",
+    "tagline": "A spring race weekend in Toronto.",
+    "area": "Toronto",
+    "description": "The Toronto Marathon, a Running First event, offers several distances. According to the organizer, people running and walking in it have brought in over $8 million for The Princess Margaret Cancer Foundation from 1995 onward.",
+    "focus": [
+      "Marathon",
+      "Run and walk",
+      "Charity"
+    ],
+    "websiteUrl": "https://www.torontomarathon.com/",
+    "sourceUrl": "https://www.torontomarathon.com/"
+  },
+  {
+    "key": "toronto-womens-run-series",
+    "kind": "organization",
+    "name": "Toronto Women's Run Series",
+    "tagline": "A series of women's road runs in Toronto.",
+    "area": "Toronto",
+    "description": "Spring, summer and fall races for women, intended for recreational and competitive runners and for anyone who simply wants to stay active.",
+    "focus": [
+      "Women's running",
+      "5K",
+      "10K"
+    ],
+    "websiteUrl": "https://www.towomensruns.com/",
+    "sourceUrl": "https://www.towomensruns.com/events/toronto-womens-10k-5k-spring/"
+  },
+  {
+    "key": "bronte-harbour-classic",
+    "kind": "company",
+    "name": "Bronte Harbour Classic (TapeGeeks)",
+    "tagline": "A Father's Day race on the Oakville waterfront.",
+    "area": "Oakville",
+    "description": "TapeGeeks produces this Oakville waterfront race, with support from Bronte Runners and local community partners.",
+    "focus": [
+      "Road racing",
+      "Family"
+    ],
+    "websiteUrl": "https://www.bronteharbourclassic.com/",
+    "sourceUrl": "https://www.bronteharbourclassic.com/"
+  },
+  {
+    "key": "ssjd",
+    "kind": "church-ministry",
+    "name": "The Sisterhood of St. John the Divine",
+    "tagline": "An Anglican women's religious community.",
+    "area": "North York, Toronto",
+    "description": "Founded in Toronto in 1884, the Sisterhood is a religious community for women within the Anglican Church of Canada. It offers retreats and quiet days, and its convent is in Toronto.",
+    "focus": [
+      "Retreats",
+      "Prayer",
+      "Anglican"
+    ],
+    "websiteUrl": "https://ssjd.ca/",
+    "sourceUrl": "https://ssjd.ca/"
+  },
+  {
+    "key": "st-augustines-seminary",
+    "kind": "church-ministry",
+    "name": "St. Augustine's Seminary of Toronto",
+    "tagline": "The major seminary of the Catholic Archdiocese of Toronto.",
+    "area": "Scarborough, Toronto",
+    "description": "The seminary prepares candidates for the Catholic priesthood and also forms men and women for other ministries. It is a founding member of the Toronto School of Theology.",
+    "focus": [
+      "Catholic",
+      "Theology",
+      "Formation"
+    ],
+    "websiteUrl": "https://staugustines.on.ca/",
+    "sourceUrl": "https://staugustines.on.ca/about"
+  },
+  {
+    "key": "acts-canada",
+    "kind": "church-ministry",
+    "name": "ACTS Canada",
+    "tagline": "Catholic parish retreats for men and for women.",
+    "area": "Ontario",
+    "description": "ACTS retreats are three-day Catholic retreats led by clergy, certified spiritual companions and earlier participants, with separate weekends for men and women. Their themes are Adoration, Community, Theology and Service.",
+    "focus": [
+      "Catholic",
+      "Retreats"
+    ],
+    "websiteUrl": "https://actscanada.org/",
+    "sourceUrl": "https://actscanada.org/about-acts/"
+  },
+  {
+    "key": "the-ark",
+    "kind": "organization",
+    "name": "The Ark",
+    "tagline": "Faith-centred group fitness around the GTA.",
+    "area": "Greater Toronto Area",
+    "description": "The Ark runs group fitness classes around the GTA for Christians who want to train while expressing their faith, with the aim of honouring God through movement.",
+    "focus": [
+      "Group fitness",
+      "Christian community"
+    ],
+    "websiteUrl": "https://www.eventbrite.ca/o/the-ark-121075392292",
+    "sourceUrl": "https://www.eventbrite.ca/o/the-ark-121075392292"
+  },
+  {
+    "key": "heart-comonos",
+    "kind": "organization",
+    "name": "Heart Comonos",
+    "tagline": "Connection and wellness in Cooksville.",
+    "area": "Cooksville, Mississauga",
+    "description": "Heart Comonos began in 1987 as a faith community and today works to help people in Cooksville connect, belong and build a healthy neighbourhood that includes people of all backgrounds.",
+    "focus": [
+      "Community",
+      "Wellness"
+    ],
+    "websiteUrl": "https://heartcomonos.ca/Home-Page.php",
+    "sourceUrl": "https://heartcomonos.ca/About-Us/Our-History.php"
+  },
+  {
+    "key": "tyndale",
+    "kind": "organization",
+    "name": "Tyndale University",
+    "tagline": "A Christian university and seminary in Toronto.",
+    "area": "Toronto",
+    "description": "Tyndale is a faith-based university and seminary in Toronto. Its Wellness Centre offers mental health training to pastors and other ministry leaders.",
+    "focus": [
+      "Education",
+      "Mental health"
+    ],
+    "websiteUrl": "https://www.tyndale.ca/",
+    "sourceUrl": "https://www.tyndale.ca/events/mental-health-training-for-pastors-ministry-leaders-0"
+  },
+  {
+    "key": "get-well-fht",
+    "kind": "organization",
+    "name": "Get Well Family Health Team",
+    "tagline": "Team-based primary care in North York.",
+    "area": "North York, Toronto",
+    "description": "A family health team where physicians and other health professionals share patient care. It also offers chronic condition programs and health promotion workshops.",
+    "focus": [
+      "Primary care",
+      "Health workshops"
+    ],
+    "websiteUrl": "https://getwellteam.ca/",
+    "sourceUrl": "https://getwellteam.ca/what-is-gwfht/"
+  },
+  {
+    "key": "run-for-women",
+    "kind": "organization",
+    "name": "Shoppers Drug Mart Run for Women",
+    "tagline": "Community runs and walks for women's mental health.",
+    "area": "Markham and other Canadian communities",
+    "description": "A national series of community runs and walks raising money for local women's mental health programs. The Markham event supports programs at Markham Stouffville Hospital.",
+    "focus": [
+      "Women's mental health",
+      "Run and walk"
+    ],
+    "websiteUrl": "https://www.runforwomen.ca/",
+    "sourceUrl": "https://www.runforwomen.ca/"
+  }
+]
