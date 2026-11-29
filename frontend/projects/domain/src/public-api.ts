@@ -116,6 +116,8 @@ export * from './news/story-actions';
 export * from './news/copied-flag';
 export * from './news/story-reads';
 export * from './news/front-page';
+export * from './news/topics';
+export * from './news/topic-menu-store';
 export * from './feedback/feedback-form';
 export * from './news/subscribe';
 export * from './news/feeds';
