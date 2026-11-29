@@ -98,13 +98,15 @@ has no footer (`L2-008` AC5).
   [navigate topics](../../news/navigate-topics/README.md),
   [search the site](../../news/search-site/README.md)). The routed pages draw them below the
   header, so `MemberShell` does not change and no other member screen has them. No destination is
-  current there. The footer runs below the topic menu and the page together. This is **designed,
-  not yet built** ([ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md)).
+  current there. The footer runs below the topic menu and the page together. The topic navigation
+  is built; site search is **designed, not yet built**
+  ([ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md)).
 - **Header from 768 px to 991 px** — the mock header was wider than a 768 px window. In this range
   the mocks show the lockup as the seal alone, with tighter spacing and padding and links 44 px
   tall, so every destination and Sign out stay in view without the page scrolling sideways
-  (design system `brand-lockup` and `top-bar`). Whether the built header overflows there has not
-  been checked.
+  (design system `brand-lockup` and `top-bar`). The built header does overflow: measured in
+  Chromium on 29 November 2026, a member page is 884 px wide in a window of 768 to 880 px, on Home
+  as on a topic page. This is **designed, not yet built**.
 - **Breakpoints** — XS, SM and MD come from `docs/design-system/tokens`; CSS media queries switch
   between header and bottom bar.
 

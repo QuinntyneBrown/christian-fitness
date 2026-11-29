@@ -9,7 +9,7 @@ Angular screen, and acceptance tests (ATDD). Each journey also carries its share
 cross-cutting requirements in `specs/L2.md` (security, performance, accessibility, telemetry,
 audit), so those are not listed on their own.
 
-**% complete:** 100% (37 of 37 journeys; 121 of 121 days)
+**% complete:** 100% (38 of 38 journeys; 124 of 124 days)
 
 | #   | Journey                                | App    | Description                                                                                                    | Effort (days) |
 | --- | -------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------- | ------------- |
@@ -50,6 +50,7 @@ audit), so those are not listed on their own.
 | 35  | ✅ Download my data                    | Member | Request a .zip of my data and download it from a private link.                                                 | 3             |
 | 36  | ✅ Delete my account                   | Member | Delete my account, restore it within 30 days, and have it erased after.                                        | 4             |
 | 37  | ✅ Fill the site with sourced content   | Both   | Real, sourced events, stories, listings and professionals, brought in by `cf seed`; other organizers' events link to their sign-up. | 8             |
+| 38  | ✅ Move between topics                 | Member | Reach every topic's page from the popular topics, a left menu or its flyout, on the news pages. | 3             |
 
 ## Where each journey is specified
 
@@ -95,9 +96,13 @@ under `detailed-designs/` and the mocks under `mocks/` (pages, dialogs and notif
 | 35  | L2-066 AC1–3, AC10                                                       | preferences/download-and-delete-data                              | preferences, download, email-download-ready                             |
 | 36  | L2-066 AC4–9, AC11; ADR 0078                                             | preferences/download-and-delete-data                              | delete-account, email-deletion-requested, email-deletion-done, sign-in  |
 | 37  | L2-081 to L2-085                                                         | operations/import-shipped-content                                 | events, event-detail, services, directory-listing                       |
+| 38  | L2-088 (not search); L2-089 AC1, AC10; L2-008 AC6 (not search)          | news/navigate-topics                                              | landing, topic-landing, story, topic-menu                               |
 
 ## Notes
 
+- **Topics still to build.** Journey 38 is the navigation only. Filing stories under topics
+  (`L2-087` AC3–6), a topic page's stories (`L2-089` AC2–9), the front page's topic rows
+  (`L2-001` AC12) and site search (`L2-090`) are not journeys here yet, and are not counted above.
 - **Order.** Accounts come first: the legal pages (1) are linked from every Join and sign-in
   screen, Google sign-in (2) needs them, and staff sign-in (3) moves to Google before any new
   console area is built, so no new area is tested against the password and two-step flow ADR 0074

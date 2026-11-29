@@ -76,6 +76,11 @@
   }
 }
 
+.masthead__menu .icon--md {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+
 .masthead__topics {
   display: flex;
   align-items: stretch;
