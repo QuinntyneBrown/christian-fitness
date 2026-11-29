@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — Backfill at release
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Release" as who
+box "Frontend — Admin web app" #E0F2FE
+  participant "Story editor" as editor
+end box
+box "Backend — Christian Fitness API" #D1FADF
+  participant "cf embed" as entry
+end box
+box "Backend — Application and Domain" #ECFDF3
+  participant "EmbedPendingContentHandler" as job
+  participant "SearchableText" as text
+end box
+box "Backend — Infrastructure" #FFF4E5
+  participant "AzureOpenAiEmbeddings" as embed
+  database "PostgreSQL + pgvector" as db
+end box
+participant "Azure OpenAI" as aoai
+
+who -> entry : cf embed, after cf migrate and cf seed
+loop until nothing is pending
+  entry -> job : EmbedPendingContentCommand
+  job -> db : Pending items
+  job -> text : Text and hash
+  job -> embed : EmbedAsync(batch)
+  embed -> aoai : POST embeddings
+  job -> db : Upsert SearchEmbedding rows
+end
+entry --> who : Made n; a second run makes none (L2-091 AC6)
+@enduml

@@ -1,0 +1,68 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Index content by meaning
+
+enum SearchKind {
+  Story
+  Event
+  Listing
+}
+class SearchEmbedding {
+  +SearchKind Kind
+  +Guid ItemId
+  +Vector Embedding
+  +string TextHash
+  +DateTimeOffset MadeAt
+}
+class SearchableText {
+  +Of(story) : SearchableItem
+  +Of(event) : SearchableItem
+  +Of(listing) : SearchableItem
+}
+class SearchableItem {
+  +SearchKind Kind
+  +Guid ItemId
+  +string Text
+  +string Hash
+}
+class EmbedPendingContentCommand {
+  +int BatchSize
+}
+class EmbedPendingContentHandler {
+  +Handle(command) : EmbedResult
+}
+class EmbedResult {
+  +int Made
+  +int Failed
+}
+interface IEmbeddings {
+  +EmbedAsync(texts) : float[][]
+}
+class AzureOpenAiEmbeddings
+class EmbeddingsOptions {
+  +Uri Endpoint
+  +string Deployment
+  +string ApiKey
+  +int Dimensions
+}
+
+SearchEmbedding --> SearchKind
+SearchableItem --> SearchKind
+SearchableText ..> SearchableItem : builds
+EmbedPendingContentHandler ..> EmbedPendingContentCommand : handles
+EmbedPendingContentHandler ..> EmbedResult : answers
+EmbedPendingContentHandler --> SearchableText
+EmbedPendingContentHandler --> IEmbeddings
+EmbedPendingContentHandler ..> SearchEmbedding : upserts
+AzureOpenAiEmbeddings ..|> IEmbeddings
+AzureOpenAiEmbeddings --> EmbeddingsOptions
+@enduml

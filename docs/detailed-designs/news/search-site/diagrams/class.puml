@@ -11,14 +11,14 @@ skinparam class {
 }
 title Class structure — Search the site
 
-interface StorySearchState {
+interface SiteSearchState {
   +text() : string
   +phase() : SearchPhase
   +type(text)
   +retry()
   +dispose()
 }
-class StorySearchStore
+class SiteSearchStore
 enum SearchPhase {
   latest
   searching
@@ -26,30 +26,38 @@ enum SearchPhase {
   noMatch
   failed
 }
-interface StorySearchApi {
+interface SiteSearchApi {
   +search(text)
 }
-class HttpStorySearchService
-class SearchStoriesQuery {
+class HttpSiteSearchService
+class SearchSiteQuery {
   +string? Text
 }
-class SearchStoriesHandler {
-  +Handle(query): StorySearchDto
+class SearchSiteHandler {
+  +Handle(query) : SiteSearchDto
 }
-class StorySearchDto {
-  +StorySearchResultDto[] Stories
+interface IEmbeddings {
+  +EmbedAsync(text) : float[]
 }
-class StorySearchResultDto {
-  +string Slug
-  +string? Topic
-  +string Headline
+interface ISimilarSearch {
+  +ClosestAsync(kind, embedding, limit, floor) : SimilarItem[]
+}
+class AzureOpenAiEmbeddings
+class PgvectorSimilarSearch
+class SiteSearchDto {
+  +StoryResultDto[] Stories
+  +EventResultDto[] Events
+  +ListingResultDto[] Listings
 }
 
-StorySearchStore ..|> StorySearchState
-StorySearchStore --> StorySearchApi
-StorySearchState --> SearchPhase
-HttpStorySearchService ..|> StorySearchApi
-SearchStoriesHandler ..> SearchStoriesQuery : handles
-SearchStoriesHandler ..> StorySearchDto : answers
-StorySearchDto o-- StorySearchResultDto
+SiteSearchStore ..|> SiteSearchState
+SiteSearchStore --> SiteSearchApi
+SiteSearchState --> SearchPhase
+HttpSiteSearchService ..|> SiteSearchApi
+SearchSiteHandler ..> SearchSiteQuery : handles
+SearchSiteHandler ..> SiteSearchDto : answers
+SearchSiteHandler --> IEmbeddings
+SearchSiteHandler --> ISimilarSearch
+AzureOpenAiEmbeddings ..|> IEmbeddings
+PgvectorSimilarSearch ..|> ISimilarSearch
 @enduml

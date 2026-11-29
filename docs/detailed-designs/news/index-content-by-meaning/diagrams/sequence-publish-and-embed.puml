@@ -1,0 +1,42 @@
+@startuml
+title UML sequence behaviour — Publish, then embed
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Admin" as who
+box "Frontend — Admin web app" #E0F2FE
+  participant "Story editor" as editor
+end box
+box "Backend — Christian Fitness API" #D1FADF
+  participant "PublishingClock" as entry
+end box
+box "Backend — Application and Domain" #ECFDF3
+  participant "EmbedPendingContentHandler" as job
+  participant "SearchableText" as text
+end box
+box "Backend — Infrastructure" #FFF4E5
+  participant "AzureOpenAiEmbeddings" as embed
+  database "PostgreSQL + pgvector" as db
+end box
+participant "Azure OpenAI" as aoai
+
+who -> editor : Publish a story
+editor -> db : Save through the API; the story is published
+note over db : No embedding yet; the save does not wait for Azure OpenAI (L2-091 AC5)
+entry -> job : Next tick, under the lease: EmbedPendingContentCommand
+job -> db : Published items with no embedding or a different TextHash
+db --> job : Pending items
+job -> text : Text and hash of each (L2-091 AC1)
+job -> embed : EmbedAsync(batch)
+embed -> aoai : POST embeddings
+aoai --> embed : Embeddings
+job -> db : Upsert SearchEmbedding rows
+note over db : The story is now among the results
+@enduml

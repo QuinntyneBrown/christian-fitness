@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Index content by meaning
+
+Container_Boundary(api, "Christian Fitness API and cf CLI") {
+  Component(writers, "Publish and update handlers", "MediatR handlers", "Stories, events, listings")
+  Component(text, "SearchableText", "Domain service", "Text and hash per item")
+  Component(clock, "PublishingClock", "BackgroundService", "Runs due jobs under the lease")
+  Component(cli, "cf embed", "CLI command", "Backfill at release")
+  Component(job, "EmbedPendingContentHandler", "MediatR handler", "Embeds what is missing or changed")
+  Component(embed, "AzureOpenAiEmbeddings", "IEmbeddings", "Batch embedding")
+}
+ContainerDb(db, "Database", "PostgreSQL + pgvector", "search_embeddings with an HNSW index")
+System_Ext(aoai, "Azure OpenAI", "Embedding model")
+Rel(writers, db, "Saves content", "EF Core")
+Rel(clock, job, "Sends EmbedPendingContentCommand")
+Rel(cli, job, "Sends EmbedPendingContentCommand")
+Rel(job, text, "Builds text and hash")
+Rel(job, db, "Finds pending; upserts embeddings", "EF Core")
+Rel(job, embed, "Embeds a batch")
+Rel(embed, aoai, "POST embeddings", "HTTPS")
+@enduml
