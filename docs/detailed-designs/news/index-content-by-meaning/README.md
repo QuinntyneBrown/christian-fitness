@@ -6,8 +6,8 @@ Site search finds stories, events and directory listings by meaning (`L1-024`,
 [search the site](../search-site/README.md)). For that, each published item needs an
 _embedding_ of its text, made by Azure OpenAI and kept in the database. This feature makes and
 keeps those embeddings: when an item is published or its searchable text changes, and once at
-release for what was published before. It is **designed, not yet built**. The ADR that records
-the choice of Azure OpenAI and pgvector is `<TO SUPPLY>`.
+release for what was published before. It is **designed, not yet built**. [ADR 0127](../../../adr/0127-search-by-meaning-with-azure-openai-and-pgvector.md)
+records the choice of Azure OpenAI and pgvector.
 
 - **embedding** — list of numbers a language model gives a text, placed so that texts close in
   meaning are close together
