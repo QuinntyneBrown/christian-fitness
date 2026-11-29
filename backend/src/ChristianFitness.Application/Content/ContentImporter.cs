@@ -211,6 +211,17 @@ public sealed class ContentImporter(IAppDbContext db, TimeProvider time, IImageS
             BylineId = BylineSeed.TeamBylineId,
             Slug = item.Slug,
         };
+        if (item.ImageKey is { } imageKey)
+        {
+            // Only an image this release carries: it needs no copy in the app's storage (ADR 0125).
+            if (ShippedImages.SizeOf(imageKey) is not { } size)
+            {
+                return StoryRules.ImageInvalid;
+            }
+
+            command.Image = new StoryImageBody { Key = imageKey, Crop = new StoryCropBody { Width = size.Width, Height = size.Height } };
+        }
+
         if (await RefusalAsync(new PublishStoryValidator(db, images), command, cancellationToken).ConfigureAwait(false) is { } refusal)
         {
             return refusal;
@@ -222,11 +233,20 @@ public sealed class ContentImporter(IAppDbContext db, TimeProvider time, IImageS
         }
 
         var content = command.ToContent();
-        // There is one Lead story; one already there keeps its place.
-        if (content.Placement == StoryPlacement.Lead
-            && await db.Stories.AnyAsync(s => s.Placement == StoryPlacement.Lead && s.Status == StoryStatus.Published, cancellationToken).ConfigureAwait(false))
+        // There is one Lead story. A featured piece takes it, once, as it is added; otherwise one
+        // already there keeps its place.
+        if (content.Placement == StoryPlacement.Lead)
         {
-            content = content with { Placement = StoryPlacement.Top };
+            var leads = await db.Stories.Where(s => s.Placement == StoryPlacement.Lead && s.Status == StoryStatus.Published)
+                .ToListAsync(cancellationToken).ConfigureAwait(false);
+            if (item.Featured)
+            {
+                leads.ForEach(lead => lead.GiveUpLead());
+            }
+            else if (leads.Count > 0)
+            {
+                content = content with { Placement = StoryPlacement.Top };
+            }
         }
 
         var story = Story.Create(content, publishedAt);

@@ -19,7 +19,9 @@ public sealed record ContentProfessional(
     string WebsiteUrl, string SourceUrl, string? ListingKey = null);
 
 /// <summary>A CF Team story reporting one published page, which its text links to (L2-081 AC4).</summary>
-public sealed record ContentStory(string Key, string Section, string Placement, string Headline, string Summary, string Text, string Slug, string SourceUrl);
+public sealed record ContentStory(
+    string Key, string Section, string Placement, string Headline, string Summary, string Text, string Slug, string SourceUrl,
+    string? ImageKey = null, bool Featured = false);
 
 /// <summary>
 /// The content shipped with a release (L2-084; ADR 0119): every piece has a key that never changes
@@ -32,6 +34,9 @@ public sealed record ContentSet(
     IReadOnlyList<ContentStory> Stories)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
+    /// <summary>The key of the image built into this release.</summary>
+    public const string FeaturedImageKey = "ed25b14bfef11468219859f1d69c0c00.jpg";
 
     /// <summary>The files under <c>Content/Data</c>, built into this assembly.</summary>
     public static ContentSet Shipped() => new(

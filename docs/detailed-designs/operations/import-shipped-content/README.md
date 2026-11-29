@@ -39,3 +39,11 @@ and sign-up addresses become links only when they are `https`. All text is rende
 
 - The admin app does not show an event's source or sign-up link, or a professional's source (ADR 0120).
 - Staff sign-in is not set up in production, so a correction or removal there needs a release or the database (ADR 0121).
+
+## Featured story and shipped images
+
+`L2-086`, [ADR 0125](../../../adr/0125-ship-the-featured-story-image-with-the-release.md). A story in
+`stories.json` may name an `imageKey` held under `Content/Images`; the importer shows the whole image,
+which is already cut to 16:9. `ShippedImages` reads it from the assembly, and
+`FileSystemImageStore` answers it when its directory has no file by that key. A `featured` story
+calls `Story.GiveUpLead` on the published Lead as it is added.

@@ -2,6 +2,7 @@
   <!-- The content a release ships, which cf seed imports (ADR 0119). -->
   <ItemGroup>
     <EmbeddedResource Include="Content/Data/*.json" LogicalName="ChristianFitness.Content.%(Filename).json" />
+    <EmbeddedResource Include="Content/Images/*.jpg" LogicalName="ChristianFitness.ContentImages.%(Filename).jpg" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ChristianFitness.Domain\ChristianFitness.Domain.csproj" />
