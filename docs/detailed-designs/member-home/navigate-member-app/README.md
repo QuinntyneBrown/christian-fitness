@@ -93,6 +93,18 @@ has no footer (`L2-008` AC5).
 - **Error screens** — the not-found and server-error screens
   ([show error screens](../../errors/show-error-screens/README.md)) render inside `MemberShell`,
   with no destination current, as the mocks `pages/not-found/` and `pages/server-error/` show.
+- **Stories and topic pages** — on these two the member keeps the header, bottom bar and footer
+  and gains the topic navigation and site search (`L2-008` AC6;
+  [navigate topics](../../news/navigate-topics/README.md),
+  [search the site](../../news/search-site/README.md)). The routed pages draw them below the
+  header, so `MemberShell` does not change and no other member screen has them. No destination is
+  current there. The footer runs below the topic menu and the page together. This is **designed,
+  not yet built** ([ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md)).
+- **Header from 768 px to 991 px** — the mock header was wider than a 768 px window. In this range
+  the mocks show the lockup as the seal alone, with tighter spacing and padding and links 44 px
+  tall, so every destination and Sign out stay in view without the page scrolling sideways
+  (design system `brand-lockup` and `top-bar`). Whether the built header overflows there has not
+  been checked.
 - **Breakpoints** — XS, SM and MD come from `docs/design-system/tokens`; CSS media queries switch
   between header and bottom bar.
 
@@ -114,7 +126,7 @@ acceptance criteria; the text below condenses those criteria faithfully.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| `L2-008` | `L1-004` | Given viewport MD or wider, a header shall show Home, Events, Directory, Services, Messages and Profile with `aria-current="page"` on the current one, an event or a series counting as Events and a listing's profile as Directory. Given viewport XS or SM, the same six destinations shall appear in a bottom bar with targets of at least 44 × 44 px and no label cut off at 360 px wide. Given unread messages, Messages shall show the unread count as text, not colour alone. Given a signed-in member at any viewport, the app header shall offer a Sign out button with a target of at least 44 × 44 px. Given a member page that scrolls, its end shall show a footer with "Send feedback", Preferences, Privacy and Terms, each at least 44 px tall, above the bottom bar on XS and SM; Messages shall have no footer (acceptance criteria 1–5). |
+| `L2-008` | `L1-004` | Given viewport MD or wider, a header shall show Home, Events, Directory, Services, Messages and Profile with `aria-current="page"` on the current one, an event or a series counting as Events and a listing's profile as Directory. Given viewport XS or SM, the same six destinations shall appear in a bottom bar with targets of at least 44 × 44 px and no label cut off at 360 px wide. Given unread messages, Messages shall show the unread count as text, not colour alone. Given a signed-in member at any viewport, the app header shall offer a Sign out button with a target of at least 44 × 44 px. Given a member page that scrolls, its end shall show a footer with "Send feedback", Preferences, Privacy and Terms, each at least 44 px tall, above the bottom bar on XS and SM; Messages shall have no footer A signed-in member on a story or a topic page shall keep the member header, bottom bar and footer, with the topic navigation and site search added, and no other member screen shall have them (acceptance criteria 1–6). |
 | `L2-038` | `L1-015` | Given either app's shell, when the first Tab is pressed, then "Skip to content" shall show and move focus to the screen's `main`; given a component in `docs/design-system/components/`, when a screen needs it, then it shall come from the components library under its design-system name (acceptance criteria 7–8). |
 | `L2-063` | `L1-020` | Given a signed-in member, when they choose "Send feedback" in the footer of any member page, then `/feedback` shall open with the page they came from shown as "About this page" (acceptance criterion 1). |
 | `L2-064` | `L1-019` | Given a signed-in member, when they choose Preferences on their own profile or in the footer of any member page, then `/preferences` shall open (acceptance criterion 1). |

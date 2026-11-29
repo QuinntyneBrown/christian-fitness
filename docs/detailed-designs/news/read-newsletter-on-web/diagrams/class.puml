@@ -36,7 +36,7 @@ class IssueContent <<value, captured at sending>> {
 }
 class IssueStoryItem <<value>> {
   +string Slug
-  +string Section
+  +string? Topic
   +string Title
   +string? Summary
   +string Byline

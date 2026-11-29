@@ -8,6 +8,7 @@
 <meta name="mock:screen" content="subscribe">
 <meta name="mock:state" content="link-expired">
 <meta name="mock:source" content="Magic Patterns · prototype Christian Fitness · frame Subscribe (prZo9PZRE912z1ogbLVetQ)">
+<meta name="mock:requirements" content="L2-060">
 <meta name="description" content="Derived: the confirmation link is older than 7 days, was already used or is unknown: says so and offers the form again.">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/ui.css">
@@ -18,7 +19,7 @@
 <div class="site">
   <header class="masthead masthead--plain">
     <div class="masthead__bar">
-      <a class="lockup" href="../../pages/landing/default.html"><svg class="seal seal--lockup" viewBox="0 0 200 200" aria-hidden="true"><circle class="seal__ring" cx="100" cy="100" r="96" stroke-width="7"/><rect class="seal__cross" x="88" y="38" width="24" height="128" rx="2"/><rect class="seal__cross" x="56" y="70" width="88" height="22" rx="2"/></svg><span class="lockup__name">Christian Fitness</span></a>
+      <a class="lockup lockup--fit" href="../../pages/landing/default.html"><svg class="seal seal--lockup" viewBox="0 0 200 200" aria-hidden="true"><circle class="seal__ring" cx="100" cy="100" r="96" stroke-width="7"/><rect class="seal__cross" x="88" y="38" width="24" height="128" rx="2"/><rect class="seal__cross" x="56" y="70" width="88" height="22" rx="2"/></svg><span class="lockup__name">Christian Fitness</span></a>
       <a class="btn btn--ghost masthead__back" href="../../pages/landing/default.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to news</a>
     </div>
   </header>
@@ -58,7 +59,7 @@
       <div class="rss__inner">
         <div>
           <h2 class="display rss__title" id="rss-title"><svg class="icon rss__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>Prefer RSS?</h2>
-          <p class="rss__text">Follow every story, or just the sections you care about, in Feedly, Inoreader, NetNewsWire or any reader. No email or account needed.</p>
+          <p class="rss__text">Follow every story, or just the topics you care about, in Feedly, Inoreader, NetNewsWire or any reader. No email or account needed.</p>
         </div>
         <ul class="feed-list"><li class="feed feed--all">
               <div class="feed__body">
@@ -68,15 +69,6 @@
               <div class="feed__actions">
                 <button class="btn btn--secondary btn--sm feed__copy" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy URL<span class="visually-hidden"> of the All stories feed</span></button>
                 <a class="btn btn--neutral btn--sm" href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fwww.christian.fitness%2Ffeed" target="_blank" rel="noopener noreferrer">Open in Feedly<span class="visually-hidden"> the All stories feed (opens in a new tab)</span></a>
-              </div>
-            </li><li class="feed">
-              <div class="feed__body">
-                <p class="feed__name">Events <span class="feed__count">~6 a week</span></p>
-                <p class="feed__url">https://www.christian.fitness/events/feed</p>
-              </div>
-              <div class="feed__actions">
-                <button class="btn btn--secondary btn--sm feed__copy" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy URL<span class="visually-hidden"> of the Events feed</span></button>
-                <a class="btn btn--neutral btn--sm" href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fwww.christian.fitness%2Fevents%2Ffeed" target="_blank" rel="noopener noreferrer">Open in Feedly<span class="visually-hidden"> the Events feed (opens in a new tab)</span></a>
               </div>
             </li><li class="feed">
               <div class="feed__body">
@@ -107,12 +99,39 @@
               </div>
             </li><li class="feed">
               <div class="feed__body">
-                <p class="feed__name">Community <span class="feed__count">~4 a week</span></p>
+                <p class="feed__name">Life Stages <span class="feed__count">~3 a week</span></p>
+                <p class="feed__url">https://www.christian.fitness/life-stages/feed</p>
+              </div>
+              <div class="feed__actions">
+                <button class="btn btn--secondary btn--sm feed__copy" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy URL<span class="visually-hidden"> of the Life Stages feed</span></button>
+                <a class="btn btn--neutral btn--sm" href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fwww.christian.fitness%2Flife-stages%2Ffeed" target="_blank" rel="noopener noreferrer">Open in Feedly<span class="visually-hidden"> the Life Stages feed (opens in a new tab)</span></a>
+              </div>
+            </li><li class="feed">
+              <div class="feed__body">
+                <p class="feed__name">Community <span class="feed__count">~5 a week</span></p>
                 <p class="feed__url">https://www.christian.fitness/community/feed</p>
               </div>
               <div class="feed__actions">
                 <button class="btn btn--secondary btn--sm feed__copy" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy URL<span class="visually-hidden"> of the Community feed</span></button>
                 <a class="btn btn--neutral btn--sm" href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fwww.christian.fitness%2Fcommunity%2Ffeed" target="_blank" rel="noopener noreferrer">Open in Feedly<span class="visually-hidden"> the Community feed (opens in a new tab)</span></a>
+              </div>
+            </li><li class="feed">
+              <div class="feed__body">
+                <p class="feed__name">Pros <span class="feed__count">~2 a week</span></p>
+                <p class="feed__url">https://www.christian.fitness/pros/feed</p>
+              </div>
+              <div class="feed__actions">
+                <button class="btn btn--secondary btn--sm feed__copy" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy URL<span class="visually-hidden"> of the Pros feed</span></button>
+                <a class="btn btn--neutral btn--sm" href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fwww.christian.fitness%2Fpros%2Ffeed" target="_blank" rel="noopener noreferrer">Open in Feedly<span class="visually-hidden"> the Pros feed (opens in a new tab)</span></a>
+              </div>
+            </li><li class="feed">
+              <div class="feed__body">
+                <p class="feed__name">Tech & Gear <span class="feed__count">~1 a week</span></p>
+                <p class="feed__url">https://www.christian.fitness/tech-gear/feed</p>
+              </div>
+              <div class="feed__actions">
+                <button class="btn btn--secondary btn--sm feed__copy" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy URL<span class="visually-hidden"> of the Tech & Gear feed</span></button>
+                <a class="btn btn--neutral btn--sm" href="https://feedly.com/i/subscription/feed/https%3A%2F%2Fwww.christian.fitness%2Ftech-gear%2Ffeed" target="_blank" rel="noopener noreferrer">Open in Feedly<span class="visually-hidden"> the Tech & Gear feed (opens in a new tab)</span></a>
               </div>
             </li></ul><p class="visually-hidden" role="status"></p>
       </div>

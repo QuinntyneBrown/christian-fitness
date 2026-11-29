@@ -20,7 +20,7 @@ def feed_list(rows=FEEDS, copied=""):
 def rss(inner):
     return ('<section class="rss" aria-label="Prefer RSS, example"><div class="rss__inner"><div>'
             f'<p class="display rss__title">{icon("rss", "rss__icon")}Prefer RSS?</p>'
-            '<p class="rss__text">Follow every story, or just the sections you care about, in Feedly, Inoreader, NetNewsWire or any reader. No email or account needed.</p>'
+            '<p class="rss__text">Follow every story, or just the topics you care about, in Feedly, Inoreader, NetNewsWire or any reader. No email or account needed.</p>'
             f'</div>{inner}</div></section>')
 
 
@@ -32,7 +32,7 @@ SPEC = {
     "overview": """<p>The RSS section (<code>.rss</code>) closes the Subscribe page for readers who would rather not give an email address: a title with the RSS mark, one paragraph, and the feed list.</p>
 <ul>
 <li><b>All stories</b> (<code>.feed--all</code>) comes first on a blush fill: it is what most readers want.</li>
-<li>Then one feed per section (Events, Training, Nutrition, Faith &amp; Body, Community), each with its posting rate (\"~6 a week\").</li>
+<li>Then one feed per main topic (Training, Nutrition, Faith &amp; Body, Life Stages, Community, Pros, Tech &amp; Gear), each with its posting rate (\"~4 a week\").</li>
 <li>Each row offers <b>Copy URL</b>, the universal way into any reader, and <b>Open in Feedly</b>, a one-click shortcut.</li>
 </ul>
 <p>Use it only for feeds. A list of things to pick belongs in a <a href="list.html">list</a>; a list of settings in preference rows.</p>""",
@@ -47,8 +47,8 @@ SPEC = {
             ("Open in Feedly", "Neutral small button; opens a new tab."),
         ],
     },
-    "variants": "<h3>RSS section</h3>" + ex(rss(feed_list(SHORT)), "Subscribe, Prefer RSS?: the title and text, then the list (three of six feeds shown).", True, mod="block")
-    + "<h3>Feed rows</h3>" + ex(f'<ul class="feed-list">{feed(*FEEDS[0])}{feed(*FEEDS[4])}</ul>', "All stories (<code>.feed--all</code>, blush) and a section feed.", True, mod="block"),
+    "variants": "<h3>RSS section</h3>" + ex(rss(feed_list(SHORT)), "Subscribe, Prefer RSS?: the title and text, then the list (three of eight feeds shown).", True, mod="block")
+    + "<h3>Feed rows</h3>" + ex(f'<ul class="feed-list">{feed(*FEEDS[0])}{feed(*FEEDS[4])}</ul>', "All stories (<code>.feed--all</code>, blush) and a topic feed.", True, mod="block"),
     "sizes": "<p>One size. Rows pad 16px (20px sides from 640px); buttons are <code>btn--sm</code>.</p>",
     "states": {
         "intro": "<p>The rows are static; the buttons carry the states. After Copy URL the button reads \"Copied\" with a check for a moment, and a visually hidden <code>role=\"status\"</code> says \"Feed address copied\".</p>",

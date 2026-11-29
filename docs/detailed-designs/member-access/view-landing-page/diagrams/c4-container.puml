@@ -12,7 +12,7 @@ System_Boundary(cf, "Christian Fitness") {
 }
 System_Ext(otel, "OpenTelemetry collector", "Telemetry sink")
 
-Rel(visitor, web, "Opens / and /?section=<value>", "HTTPS")
+Rel(visitor, web, "Opens /", "HTTPS")
 Rel(web, api, "Reads front page, most read, upcoming events", "JSON/HTTPS")
 Rel(api, db, "Reads", "EF Core")
 Rel(cli, db, "Migrates and seeds", "EF Core")

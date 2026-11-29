@@ -5,6 +5,7 @@ title Components — Read a story
 
 Container_Boundary(web, "Member web app") {
   Component(page, "StoryPage", "Routed page /stories/:slug", "Loads, replaces a former link, copies the link, counts the read")
+  Component(frame, "TopicFrame", "Component", "Masthead or member topic row, topic menu, search")
   Component(article, "Story", "Components library", "cf-story (story, story-next) with cf-story-more (story-more, story-card) and cf-story-subscribe")
   Component(client, "HttpStoriesService", "STORIES_SERVICE", "get(slug)")
   Component(clip, "NavigatorClipboard", "CLIPBOARD_SERVICE", "write(text)")
@@ -22,6 +23,7 @@ Container_Boundary(api, "Christian Fitness API") {
 ContainerDb(db, "Christian Fitness database", "PostgreSQL", "Stories, StoryReadTallies")
 Rel(page, client, "Calls")
 Rel(page, article, "Renders")
+Rel(page, frame, "Is wrapped in")
 Rel(page, clip, "Copies the address")
 Rel(page, reads, "Counts a shown story")
 Rel(page, domain, "Uses")

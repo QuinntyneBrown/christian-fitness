@@ -1,0 +1,29 @@
+@startuml
+title UML sequence behaviour — File the stories that had sections
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Release pipeline" as pipeline
+box "Backend — cf CLI" #D1FADF
+  participant "cf migrate" as cli
+end box
+box "Backend — Infrastructure" #FFF4E5
+  participant "ReplaceSectionsWithTopics" as migration
+  database "Database" as db
+end box
+pipeline -> cli : Run before the new API starts
+cli -> migration : Apply
+migration -> db : Add MainTopic and MoreTopics
+migration -> db : Fill MainTopic from Section (L2-087 AC6)
+note right of db : Status, PublishedAt, Version,\nEditedAt and ActivityAt are not written
+migration -> db : Drop Section
+db --> cli : Committed
+cli --> pipeline : Exit 0
+@enduml

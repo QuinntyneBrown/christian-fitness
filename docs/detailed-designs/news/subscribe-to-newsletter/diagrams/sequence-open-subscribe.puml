@@ -32,7 +32,7 @@ page --> actor : Name, contents, cadence and the email form; no extras or reader
 page -> client : list()
 client -> ctrl : GET /api/public/feeds
 ctrl -> h : Send ListFeedsQuery
-h -> db : Stories readers see from the last 28 days, by section
+h -> db : Stories readers see from the last 28 days, with their topics
 db --> h : Counts
 h --> ctrl : FeedSummaryDto[], All stories first
 ctrl --> client : 200 JSON

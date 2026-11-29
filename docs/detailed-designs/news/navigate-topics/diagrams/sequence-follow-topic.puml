@@ -1,0 +1,29 @@
+@startuml
+title UML sequence behaviour — Follow a topic
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Reader as reader
+box "Frontend — Member web app" #E0F2FE
+  participant "TopicMenuDialog" as dialog
+  participant "TopicMenu" as menu
+  participant "Router" as router
+  participant "TopicPage" as page
+  participant "TopicMenuState" as state
+end box
+reader -> menu : Choose a topic
+menu -> dialog : navigate(address)
+dialog -> dialog : Close by its ref
+dialog -> router : navigateByUrl(address)
+router -> page : Show the topic
+page -> state : showPage(slug)
+state -> state : Open its branch, keep the others (L2-088 AC6)
+page --> reader : The topic page, its link current
+@enduml

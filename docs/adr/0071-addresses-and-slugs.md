@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted, 24 November 2026.
+Accepted, 24 November 2026. The **Sections** decision is superseded by ADR 0126, which replaces
+sections with topics; the rest stands.
 
 ## Context
 

@@ -34,7 +34,7 @@ def form_page(n="v", flush=False):
 TIGHT = (
          '<div class="form-section form-section--tight">' + F("What would make this better?", "text-t", hint="For example: show which week of the plan each session is") + "</div>"
          '<label class="check check--ui form-section form-section--tight"><input class="check__box" type="checkbox" name="reply" checked> You can email me at grace.thompson@gmail.com about this</label>')
-STACK4 = '<div class="stack-4">' + F("Section", "section-s4", "Nutrition") + F("Byline", "byline-s4", "Priya Raman") + "</div>"
+STACK4 = '<div class="stack-4">' + F("Main topic", "topic-s4", "Fasting") + F("Byline", "byline-s4", "Priya Raman") + "</div>"
 
 SPEC = {
     "lead": "Form layout arranges fields into one calm column, pairs short related fields, and puts the error summary and the submit where people expect them.",

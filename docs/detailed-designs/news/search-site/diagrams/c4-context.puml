@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Search the site
+
+Person(reader, "Visitor or member", "Looks for a story or a topic")
+System(cf, "Christian Fitness", "Community news by topic")
+
+Rel(reader, cf, "Searches stories and topics")
+@enduml

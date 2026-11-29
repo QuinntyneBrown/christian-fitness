@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from urllib.parse import quote
 
-from cf_data import FEEDS, GOOGLE_MEMBER, GOOGLE_STAFF, MEMBER_EVENTS, NEWSLETTER, ST, STORIES, STORY_BODY
-from cf_ui import busy_label, error_block, form_alert, google_g, href, icon, image, loading_region, lockup, screen, seal
+from cf_data import FEEDS, GOOGLE_MEMBER, GOOGLE_STAFF, MEMBER_EVENTS, NEWSLETTER, ST, STORIES, STORY_BODY, HUBS, PUBLIC_STORIES, STORY_TOPICS, TOPIC_LABEL, topic_of
+from cf_ui import busy_label, error_block, form_alert, google_g, href, icon, image, loading_region, lockup, member_shell, public_shell, screen, seal, topic_href
 from screens_member import SRC, ev_link, story_link
 
 N = NEWSLETTER
@@ -70,11 +70,11 @@ def feeds(copied: str = "") -> str:
 
 def subscribe(main: str, *, copied: str = "") -> str:
     lead, more = STORIES[0], STORIES[1:3]
-    briefs = "".join(f'<li><p class="story__section">{x["section"]}</p><p class="issue-preview__brief">{x["title"]}</p></li>' for x in more)
+    briefs = "".join(f'<li><p class="story__section">{topic_of(x)}</p><p class="issue-preview__brief">{x["title"]}</p></li>' for x in more)
     return f"""<div class="site">
   <header class="masthead masthead--plain">
     <div class="masthead__bar">
-      {lockup(href("landing"))}
+      {lockup(href("landing")).replace('class="lockup"', 'class="lockup lockup--fit"')}
       <a class="btn btn--ghost masthead__back" href="{href("landing")}">{icon("arrow-left")}Back to news</a>
     </div>
   </header>
@@ -102,7 +102,7 @@ def subscribe(main: str, *, copied: str = "") -> str:
       <div class="rss__inner">
         <div>
           <h2 class="display rss__title" id="rss-title">{icon("rss", "rss__icon")}Prefer RSS?</h2>
-          <p class="rss__text">Follow every story, or just the sections you care about, in Feedly, Inoreader, NetNewsWire or any reader. No email or account needed.</p>
+          <p class="rss__text">Follow every story, or just the topics you care about, in Feedly, Inoreader, NetNewsWire or any reader. No email or account needed.</p>
         </div>
         {feeds(copied)}
       </div>
@@ -115,12 +115,12 @@ def subscribe(main: str, *, copied: str = "") -> str:
 </div>"""
 
 
-s = screen("subscribe", "page", "Subscribe", route="/subscribe", source=SRC + "Subscribe (prZo9PZRE912z1ogbLVetQ)", group="Public",
+s = screen("subscribe", "page", "Subscribe", route="/subscribe", source=SRC + "Subscribe (prZo9PZRE912z1ogbLVetQ)", group="Public", requirements=["L2-060"],
            not_applicable={"loading": "The form and the feed list are static, and the latest issue preview arrives with the page.",
                            "empty": "A form and a fixed list of feeds, not a collection."})
 
 
-@s("default", "Subscribe to The Abundant Weekly by email with optional extras, see the latest issue, or follow by RSS: one feed for everything and one per section.")
+@s("default", "Subscribe to The Abundant Weekly by email with optional extras, see the latest issue, or follow by RSS: one feed for everything and one per main topic.")
 def _():
     return subscribe(subscribe_form())
 
@@ -201,7 +201,7 @@ def issue(*, unpublished: bool = False) -> str:
     lead, more = STORIES[0], STORIES[1:]
     briefs = "".join(f"""<li class="headline">
             <div class="headline__body">
-              <p class="story__section">{x["section"]}</p>
+              <p class="story__section">{topic_of(x)}</p>
               <h3 class="headline__title">{x["title"]}</h3>
               <p class="story__meta">{x["author"]}</p>
             </div>
@@ -224,7 +224,7 @@ def issue(*, unpublished: bool = False) -> str:
           <p class="issue__signoff">Naomi Clarke, editor</p>
         </section>
         <section class="issue__section" aria-labelledby="issue-lead">
-          <p class="story__section">The big story · {lead["section"]}</p>
+          <p class="story__section">The big story · {topic_of(lead)}</p>
           {image(lead["image"], "issue__image")}
           <h2 class="issue__lead-title" id="issue-lead">{lead["title"]}</h2>
           <p class="issue__text">{lead["dek"]}</p>
@@ -258,7 +258,7 @@ def issue(*, unpublished: bool = False) -> str:
     </article>"""
 
 
-s = screen("newsletter", "page", "Newsletter", route="/newsletter", source=SRC + "Newsletter (62CNnfd3SQy5AKXEw2f5Qj)", group="Public",
+s = screen("newsletter", "page", "Newsletter", route="/newsletter", source=SRC + "Newsletter (62CNnfd3SQy5AKXEw2f5Qj)", group="Public", requirements=["L2-059", "L2-087"],
            not_applicable={"empty": "One issue, not a collection; before the first issue is sent the route is the not-found page."})
 
 
@@ -294,7 +294,8 @@ def _():
 LISTING_STATE = {"lakeshore-runners": "default", "okafor": "person", "cf-team": "one-off", "northline": "unverified"}
 
 
-def story_shell(inner: str) -> str:
+def preview_shell(inner: str) -> str:
+    """The console's story preview: the nameplate only, since the public topic menu leads out of the console."""
     return f"""<div class="site">
   <header class="masthead">
     <div class="masthead__bar">
@@ -311,7 +312,21 @@ def story_shell(inner: str) -> str:
 </div>"""
 
 
-def story_page(st: dict, *, copied: bool = False) -> str:
+def story_shell(inner: str, topic: str = "church-sports") -> str:
+    return public_shell(inner, topic)
+
+
+def story_crumbs(topic: str) -> str:
+    """Home, the topic's hub, then the topic itself when it is not the hub."""
+    hub = next(h for h in HUBS if h[0] == topic or any(k[0] == topic for k in h[3]))
+    trail = [("Home", href("landing")), (hub[1], topic_href(hub[0]))]
+    if topic != hub[0]:
+        trail.append((TOPIC_LABEL[topic], topic_href(topic)))
+    items = "".join(f'<li class="breadcrumb__item"><a class="breadcrumb__link" href="{to}">{label}</a></li>' for label, to in trail)
+    return f'<nav class="breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb__list">{items}</ol></nav>'
+
+
+def story_page(st: dict, *, copied: bool = False, refused: bool = False) -> str:
     body = STORY_BODY.get(st["id"], [])
     paras = "".join(f'<blockquote class="story__quote"><p>{p[2:]}</p></blockquote>' if p.startswith("> ") else f"<p>{p}</p>" for p in body)
     related = ""
@@ -323,27 +338,30 @@ def story_page(st: dict, *, copied: bool = False) -> str:
             <span class="story-next__body"><span class="story-next__label">{'From this story' if kind == 'event' else 'In the directory'}</span><span class="story-next__title">{label}</span></span>
             {icon("arrow-right", "icon--lg story-next__arrow")}
           </a>"""
-    same = [x for x in STORIES if x["id"] != st["id"] and x["section"] == st["section"]]
-    rest = [x for x in STORIES if x["id"] != st["id"] and x["section"] != st["section"]]
+    topic = STORY_TOPICS[st["id"]][0]
+    others = [x for x in PUBLIC_STORIES if x["id"] != st["id"]]
+    same = [x for x in others if STORY_TOPICS[x["id"]][0] == topic]
+    rest = [x for x in others if x not in same]
     more = "".join(f"""<li><a class="story-card" href="{story_link(x)}">
             {image(x["image"], "story-card__image")}
-            <span class="story__section story-card__section">{x["section"]}</span>
+            <span class="story__section story-card__section">{topic_of(x)}</span>
             <span class="story-card__title">{x["title"]}</span>
             <span class="story__meta">{x["author"]} · {x["ago"]}</span>
           </a></li>""" for x in (same + rest)[:3])
     copy = (f'<button class="btn btn--secondary btn--sm" type="button">{icon("check" if copied else "link-2")}'
             f'{"Link copied" if copied else "Copy link"}</button>')
+    address = ('\n        <input class="story__address" type="text" readonly aria-label="Story address" '
+               'value="https://www.christian.fitness/stories/west-end-church-basement-gym" autofocus>' if refused else "")
     return f"""    <article class="story">
       <header class="story__head">
-        <a class="back-link" href="{href("landing")}">{icon("arrow-left")} All stories</a>
-        <p class="story__section story__kicker">{st["section"]}</p>
+        {story_crumbs(topic)}
         <h1 class="story__title">{st["title"]}</h1>
         {f'<p class="story__dek">{st["dek"]}</p>' if st.get("dek") else ''}
         <div class="story__byline">
           <div class="story__byline-body"><p class="story__author">{st["author"]}</p><p class="story__when">{st["ago"]} · {st.get("read", "2 min read")}</p></div>
           {copy}
           <p class="visually-hidden" role="status">{"Link copied" if copied else ""}</p>
-        </div>
+        </div>{address}
       </header>
       <figure class="story__figure">{image(st["image"], "story__image")}</figure>
       <div class="story__body">
@@ -370,6 +388,7 @@ def story_page(st: dict, *, copied: bool = False) -> str:
 
 
 s = screen("story", "page", "Story", route="/stories/:slug", source=SRC + "Story (hGiAndA4Pcm2AdLB2FBgU2)", group="Public",
+           requirements=["L2-008", "L2-061", "L2-088", "L2-090"],
            not_applicable={"empty": "One story, not a collection; a missing or unpublished story is the not-found page."})
 
 
@@ -383,16 +402,29 @@ def _():
     return story_shell(story_page(ST["basement-gym"], copied=True))
 
 
+@s("link-refused", "Derived: the browser refused to copy: the story's address shows in a read-only field, selected, ready to copy by hand.")
+def _():
+    return story_shell(story_page(ST["basement-gym"], refused=True))
+
+
+@s("member", "Derived: a signed-in member reading a story: their header and tab bar stay, with Menu, the popular topics and search under the header and, from 1280px, the topic menu at the left. The breadcrumb's Home leads to Home.")
+def _():
+    inner = story_page(ST["basement-gym"]).replace(
+        f'class="breadcrumb__link" href="{href("landing")}"', f'class="breadcrumb__link" href="{href("home")}"')
+    assert f'class="breadcrumb__link" href="{href("home")}"' in inner
+    return member_shell("", inner, topic="church-sports")
+
+
 @s("plain", "A story with no summary and nothing to point to: no next-step card; the default reading time shows.")
 def _():
-    return story_shell(story_page(dict(ST["sabbath-rest"], read="4 min read")))
+    return story_shell(story_page(dict(ST["sabbath-rest"], read="4 min read")), "sabbath-rest")
 
 @s("vetting", "The published vetting story linked from Suggest a listing, at /news/how-we-vet-every-listing.")
 def _():
-    return story_shell(story_page(ST["how-we-vet-every-listing"]))
+    return story_shell(story_page(ST["how-we-vet-every-listing"]), "pros")
 
 
-@s("loading", "Story loading: the masthead is there; the headline, image and text show as skeletons.")
+@s("loading", "Story loading: the masthead and topic menu are there; the headline, image and text show as skeletons.")
 def _():
     sk = ('<div class="story"><div class="story__head skeleton-stack"><h1 class="visually-hidden">Loading story</h1>'
           '<span class="skeleton skeleton--text-sm w-20"></span><span class="skeleton skeleton--title-lg"></span>'

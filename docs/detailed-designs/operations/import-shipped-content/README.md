@@ -22,6 +22,25 @@ screen and no endpoint. The sources and checks are in
 - **Left out** — an invalid piece or a started event is printed as `left out <key>: <code>`, not recorded, and tried again next time. The command exits 0.
 - **Quiet** — no mail sender is used, no notification is raised and `IncludeInWeekly` is false.
 
+## Topics
+
+`L2-084` AC7; [ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md). **Designed,
+not yet built:** the shipped file still names a section for each story.
+
+- **File** — in `stories.json`, `topic` (the main topic's slug) and an optional `moreTopics` (at
+  most two slugs) replace `section`. `ContentStory` carries them in place of `Section`.
+- **Rules** — each story passes `PublishStoryValidator`, which holds the topics to the editor's
+  rules (`news/file-stories-by-topic`). A story with a topic that is unlisted, repeated or one too
+  many, or with no main topic, is left out and named with the rule code.
+- **Filing** — each of the 53 shipped stories is filed by what it says, when the change is built.
+  Their sections today are Training (13), Nutrition (11), Pros (9), Faith & Body (8), Events (6)
+  and Community (6), and none names a sub-topic. Mapping them by section alone would leave most
+  sub-topic pages without stories of their own. The shipped-content tests check each story's topics
+  against the catalogue in place of the six sections.
+- **Stores that already have them** — a recorded story is never read again, so new topics in the
+  file do not reach it. The release's data migration files it from its section
+  (`news/file-stories-by-topic`), and an Admin can file it again.
+
 ## Class diagram
 
 ![Class structure](diagrams/class.png)
@@ -39,6 +58,9 @@ and sign-up addresses become links only when they are `https`. All text is rende
 
 - The admin app does not show an event's source or sign-up link, or a professional's source (ADR 0120).
 - Staff sign-in is not set up in production, so a correction or removal there needs a release or the database (ADR 0121).
+- Filing the already-imported stories by their content, in a store that has them, needs a step of
+  its own, such as a second data migration or an Admin's edits in each story. Which one, if either,
+  is `<TO SUPPLY>`.
 
 ## Featured story and shipped images
 

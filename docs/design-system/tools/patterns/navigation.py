@@ -1,3 +1,5 @@
+import re
+
 from dslib import cf_ui, ex, icon, kbd, mock
 
 CUR = ' aria-current="page"'
@@ -18,13 +20,11 @@ CHIPS = ('<div class="chip-bar" role="group" aria-label="Filter professionals (e
          '<button class="chip" type="button" aria-pressed="true">All</button>'
          '<button class="chip" type="button" aria-pressed="false">Trainers</button>'
          '<button class="chip" type="button" aria-pressed="false">Dietitians</button></div>')
-SECTIONS = ["Latest", "Events", "Training", "Nutrition", "Faith &amp; Body", "Community", "Pros"]
 NEWS_SHELL = (
-    '<div style="width: 100%;"><header class="masthead"><div class="masthead__bar">' + cf_ui.lockup("#")
-    + '<div class="site-header__actions"><a class="btn btn--ghost site-header__signin" href="#">Sign in</a><a class="btn btn--primary" href="#">Join free</a></div></div>'
-    '<nav class="section-nav" aria-label="Sections (example)">'
-    + "".join(f'<a class="section-nav__link" href="#"{CUR if n == "Latest" else ""}>{n}</a>' for n in SECTIONS) + '</nav></header>'
-    '<p class="muted" style="padding: var(--space-8) var(--space-4); text-align: center;">Lead story, headlines, the latest…</p>'
+    '<div style="width: 100%;">'
+    + re.sub(r' (data-mock-href="[^"]*"|aria-controls="[^"]*")', "", re.sub(r'href="[^"]*"', 'href="#"', cf_ui.public_masthead()))
+      .replace('aria-label="Popular topics"', 'aria-label="Popular topics (example)"')
+    + '<p class="muted" style="padding: var(--space-8) var(--space-4); text-align: center;">Lead story, headlines, the latest…</p>'
     '<footer class="site-footer"><p>© 2026 Christian Fitness · Toronto</p><p class="site-footer__links">'
     '<a href="#">Newsletter</a><a href="#">' + icon("rss") + ' RSS</a><a href="#">Send feedback</a><a href="#">Privacy</a><a href="#">Terms</a></p></footer></div>'
 )
@@ -58,9 +58,9 @@ SPEC = {
     "lead": "People always know where they are, how they got there and how to get back, on a phone or at a desk.",
     "overview": """<p>There are four shells, each with one navigation model:</p>
 <ul>
-<li><b>News front page</b> (the public landing, sections, stories, subscribe): the <a href="../components/masthead.html">masthead</a> (lockup, Sign in and Join free) with its section navigation (Latest, Events, Training, Nutrition, Faith &amp; Body, Community, Pros), and the site <a href="../components/footer.html">footer</a> with Newsletter, RSS, Send feedback, Privacy and Terms. Pages reached from it (Subscribe, the legal pages) use the plain masthead with a back link.</li>
+<li><b>Public editorial pages</b> (front page, topic pages, stories): the <a href="../components/masthead.html">masthead</a> (Sign in, Join free, eight popular topics and <a href="../components/search-panel.html">search</a>), the <a href="../components/topic-menu.html">topic menu</a> (a left rail from 1280px, a flyout below), and the site <a href="../components/footer.html">footer</a> with Newsletter, RSS, Send feedback, Privacy and Terms. Pages reached from it (Subscribe, the legal pages) use the plain masthead with a back link.</li>
 <li><b>Public auth</b>: the <a href="../components/top-bar.html">site header</a> with Sign in and Join.</li>
-<li><b>Member app</b>: Home, Events, Services, Messages and Profile. A <a href="../components/top-bar.html">top bar</a> from tablet up; a <a href="../components/tab-bar.html">tab bar</a> on phones; and the member <a href="../components/footer.html">footer</a> under every page that scrolls (Send feedback, Preferences, Privacy, Terms). Messages fills the window and has none.</li>
+<li><b>Member app</b>: Home, Events, Services, Messages and Profile. A <a href="../components/top-bar.html">top bar</a> from tablet up; a <a href="../components/tab-bar.html">tab bar</a> on phones; and the member <a href="../components/footer.html">footer</a> under every page that scrolls (Send feedback, Preferences, Privacy, Terms). Messages fills the window and has none. On a story or topic page the member <a href="../components/masthead.html">topic row</a> sits under the top bar, with the <a href="../components/topic-menu.html">topic menu</a> as a rail from 1280px or a flyout below; no primary destination is current.</li>
 <li><b>Admin console</b>: a <a href="../components/sidebar-navigation.html">sidebar</a> of ten sections grouped by the job (Publish, Gather, Community), with counts for what needs staff.</li>
 </ul>
 <p>Inside a long page, <a href="../components/side-navigation.html">side navigation</a> lists its sections (Preferences, the legal pages). A choice between views of one thing is a <a href="../components/segmented-control.html">segmented control</a>; unsaved changes travel in a <a href="../components/save-bar.html">save bar</a>, not in the navigation.</p>
@@ -77,7 +77,7 @@ SPEC = {
     "structure": """<p>A page reads: shell navigation → back link (detail pages) → page head (title, subtitle, page action or search) → filters (tabs or chips) → content.</p>"""
         + ex(BACK + PAGE_HEAD + CHIPS, "Member list page: page head with search, then chips. A detail page adds the back link above.", True, mod="stack")
         + ex(TABS, "Admin tabs: links with counts; the current one has <code>aria-current=\"page\"</code>.", True)
-        + "<h3>News front page shell</h3>" + ex(NEWS_SHELL, "Masthead with section navigation (current: Latest), the page, then the site footer (landing).", True, mod="stack")
+        + "<h3>Public editorial shell</h3>" + ex(NEWS_SHELL, "Masthead with popular topics and search, the page, then the site footer. The topic menu is a rail or a flyout.", True, mod="stack")
         + "<h3>Member footer</h3>" + ex(MEMBER_FOOTER, "Under every member page that scrolls; on phones it clears the tab bar.", True, mod="stack")
         + "<h3>In-page side navigation</h3>" + ex(SIDE_PREFS + SIDE_LEGAL, "Preferences' sections, and the legal pages' numbered contents with a title. Shown from 1024px, sticky under the header.", True)
         + "<h3>Grouped console navigation</h3>" + ex(GROUPED, "Group labels (from 1024px) above their items; Stories current.", True),
@@ -85,14 +85,14 @@ SPEC = {
     "responsive": """<ul>
 <li>Under 48rem the member top bar collapses to the brand and profile button, and the tab bar appears at the bottom; content gets bottom padding so nothing hides behind it.</li>
 <li>Below 64rem the admin sidebar stacks above the content as a top strip and hides the group labels; from 64rem it is a sticky full-height column whose link list scrolls inside it when it outgrows the viewport.</li>
-<li>The section navigation under the masthead scrolls sideways inside itself on phones.</li>
+<li>The popular-topics row scrolls sideways inside itself; search stays at its right. The topic menu is a rail from 80rem and a left flyout below it.</li>
 <li>Side navigation is hidden below 64rem (the sections simply follow one another); from 64rem it is a sticky column beside the content.</li>
 <li>The member footer stacks on phones and pads its bottom by the tab bar's height; from 640px it is one row.</li>
 <li>Tabs and chip bars scroll horizontally inside themselves rather than wrapping.</li>
 <li>Breadcrumbs collapse to the parent link on phones.</li>
 </ul>""",
     "accessibility": f"""<ul>
-<li>Each navigation landmark has a distinct <code>aria-label</code> ("Main", "Admin", "Filter events", "Sections", "Preference sections", "Contents").</li>
+<li>Each navigation landmark has a distinct <code>aria-label</code> ("Main", "Admin", "Filter events", "Popular topics", "All topics", "Preference sections", "Contents").</li>
 <li>Footer links are 44px tall targets; side navigation links scroll to sections that set <code>scroll-margin-top</code> so the sticky header never covers the heading.</li>
 <li>Console groups are an <code>h2</code> naming a <code>ul aria-labelledby</code> of links.</li>
 <li>The skip link is first in tab order and jumps to <code>#main</code>.</li>
@@ -104,7 +104,7 @@ SPEC = {
 <li>Section names are single nouns: Home, Events, Services, Messages, Profile.</li>
 <li>Back links name the destination, not "Back": "All events", "Back to home".</li>
 <li>Page titles match the navigation label they came from.</li>
-<li>News sections are the story sections' names: Latest, Events, Training, Nutrition, Faith &amp; Body, Community, Pros.</li>
+<li>Topics keep one name in the masthead, the topic menu, the breadcrumb and the page's <code>h1</code>.</li>
 <li>Console groups are one word for the job: Publish, Gather, Community.</li>
 </ul>""",
     "do-dont": [
@@ -121,8 +121,11 @@ SPEC = {
             mock("pages/event-detail/default", "back link"),
             mock("pages/admin-events/default", "admin sidebar and tabs with counts"),
             mock("pages/admin-members/default", "tabs without counts"),
-            mock("pages/landing/default", "news front page: masthead, section navigation, site footer"),
-            mock("pages/landing/section", "a section current"),
+            mock("pages/landing/default", "editorial shell: masthead, topic menu rail, site footer"),
+            mock("pages/topic-landing/subtopic", "a topic current in the row, tabs and menu"),
+            mock("dialogs/topic-menu/default", "topic menu flyout"),
+            mock("pages/topic-landing/member", "member shell with the topic row and rail"),
+            mock("dialogs/topic-menu/member", "a member's flyout"),
             mock("pages/subscribe/default", "plain masthead with back link"),
             mock("pages/feedback/default", "member footer"),
             mock("pages/preferences/default", "side navigation"),

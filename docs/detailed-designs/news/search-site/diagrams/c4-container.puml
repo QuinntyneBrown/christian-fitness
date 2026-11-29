@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Search the site
+
+Person(reader, "Visitor or member", "Searches")
+System_Boundary(cf, "Christian Fitness") {
+  Container(spa, "Member web app", "Angular", "Search panel and topic matching")
+  Container(api, "Christian Fitness API", "ASP.NET Core", "Story search")
+  ContainerDb(db, "Database", "PostgreSQL", "Stories and bylines")
+}
+Rel(reader, spa, "Types", "Touch or keyboard")
+Rel(spa, api, "GET api/public/story-search", "JSON/HTTPS")
+Rel(api, db, "Queries", "EF Core")
+@enduml

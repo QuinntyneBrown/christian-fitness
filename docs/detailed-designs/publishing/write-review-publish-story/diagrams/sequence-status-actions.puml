@@ -36,7 +36,7 @@ else Publish now, Schedule, Approve & publish or Approve & schedule
   page -> client : publish(id, fields with optional date and time)
   client -> ctrl : POST /api/admin/stories/{id}/publish
   ctrl -> h : PublishStoryCommand
-  h -> val : Headline, text, section, byline; time not in the past (L2-069 AC7)
+  h -> val : Headline, text, main topic, byline; time not in the past (L2-069 AC7)
   alt something missing
     val --> h : fieldCodes
     h --> ctrl : 400 validation_failed, nothing published

@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — View a topic page
+
+class GetTopicStoriesQuery {
+  +string Slug
+  +int? Skip
+}
+class GetTopicStoriesHandler {
+  +Handle(query): TopicStoriesDto
+}
+class TopicStoriesDto {
+  +StorySummaryDto? Lead
+  +StorySummaryDto[] Headlines
+  +StorySummaryDto[] Stories
+  +bool More
+  +StorySummaryDto[] FromParent
+}
+class StorySummaryDto {
+  +Guid Id
+  +string Slug
+  +string? Topic
+  +string Headline
+  +string? Summary
+  +string? Author
+  +DateTimeOffset PublishedAt
+  +StoryImageDto? Image
+}
+interface StoriesApi {
+  +topic(slug, skip)
+}
+class TopicPage {
+  ~state
+  ~moreStories()
+  ~retry()
+}
+
+GetTopicStoriesHandler ..> GetTopicStoriesQuery : handles
+GetTopicStoriesHandler ..> TopicStoriesDto : answers
+TopicStoriesDto o-- StorySummaryDto
+TopicPage --> StoriesApi
+StoriesApi ..> TopicStoriesDto
+@enduml

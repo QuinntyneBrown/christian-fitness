@@ -1,0 +1,47 @@
+@startuml
+title UML sequence behaviour — Open a topic page
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Reader as reader
+box "Frontend — Member web app" #E0F2FE
+  participant "TopicPage" as page
+  participant "HttpStoriesService" as client
+end box
+box "Backend — Christian Fitness API" #D1FADF
+  participant "PublicTopicsController" as controller
+end box
+box "Backend — Application and Domain" #ECFDF3
+  participant "GetTopicStoriesHandler" as handler
+end box
+box "Backend — Infrastructure" #FFF4E5
+  database "Database" as db
+end box
+reader -> page : Open /topics/<slug>
+alt the slug is not in the catalogue (L2-089 AC10)
+  page --> reader : Not-found view at the same address
+else a topic
+  page --> reader : Head, tabs and skeletons (L2-089 AC8)
+  page -> client : topic(slug, 0)
+  client -> controller : GET api/public/topics/{slug}/stories
+  controller -> controller : Apply public-reads
+  controller -> handler : Send GetTopicStoriesQuery
+  handler -> db : Newest published stories of the topic (L2-087 AC4)
+  db --> handler : Stories
+  opt a sub-topic with fewer than four
+    handler -> db : Up to four others of its main topic (L2-089 AC4)
+    db --> handler : Stories
+  end
+  handler --> controller : TopicStoriesDto
+  controller --> client : 200
+  client --> page : Stories
+  page --> reader : Lead, headlines, then what follows
+end
+@enduml

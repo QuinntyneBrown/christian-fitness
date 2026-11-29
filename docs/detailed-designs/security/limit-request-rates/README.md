@@ -3,12 +3,14 @@
 ## Overview
 
 Rate limits stop one member flooding a conversation, one address mass-creating
-accounts and one address sending reset emails to many inboxes. This feature defines the
-three limits the specification sets and where each is enforced.
+accounts and one address sending reset emails to many inboxes, and one address reading or
+searching without pause. This feature defines the four limits the specification sets and where
+each is enforced.
 
 - **message rate window** — rolling one-minute window in which one member may send at most 30 messages
 - **account creation window** — one-hour window in which one IP address may create at most 5 accounts
 - **reset request window** — one-hour window in which one IP address may ask for at most 10 password reset links, whatever emails it names
+- **public reads** — reads that need no account: stories, topics, search, the directory and feeds
 - **rate-limited refusal** — refusal of a request that exceeds its window: a hub answer with code `rate_limited` for messages, HTTP 429 with code `rate_limited` for account creation and reset requests
 - **client address** — the address an account creation or a reset request is counted against: an IPv4 address, or the /64 network of an IPv6 address, since one IPv6 host is usually given a whole /64
 
@@ -25,6 +27,28 @@ The sign-in lockout (`L2-004` AC3) is a related limit designed with sign-in.
 - **Behind the reverse proxy** — the API trusts `X-Forwarded-For` only when `ASPNETCORE_FORWARDEDHEADERS_ENABLED` is `true` ([settings](../../../operations/settings.md)); ASP.NET Core then takes the last address the proxy appended, so a client cannot choose its own. Unset, the address is the direct peer's.
 - **Member web app** — `ChatStore` keeps the composer text on `rate_limited` and shows the generic message; `JoinPage` shows the `form-alert` "Too many new profiles" for a 429 (mock `join/limited`), keeping what was typed; `ForgotPasswordPage` shows "Too many requests" for a 429 (mock `forgot-password/limited`), keeping the email.
 
+### Public reads
+
+**`PublicReads`** (`ChristianFitness.Api/Security`) registers the ASP.NET Core rate-limiter policy
+`public-reads`: 120 requests a minute for each client address (`ClientAddressPartition`), in a
+sliding window of six 10-second segments, with no queue (ADR 0072, ADR 0082). A refusal is 429
+ProblemDetails with code `too_many_requests` and `Retry-After` in seconds. The counts live in
+memory in one process. An endpoint opts in with `[EnableRateLimiting(PublicReads.Policy)]`: the
+story, front page, most read and feed list reads, the feeds, the directory reads, the
+listing-claim read and the profile read.
+
+A signed-in caller gets no limiter. Search is the exception (`L2-034` AC4, `L2-090` AC12). Its
+endpoint carries **`CountsSignedInCallers`**, endpoint metadata the policy reads. For such an
+endpoint the policy partitions every caller by client address, with a session or without. The key
+is the same as for anonymous reads, so both draw on one window. A signed-in member's other reads
+stay uncounted. The topic read (`GET api/public/topics/{slug}/stories`) is held to the policy as
+the story reads are. The topic read, the search read and the exception are **designed, not yet
+built** ([ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md)).
+
+One consequence follows. A member who searches from a busy shared address can be refused although
+the member's other reads still succeed. The search panel then shows "Search didn't work." with
+the text kept (`news/search-site`).
+
 ## Requirements
 
 The feature realizes the following level-2 (L2) requirements. Each L2
@@ -34,7 +58,7 @@ sentence, so the criteria are quoted.
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| `L2-034` | `L1-013` | 1. Given more than 30 messages from one member in one minute, when the next is sent, then it is refused with code `rate_limited`. 2. Given more than 5 account creations from one IP address in one hour, when the next is attempted, then it is refused with HTTP 429. 3. Given 10 password reset requests from one IP address in one hour, whatever emails they named, when the next is made, then it is refused with HTTP 429 and code `rate_limited`, no email is sent, and the Forgot password screen shows "Too many requests" and keeps the email typed. |
+| `L2-034` | `L1-013` | 1. Given more than 30 messages from one member in one minute, when the next is sent, then it is refused with code `rate_limited`. 2. Given more than 5 account creations from one IP address in one hour, when the next is attempted, then it is refused with HTTP 429. 3. Given 10 password reset requests from one IP address in one hour, whatever emails they named, when the next is made, then it is refused with HTTP 429 and code `rate_limited`, no email is sent, and the Forgot password screen shows "Too many requests" and keeps the email typed. 4. Given anonymous story, topic, directory and feed reads, and searches with or without an account (`L2-090` AC12), from one client IP, when they are requested, then the named ASP.NET Core `public-reads` policy counts them in a shared sliding window of 120 requests per minute with 6 segments; opening a story page counts as one read. 5. Given the `public-reads` limit has been reached, when another covered read arrives from that IP, then it is refused with HTTP 429 ProblemDetails, code `too_many_requests` and a `Retry-After` header. |
 
 ## Diagrams
 
@@ -52,7 +76,7 @@ The Member web app reaches the API over HTTPS and SignalR; the API counts messag
 
 ### Components
 
-`ChatHub` sends a command whose handler consults `MessageRateLimiter`; `CreateAccountHandler` consults `AccountCreationLimiter` and `RequestPasswordResetHandler` consults `PasswordResetRequestLimiter`, each with the client address.
+`ChatHub` sends a command whose handler consults `MessageRateLimiter`; `CreateAccountHandler` consults `AccountCreationLimiter` and `RequestPasswordResetHandler` consults `PasswordResetRequestLimiter`, each with the client address. `PublicReads` stands in front of the public read controllers.
 
 ![C4 component view: limit request rates](diagrams/c4-component.png)
 
@@ -79,3 +103,10 @@ The handler asks the limiter for a lease on the client address before it checks 
 The handler asks the limiter for a lease on the client address before it looks up the email; an eleventh request inside the hour is refused 429 `rate_limited`, with no lookup and no email.
 
 ![Sequence diagram: refuse the 11th reset request from one address](diagrams/sequence-reset-limit.png)
+
+### Behaviour — refuse a covered read past the limit
+
+The policy counts the client address, and counts a signed-in caller only on search; past 120 in a
+minute it answers 429 (`L2-034` AC4, AC5).
+
+![Sequence diagram: refuse a public read past the limit](diagrams/sequence-public-reads-limit.png)

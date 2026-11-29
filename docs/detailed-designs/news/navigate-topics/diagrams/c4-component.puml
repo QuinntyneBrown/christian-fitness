@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Navigate topics
+
+Container_Boundary(spa, "Member web app") {
+  Component(pages, "Landing, topic and story pages", "Routed components", "Own the content")
+  Component(frame, "TopicFrame", "Component", "Row, rail, search and content")
+  Component(masthead, "Masthead", "Library component", "Topic row, Menu and Search")
+  Component(menu, "TopicMenu", "Library component", "All topics")
+  Component(dialog, "TopicMenuDialog", "CDK Dialog content", "The flyout")
+  Component(state, "TopicMenuState", "Domain service", "Open branches")
+  Component(catalogue, "topics.ts", "Domain", "Topic catalogue")
+}
+Rel(pages, frame, "Wrap their content in")
+Rel(frame, masthead, "Draws")
+Rel(frame, menu, "Draws as the rail")
+Rel(frame, dialog, "Opens on Open menu")
+Rel(dialog, menu, "Draws as the flyout")
+Rel(frame, state, "Reads and toggles")
+Rel(dialog, state, "Reads and toggles")
+Rel(frame, catalogue, "Lists topics from")
+@enduml

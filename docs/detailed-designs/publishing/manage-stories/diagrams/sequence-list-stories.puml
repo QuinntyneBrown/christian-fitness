@@ -34,7 +34,7 @@ client --> page : Result
 alt no stories at all
   page --> actor : "No stories yet" with New story (L2-068 AC6)
 else stories
-  page --> actor : "Waiting for your review" cards with Review; tabs with counts; table: title, byline, section, status, when, reads or "—" (L2-068 AC1–AC3)
+  page --> actor : "Waiting for your review" cards with Review; tabs with counts; table: title, byline, main topic, status, when, reads or "—" (L2-068 AC1–AC3)
 end
 opt no answer or a 4xx
   page --> actor : "Stories didn't load" with Try again (L2-068 AC6)

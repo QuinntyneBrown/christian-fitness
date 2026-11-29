@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — View a topic page
+
+Person(reader, "Visitor or member", "Reads a topic")
+System_Boundary(cf, "Christian Fitness") {
+  Container(spa, "Member web app", "Angular", "Topic page")
+  Container(api, "Christian Fitness API", "ASP.NET Core", "Topic stories")
+  ContainerDb(db, "Database", "PostgreSQL", "Stories")
+}
+Rel(reader, spa, "Opens /topics/<slug>", "HTTPS")
+Rel(spa, api, "Reads topic stories", "JSON/HTTPS")
+Rel(api, db, "Queries", "EF Core")
+@enduml

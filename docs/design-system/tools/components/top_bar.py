@@ -32,6 +32,7 @@ SPEC = {
 <li>Use the app header on every member screen; it is the desktop half of primary navigation. On phones its links hide and the <a href="tab-bar.html">tab bar</a> takes over.</li>
 <li>For public pages use the <a href="masthead.html">masthead</a>; keep <code>.site-header</code> for a public page without news sections, where the job is only to get someone signed in or joined.</li>
 <li>The admin console does not use a top bar; it uses the <a href="sidebar-navigation.html">sidebar navigation</a>.</li>
+<li>On a story or topic page the member's <a href="masthead.html">topic row</a> sits under the app header (L2-088).</li>
 <li>Page titles, filters and actions belong in the page head below the bar, never in the bar.</li>
 </ul>""",
     "anatomy": {
@@ -69,6 +70,7 @@ SPEC = {
 <li>Below 768px (<code>--layout-breakpoint-md</code>) the primary links hide; the lockup and profile button stay, and the <a href="tab-bar.html">tab bar</a> carries navigation.</li>
 <li>Side padding is 16px on phones and 24px from 640px; the gap between the bar's parts is 12px below 640px and 24px from it.</li>
 <li>Below 28rem (448px) the app header's lockup is the <a href="brand-lockup.html">compact lockup</a>: the seal alone in a 44 × 44px link, still named "Christian Fitness". The bell, profile button and Sign out then fit at 320px without the page scrolling sideways (ADR 0084).</li>
+<li>From 768px to 991px, where the five links join the bar, the lockup is compact again, gaps and side padding tighten, and the links grow to 44px tall, so every destination and Sign out stay visible without the page scrolling sideways.</li>
 <li>The site header hides "Sign in" below 640px; "Join free" always shows, and sign-in is linked from the hero.</li>
 <li>The app header is <code>position: sticky</code> at the top with <code>--z-sticky</code>; content scrolls under it.</li>
 </ul>""",

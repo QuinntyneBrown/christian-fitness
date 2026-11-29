@@ -1,0 +1,29 @@
+@startuml
+title UML sequence behaviour — Open and close the flyout
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Reader as reader
+box "Frontend — Member web app" #E0F2FE
+  participant "Masthead" as masthead
+  participant "TopicFrame" as frame
+  participant "CDK Dialog" as cdk
+  participant "TopicMenuDialog" as dialog
+end box
+reader -> masthead : Press Open menu
+masthead -> frame : menuRequested
+frame -> frame : Import the dialog on first use
+frame -> cdk : Open as a modal named "All topics"
+cdk -> dialog : Create with a scrim
+dialog --> reader : Focus on Close menu (L2-088 AC3)
+reader -> dialog : Press Close menu, Escape or the scrim
+dialog -> cdk : Close
+cdk --> reader : Focus back on Open menu
+@enduml

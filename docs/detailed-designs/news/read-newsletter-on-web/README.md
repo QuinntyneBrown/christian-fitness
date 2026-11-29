@@ -62,11 +62,25 @@ anyone else is not greeted.
   sent emails cannot change (`L2-059` AC7).
 - **Captured content** — `NewsletterIssue.Sent` (`IssueContent`) is written by the sending
   handler at the moment sending starts (`publishing/build-and-schedule-newsletter`): the editor's
-  note and sign-off, the big story and the briefs as `IssueStoryItem` (slug, section, title,
+  note and sign-off, the big story and the briefs as `IssueStoryItem` (slug, topic, title,
   summary, byline, image key) and the next four published events as `IssueEventItem` (start, title,
   area, price), so the web version reads as the email did and later edits do not change it
   (`L2-059` AC1), except that the web response hides stories since unpublished. Dates and weekdays
   are shown in `America/Toronto`.
+
+### Topics in an issue
+
+A story in an issue is labelled with the name of its main topic (`L2-087` AC5). `IssueStoryDto`
+carries `topic`, a slug, in place of `section`. This is **designed, not yet built** ([ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md)).
+
+A sent issue keeps what it said when it was sent. In its stored JSON each story has a `Section`
+property with a section's earlier wire name, and sent issues are not rewritten. The stored story
+therefore keeps `Section` as an optional property that only earlier issues have. `IssueCapture`
+answers the stored `Topic` where there is one, else `LegacySections.TopicOf(Section)`
+(`news/file-stories-by-topic`): `faith-and-body` reads as `faith-body`, `events` as the `events`
+sub-topic, and each other name as the main topic of that name. The Admin's preview of a captured
+issue reads the same way. Without this mapping, the labels of earlier issues would disappear. The
+newsletter email shows no label.
 
 ### As built
 

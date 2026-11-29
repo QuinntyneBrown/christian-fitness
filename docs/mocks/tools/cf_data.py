@@ -326,35 +326,111 @@ def hosted_by(listing_id: str) -> tuple[list, list]:
 # ---------------------------------------------------------------------------
 # News, newsletter and feeds (prototype shared/cf/news.ts)
 # ---------------------------------------------------------------------------
-SECTIONS = ["Latest", "Events", "Training", "Nutrition", "Faith & Body", "Community", "Pros"]
 STORIES = [
-    {"id": "basement-gym", "public_id": "018f0000-0000-7000-8000-000000000101", "related": ("listing", "st-pauls-sports", "Find church sports ministries near you"), "read": "6 min read", "section": "Community", "author": "Naomi Clarke", "ago": "2 hours ago", "image": "church-gym",
+    {"id": "basement-gym", "public_id": "018f0000-0000-7000-8000-000000000101", "related": ("listing", "st-pauls-sports", "Find church sports ministries near you"), "read": "6 min read", "author": "Naomi Clarke", "ago": "2 hours ago", "image": "church-gym",
      "title": "A West End church turned its basement into a free gym. Two hundred neighbours now train there every week",
      "dek": "Rowers, kettlebells and a Thursday prayer circle: how St. Anne’s made fitness the front door to its parish."},
-    {"id": "easter-5k-record", "related": ("event", "sunrise-5k", "Register for the Easter Sunrise 5K"), "section": "Events", "author": "CF Team", "ago": "4 hours ago", "image": "run",
+    {"id": "easter-5k-record", "related": ("event", "sunrise-5k", "Register for the Easter Sunrise 5K"), "author": "CF Team", "ago": "4 hours ago", "image": "run",
      "title": "Easter Sunrise 5K hits a record 142 sign-ups with ten days to go"},
-    {"id": "okafor-interview", "related": ("listing", "okafor", "See Danielle Okafor’s listing"), "read": "5 min read", "section": "Pros", "author": "Marcus Bell", "ago": "6 hours ago", "image": "coach",
+    {"id": "okafor-interview", "related": ("listing", "okafor", "See Danielle Okafor’s listing"), "read": "5 min read", "author": "Marcus Bell", "ago": "6 hours ago", "image": "coach",
      "title": "Danielle Okafor on coaching strength without the shame"},
-    {"id": "meal-prep-ministry", "section": "Nutrition", "author": "Priya Raman", "ago": "9 hours ago", "image": "meal-prep",
+    {"id": "meal-prep-ministry", "author": "Priya Raman", "ago": "9 hours ago", "image": "meal-prep",
      "title": "Inside the Scarborough kitchen prepping 300 healthy meals a week for shift workers"},
-    {"id": "sabbath-rest", "public_id": "018f0000-0000-7000-8000-000000000102", "read": "4 min read", "section": "Faith & Body", "author": "Pastor Ruth Adeyemi", "ago": "11 hours ago", "image": "stretch",
+    {"id": "sabbath-rest", "public_id": "018f0000-0000-7000-8000-000000000102", "read": "4 min read", "author": "Pastor Ruth Adeyemi", "ago": "11 hours ago", "image": "stretch",
      "title": "Why your rest day might be the most spiritual part of your training plan"},
-    {"id": "half-marathon-churches", "section": "Events", "author": "Naomi Clarke", "ago": "Yesterday", "image": "marathon",
+    {"id": "half-marathon-churches", "author": "Naomi Clarke", "ago": "Yesterday", "image": "marathon",
      "title": "Twelve GTA churches will run the Toronto Half as one team this fall",
      "dek": "Registration for the combined team opens May 1, with free training plans for first-time runners."},
-    {"id": "walking-seniors", "section": "Community", "author": "Priya Raman", "ago": "Yesterday", "image": "seniors-walk",
+    {"id": "walking-seniors", "author": "Priya Raman", "ago": "Yesterday", "image": "seniors-walk",
      "title": "The Tuesday walking group that got 40 seniors off the couch and into the park",
      "dek": "It started with three women from Grace Fellowship and a pair of borrowed poles."},
-    {"id": "hoops-league", "section": "Events", "author": "CF Team", "ago": "Yesterday", "image": "hoops",
+    {"id": "hoops-league", "author": "CF Team", "ago": "Yesterday", "image": "hoops",
      "title": "Women’s Hoops & Devotion Night is adding a second court after a waitlist of 60"},
-    {"id": "park-bootcamp-guide", "related": ("event", "park-bootcamp", "Join Saturday’s bootcamp at Trillium Park"), "section": "Training", "author": "Marcus Bell", "ago": "2 days ago", "image": "bootcamp",
+    {"id": "park-bootcamp-guide", "related": ("event", "park-bootcamp", "Join Saturday’s bootcamp at Trillium Park"), "author": "Marcus Bell", "ago": "2 days ago", "image": "bootcamp",
      "title": "A beginner’s guide to your first outdoor bootcamp, from what to bring to how sore you’ll be",
      "dek": "Coach Danielle answers the eight questions she hears most at Trillium Park."},
-    {"id": "how-we-vet-every-listing", "public_id": "018f0000-0000-7000-8000-000000000103", "section": "Pros", "author": "CF Team", "ago": "3 days ago", "image": "trainer",
+    {"id": "how-we-vet-every-listing", "public_id": "018f0000-0000-7000-8000-000000000103", "author": "CF Team", "ago": "3 days ago", "image": "trainer",
      "title": "How we check the directory listings people suggest",
      "dek": "Credentials, references and a conversation about faith: the four checks a suggested listing goes through."},
 ]
 ST = {x["id"]: x for x in STORIES}
+
+# Topic landing pages and the left topic menu (prototype shared/cf/topics.ts).
+# (id, label, tagline, [(child id, label, tagline), ...])
+HUBS = [
+    ("training", "Training", "Plans, form and honest advice for moving well, whatever you’re training for.", [
+        ("running", "Running", "From your first 5K to the Toronto Half, with a church team behind you."),
+        ("strength", "Strength", "Lifting without the shame: the basics, done well."),
+        ("workouts", "Workouts", "Bootcamps, classes and sessions you can do in the living room."),
+        ("recovery", "Recovery", "Sleep, rest days and the training that happens when you stop.")]),
+    ("nutrition", "Nutrition", "Eating to train, cooking for a crowd, and fasting without falling over.", [
+        ("meal-prep", "Meal Prep", "Batch cooking for families, shift workers and church kitchens."),
+        ("fasting", "Fasting", "Lent, Ramadan-season neighbours and personal fasts, done safely.")]),
+    ("faith-body", "Faith & Body", "Where scripture, rest and the body we were given meet.", [
+        ("sabbath-rest", "Sabbath & Rest", "Six days and one: what rest looks like for people who train."),
+        ("devotions", "Devotions", "Scripture and prayer that fit inside a run, a walk or a warm-up."),
+        ("mental-health", "Mental Health", "Movement, community and getting help when you need it.")]),
+    ("life-stages", "Life Stages", "Fitness for the season you’re in, from the school run to retirement.", [
+        ("women", "Women", "Strength, sport and community for women of faith."),
+        ("men", "Men", "Training, friendship and the conversations men skip."),
+        ("families", "Families & Kids", "Getting the whole household moving, without a fight."),
+        ("seniors", "Seniors", "Walking groups, balance and staying strong past 65.")]),
+    ("community", "Community", "Churches, leagues and neighbours who train together across the GTA.", [
+        ("church-sports", "Church Sports", "Leagues, gyms and sports ministries run out of GTA churches."),
+        ("events", "Events", "Race reports, sign-up news and what’s coming up this season.")]),
+    ("pros", "Pros", "Meet the coaches, trainers and therapists in the directory, and how we vet them.", []),
+    ("tech-gear", "Tech & Gear", "The apps, watches and equipment worth your money, and where to give away what isn’t.", [
+        ("apps", "Fitness Apps", "Tested apps for training, tracking and prayer."),
+        ("gear", "Gear", "Equipment reviews and the CF gear swap.")]),
+]
+TOPIC_LABEL = {i: label for hid, hlabel, _, kids in HUBS for i, label in [(hid, hlabel)] + [(k[0], k[1]) for k in kids]}
+# The eight most-read sub-topics, linked from the masthead; every topic is in the left menu.
+HEADER_TOPICS = ["running", "strength", "workouts", "meal-prep", "fasting", "mental-health", "church-sports", "events"]
+# The topics each story is filed under; the first is its label on public pages.
+STORY_TOPICS = {
+    "basement-gym": ["church-sports", "community"], "easter-5k-record": ["events", "running"],
+    "okafor-interview": ["pros", "strength", "women"], "meal-prep-ministry": ["meal-prep"],
+    "sabbath-rest": ["sabbath-rest", "recovery"], "half-marathon-churches": ["running", "events", "church-sports"],
+    "walking-seniors": ["seniors", "community"], "hoops-league": ["church-sports", "women", "events"],
+    "park-bootcamp-guide": ["workouts"], "how-we-vet-every-listing": ["pros"],
+    # Stories only the console shows.
+    "lent-fasting": ["fasting"], "scarborough-pickleball": ["church-sports"], "trail-retreat": ["events"],
+}
+# Stories only the public topic pages, menu and search show; the newsletter and console keep STORIES.
+_MORE_STORIES = [
+    ("kettlebell-basics", ["strength", "women"], "Marcus Bell", "3 days ago", "strength",
+     "Three kettlebell moves to start with, and the one to skip until you’re ready",
+     "Goblet squats, deadlifts and carries cover most of what a beginner needs. Swings can wait."),
+    ("living-room-20", ["workouts", "families", "men"], "Naomi Clarke", "4 days ago", "family",
+     "A 20-minute living room workout you can do with the kids watching, or joining in", ""),
+    ("lent-fasting-dietitian", ["fasting"], "Priya Raman", "5 days ago", "fasting",
+     "Fasting and training: what a dietitian wants you to know before Lent",
+     "Move hard sessions to the days you eat, drink more than you think, and keep the long run short."),
+    ("mens-hiking-group", ["men", "mental-health"], "Marcus Bell", "6 days ago", "men-hike",
+     "The men’s hiking group where the hard conversations happen on the uphill",
+     "Once a month, a dozen men from three Etobicoke churches walk the Bruce Trail and talk about what they don’t say on Sundays."),
+    ("scripture-on-the-run", ["devotions", "running"], "Pastor Ruth Adeyemi", "1 week ago", "run",
+     "Memorizing scripture one long run at a time", ""),
+    ("faith-fitness-apps", ["apps"], "CF Team", "1 week ago", "apps",
+     "We tried six fitness apps with a faith angle. Two are worth your phone’s space",
+     "Guided prayer before a run is easy to build. A good training plan underneath it is not."),
+    ("gear-swap", ["gear", "church-sports"], "CF Team", "2 weeks ago", "church-gym",
+     "Your old treadmill could furnish a church gym. Here’s how the gear swap works", ""),
+]
+STORY_TOPICS.update({m[0]: m[1] for m in _MORE_STORIES})
+PUBLIC_STORIES = STORIES + [
+    {"id": i, "author": a, "ago": ago, "image": img, "title": t, **({"dek": dek} if dek else {})}
+    for i, _, a, ago, img, t, dek in _MORE_STORIES]
+
+
+def topic_of(story: dict) -> str:
+    return TOPIC_LABEL[STORY_TOPICS[story["id"]][0]]
+
+
+def stories_for(topic: str) -> list:
+    """A hub's page carries its own stories and every child's; a child's carries its own."""
+    ids = {topic} | {k[0] for h in HUBS if h[0] == topic for k in h[3]}
+    return [x for x in PUBLIC_STORIES if ids & set(STORY_TOPICS[x["id"]])]
 
 # Content gathered from public pages (journey 37). Every name and address here is made up; `.example`
 # domains never resolve. The long ones show how a long organizer or host name wraps.
@@ -430,14 +506,11 @@ ADD_ONS = [
     ("plan", "Training plan of the week", "A short session to do on your own. Not sending yet."),
     ("devotion", "Morning devotion", "Scripture for body and spirit. Not sending yet."),
 ]
-FEEDS = [
-    ("all", "All stories", "https://www.christian.fitness/feed", "~20 a week"),
-    ("events", "Events", "https://www.christian.fitness/events/feed", "~6 a week"),
-    ("training", "Training", "https://www.christian.fitness/training/feed", "~4 a week"),
-    ("nutrition", "Nutrition", "https://www.christian.fitness/nutrition/feed", "~3 a week"),
-    ("faith", "Faith & Body", "https://www.christian.fitness/faith-body/feed", "~3 a week"),
-    ("community", "Community", "https://www.christian.fitness/community/feed", "~4 a week"),
-]
+# All stories, then one feed per main topic (L2-060 AC4); a sub-topic's feed is on its topic page.
+_FEED_RATE = {"training": "~4", "nutrition": "~3", "faith-body": "~3", "life-stages": "~3", "community": "~5", "pros": "~2",
+              "tech-gear": "~1"}
+FEEDS = [("all", "All stories", "https://www.christian.fitness/feed", "~20 a week")] + [
+    (h[0], h[1], f"https://www.christian.fitness/{h[0]}/feed", f"{_FEED_RATE[h[0]]} a week") for h in HUBS]
 
 # Google accounts the account chooser offers (prototype: the chooser frame's args and the admin prototype).
 GOOGLE_MEMBER = [("Grace Thompson", "grace.thompson@gmail.com"), ("Grace Thompson", "grace@gracefellowship.ca")]
@@ -449,14 +522,14 @@ STAFF_DOMAIN = "christian.fitness"
 # Admin console: stories, newsletter issues, listing suggestions, feedback (prototype shared/cf/admin/data.ts)
 # ---------------------------------------------------------------------------
 ADMIN_STORIES = [
-    ("lent-fasting", "Fasting and training: what a dietitian wants you to know", "Nutrition", "Priya Raman", "In review", "Submitted 1 hour ago", ""),
-    ("scarborough-pickleball", "Pickleball is filling church gyms in Scarborough. Here’s why", "Community", "Naomi Clarke", "Draft", "Edited yesterday", ""),
+    ("lent-fasting", "Fasting and training: what a dietitian wants you to know", "Fasting", "Priya Raman", "In review", "Submitted 1 hour ago", ""),
+    ("scarborough-pickleball", "Pickleball is filling church gyms in Scarborough. Here’s why", "Church Sports", "Naomi Clarke", "Draft", "Edited yesterday", ""),
     ("trail-retreat", "What to pack for the Whole Life Retreat", "Events", "CF Team", "Scheduled", "Sat Apr 18, 6:00 AM", ""),
-    ("basement-gym", "A West End church turned its basement into a free gym", "Community", "Naomi Clarke", "Published", "Today, 7:12 AM", "3,412"),
+    ("basement-gym", "A West End church turned its basement into a free gym", "Church Sports", "Naomi Clarke", "Published", "Today, 7:12 AM", "3,412"),
     ("easter-5k-record", "Easter Sunrise 5K hits a record 142 sign-ups", "Events", "CF Team", "Published", "Today, 5:04 AM", "1,980"),
     ("okafor-interview", "Danielle Okafor on coaching strength without the shame", "Pros", "Marcus Bell", "Published", "Today, 3:30 AM", "2,206"),
-    ("sabbath-rest", "Why your rest day might be the most spiritual part of your plan", "Faith & Body", "Pastor Ruth Adeyemi", "Published", "Yesterday", "5,871"),
-    ("park-bootcamp-guide", "A beginner’s guide to your first outdoor bootcamp", "Training", "Marcus Bell", "Published", "Apr 8", "4,340"),
+    ("sabbath-rest", "Why your rest day might be the most spiritual part of your plan", "Sabbath & Rest", "Pastor Ruth Adeyemi", "Published", "Yesterday", "5,871"),
+    ("park-bootcamp-guide", "A beginner’s guide to your first outdoor bootcamp", "Workouts", "Marcus Bell", "Published", "Apr 8", "4,340"),
 ]
 STORY_STATUSES = ["Draft", "In review", "Scheduled", "Published"]
 # Bylines are a list Admins manage under Stories > Bylines (L2-077); the editor's picker reads it.
@@ -531,4 +604,5 @@ EVENT_CATEGORIES = ["All", "Run", "Workout", "Basketball", "Mobility", "Workshop
 SERVICE_CATEGORIES = ["All", "Training", "Nutrition", "Physio", "Coaching", "Counselling"]
 IMAGE_SIZES = {"run": (1376, 768), "bootcamp": (1200, 896), "hoops": (1200, 896), "stretch": (1200, 896), "trainer": (1024, 1024),
                "church-gym": (1376, 768), "meal-prep": (1200, 896), "marathon": (1200, 896), "seniors-walk": (1200, 896),
-               "coach": (1200, 896)}
+               "coach": (1200, 896),
+               "strength": (1200, 896), "family": (1200, 896), "fasting": (1200, 896), "men-hike": (1200, 896), "apps": (1200, 896)}

@@ -12,21 +12,21 @@ skinparam class {
 title Class structure — View the landing page
 package "Member web app and libraries" {
   class LandingPage {
-    +section: Signal<NewsSection>
     +stories: Signal<StoriesState>
     +events: Signal<EventsState>
     +mostRead: Signal<StorySummaryDto[]>
     +retryStories(): void
     +retryEvents(): void
   }
-  class newsSectionOf <<domain>> {
-    +(value: string | null): NewsSection
+  class riverEndOf <<domain>> {
+    +(shown, more): 'more' | 'capped' | 'end'
   }
+  class TopicFrame <<web>>
   class storyAge <<domain>> {
     +(publishedAt, now): string
   }
   class Masthead <<components>> {
-    +sections: input<MastheadSection[]>
+    +topics: input<MastheadTopic[]>
     +navigate: output<string>
   }
   class StoryLead <<components>>
@@ -37,7 +37,7 @@ package "Member web app and libraries" {
   class EventRow <<components>>
   interface StoriesApi <<api>> {
     +get(slug): Observable<PublishedStoryDto>
-    +frontPage(section, skip): Observable<FrontPageDto>
+    +frontPage(skip): Observable<FrontPageDto>
     +mostRead(): Observable<StorySummaryDto[]>
   }
   interface PublicEventsApi <<api>> {
@@ -48,11 +48,16 @@ package "Member web app and libraries" {
     +headlines: StorySummaryDto[]
     +latest: StorySummaryDto[]
     +more: boolean
+    +topicRows: TopicRowDto[]
+  }
+  class TopicRowDto <<api>> {
+    +topic: string
+    +stories: StorySummaryDto[]
   }
   class StorySummaryDto <<api>> {
     +id: string
     +slug: string
-    +section: string
+    +topic: string | null
     +headline: string
     +summary: string | null
     +author: string | null
@@ -70,7 +75,7 @@ package "Member web app and libraries" {
 package "Christian Fitness API, Application and Domain" {
   class PublicStoriesController
   class ListFrontPageStoriesQuery {
-    +string? Section
+    +int? Skip
   }
   class ListFrontPageStoriesHandler {
     +Handle(q): Task<FrontPageDto>
@@ -88,7 +93,8 @@ package "Christian Fitness API, Application and Domain" {
   class Story <<entity, authoring slice>> {
     +Guid Id
     +string Slug
-    +StorySection Section
+    +string? MainTopic
+    +string[] MoreTopics
     +StoryStatus Status
     +DateTimeOffset? PublishedAt
   }
@@ -109,9 +115,11 @@ package "Christian Fitness API, Application and Domain" {
 }
 LandingPage ..> StoriesApi : injects STORIES_SERVICE
 LandingPage ..> PublicEventsApi : injects PUBLIC_EVENTS_SERVICE
-LandingPage ..> newsSectionOf
+LandingPage ..> riverEndOf
+LandingPage --> TopicFrame : wrapped in
+TopicFrame --> Masthead
+FrontPageDto "1" *-- "0..3" TopicRowDto
 LandingPage ..> storyAge
-LandingPage --> Masthead
 LandingPage --> StoryLead
 LandingPage --> HeadlineList
 LandingPage --> River

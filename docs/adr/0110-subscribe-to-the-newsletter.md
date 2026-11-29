@@ -3,7 +3,8 @@
 ## Status
 
 Accepted, 26 November 2026 (journey 27, issue 177). Builds on ADR 0010, ADR 0014, ADR 0069,
-ADR 0070, ADR 0078 and ADR 0108.
+ADR 0070, ADR 0078 and ADR 0108. Superseded in part by ADR 0126: Subscribe lists All stories and
+the seven main topics.
 
 ## Context
 

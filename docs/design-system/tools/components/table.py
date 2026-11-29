@@ -38,11 +38,11 @@ def story_row(title, author, section, status, label, when, reads):
 
 
 STORIES = ('<div class="table-wrap table-wrap--flush"><table class="table table--wide"><caption class="visually-hidden">Stories</caption>'
-           '<thead><tr><th scope="col">Story</th><th scope="col">Section</th><th scope="col">Status</th><th scope="col">When</th>'
+           '<thead><tr><th scope="col">Story</th><th scope="col">Topic</th><th scope="col">Status</th><th scope="col">When</th>'
            '<th scope="col" class="table__end">Reads</th></tr></thead><tbody>'
-           + story_row("Fasting and training: what a dietitian wants you to know", "Priya Raman", "Nutrition", "review", "In review", "Submitted 1 hour ago", "")
+           + story_row("Fasting and training: what a dietitian wants you to know", "Priya Raman", "Fasting", "review", "In review", "Submitted 1 hour ago", "")
            + story_row("What to pack for the Whole Life Retreat", "CF Team", "Events", "scheduled", "Scheduled", "Sat Apr 18, 6:00 AM", "")
-           + story_row("A West End church turned its basement into a free gym", "Naomi Clarke", "Community", "published", "Published", "Today, 7:12 AM", "3,412")
+           + story_row("A West End church turned its basement into a free gym", "Naomi Clarke", "Church Sports", "published", "Published", "Today, 7:12 AM", "3,412")
            + '</tbody></table></div>')
 ACTIONS = ('<div class="table-wrap table-wrap--flush"><table class="table"><caption class="visually-hidden">Events with two actions</caption>'
            '<thead><tr><th scope="col">Event</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody>'

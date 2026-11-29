@@ -1,4 +1,4 @@
-from cf_data import MEMBER_EVENTS, NEWSLETTER as N, STORIES
+from cf_data import MEMBER_EVENTS, NEWSLETTER as N, STORIES, topic_of
 from dslib import ex, icon, image, kbd, matrix, mock, seal, themes
 
 LEAD, MORE = STORIES[0], STORIES[1:]
@@ -10,7 +10,7 @@ NOTE = ('<section class="issue__section"><p class="issue__greeting">Morning, Gra
         '<p class="issue__text">Spring finally showed up, and so did you: 142 of you have signed up for the Easter Sunrise 5K, our biggest start line yet.</p>'
         '<p class="issue__signoff">Naomi Clarke, editor</p></section>')
 
-BIG = (f'<section class="issue__section"><p class="story__section">The big story · {LEAD["section"]}</p>{image(LEAD["image"], "issue__image")}'
+BIG = (f'<section class="issue__section"><p class="story__section">The big story · {topic_of(LEAD)}</p>{image(LEAD["image"], "issue__image")}'
        f'<h3 class="issue__lead-title">{LEAD["title"]}</h3><p class="issue__text">{LEAD["dek"]}</p>'
        '<a class="btn btn--primary issue__action" href="#top">Read the story</a></section>')
 
@@ -39,7 +39,7 @@ PREVIEW = ('<aside class="issue-preview" aria-label="Latest issue, example"><div
            f'<p class="display rule-title rule-title--inline">Latest issue</p><p class="issue-preview__no">No. {N["issue"]}</p></div>'
            f'{image(LEAD["image"], "issue-preview__image")}<p class="issue-preview__lead">{LEAD["title"]}</p>'
            '<ul class="list-ruled issue-preview__list">'
-           + "".join(f'<li><p class="story__section">{x["section"]}</p><p class="issue-preview__brief">{x["title"]}</p></li>' for x in MORE[:2])
+           + "".join(f'<li><p class="story__section">{topic_of(x)}</p><p class="issue-preview__brief">{x["title"]}</p></li>' for x in MORE[:2])
            + f'</ul><a class="text-link issue-preview__more" href="#top">Read the full issue {icon("arrow-right")}</a></aside>')
 
 LOADING = ('<div aria-busy="true" aria-live="polite"><p class="visually-hidden">Loading the newsletter</p><div class="issue"><div class="issue__body skeleton-stack">'
