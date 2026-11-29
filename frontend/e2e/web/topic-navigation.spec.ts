@@ -13,6 +13,7 @@ import { expect, test, type ApiHandlers, type ApiReply } from '../fixtures/test'
 import { WebLandingPage } from '../page-objects/web/landing.page';
 import { WebTopicMenu } from '../page-objects/web/topic-menu';
 import { WebTopicMenuDialog } from '../page-objects/web/topic-menu-dialog';
+import { WebTopicPage } from '../page-objects/web/topic.page';
 
 const SIGNED_OUT: ApiReply = {
   status: 401,
@@ -207,5 +208,103 @@ test.describe('Member app, topic menu flyout', () => {
     await expect(flyout.dialog).toHaveCount(0);
     await expect(rail.toggle('Training')).toHaveAttribute('aria-expanded', 'true');
     await expect(rail.subtopics).toHaveCount(4);
+  });
+});
+
+// L2-089 AC1, AC10 and L2-088 AC1, AC6: a topic's page says where the reader is.
+test.describe('Member app, a topic page', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test(
+    'a sub-topic shows its head and tabs, and is current in the popular topics and the menu',
+    { tag: '@critical' },
+    async ({ page, api }) => {
+      await asVisitor(page, api);
+      const topic = new WebTopicPage(page);
+      const menu = new WebTopicMenu(page);
+
+      await topic.open('strength');
+
+      await expect(topic.headings).toHaveText(['Strength']);
+      await expect(topic.tagline).toHaveText('Lifting without the shame: the basics, done well.');
+      await expect(topic.parent).toHaveText('Training');
+      await expect(topic.parent).toHaveAttribute('href', '/topics/training');
+      await expect(topic.tabs('Training topics').getByRole('link')).toHaveText([
+        'All Training',
+        'Running',
+        'Strength',
+        'Workouts',
+        'Recovery',
+      ]);
+      await expect(topic.currentTab).toHaveText('Strength');
+      await expect(topic.currentPopular).toHaveText('Strength');
+      await expect(topic.signIn).toBeVisible();
+      await expect(topic.joinFree).toBeVisible();
+      await expect(menu.toggle('Training')).toHaveAttribute('aria-expanded', 'true');
+      await expect(menu.current).toHaveText('Strength');
+      await expect.poll(() => topic.title()).toBe('Strength · Christian Fitness');
+    },
+  );
+
+  test('a main topic has no parent link and Pros has no tabs', async ({ page, api }) => {
+    await asVisitor(page, api);
+    const topic = new WebTopicPage(page);
+    const menu = new WebTopicMenu(page);
+
+    await topic.open('community');
+
+    await expect(topic.headings).toHaveText(['Community']);
+    await expect(topic.parent).toHaveCount(0);
+    await expect(topic.currentTab).toHaveText('All Community');
+    await expect(topic.currentPopular).toHaveCount(0);
+    await expect(menu.current).toHaveText('Community');
+    await expect(menu.toggle('Community')).toHaveAttribute('aria-expanded', 'true');
+
+    await menu.link('Pros').click();
+
+    await expect(topic.headings).toHaveText(['Pros']);
+    await expect(topic.tabNavs).toHaveCount(0);
+    await expect(menu.current).toHaveText('Pros');
+  });
+
+  test('following topics opens their branch and leaves the others as the reader set them', async ({
+    page,
+    api,
+  }) => {
+    await asVisitor(page, api);
+    const topic = new WebTopicPage(page);
+    const menu = new WebTopicMenu(page);
+    await new WebLandingPage(page).open();
+    await menu.toggle('Nutrition').click();
+
+    await topic.popularTopics.getByRole('link', { name: 'Strength' }).click();
+
+    await expect(page).toHaveURL(/\/topics\/strength$/);
+    await expect(topic.headings).toHaveText(['Strength']);
+    await expect(menu.toggle('Nutrition')).toHaveAttribute('aria-expanded', 'true');
+    await expect(menu.toggle('Training')).toHaveAttribute('aria-expanded', 'true');
+
+    await menu.toggle('Nutrition').click();
+    await topic.tab('All Training').click();
+
+    await expect(topic.headings).toHaveText(['Training']);
+    await expect(menu.current).toHaveText('Training');
+    await expect(menu.toggle('Nutrition')).toHaveAttribute('aria-expanded', 'false');
+
+    await menu.link('Latest stories').click();
+
+    await expect(page).toHaveURL(/\/$/);
+    await expect(menu.current).toHaveText('Latest stories');
+    await expect(menu.toggle('Training')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  test('an address that is no topic shows the not-found view', async ({ page, api }) => {
+    await asVisitor(page, api);
+    const topic = new WebTopicPage(page);
+
+    await topic.open('faith-and-body');
+
+    await expect(topic.heading).toHaveText('Page not found');
+    await expect(topic.popularTopics).toHaveCount(0);
   });
 });

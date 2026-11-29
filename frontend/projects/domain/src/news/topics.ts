@@ -159,6 +159,20 @@ export function topicMenuBranches(): {
   }));
 }
 
+/**
+ * A topic page's tabs: "All <main topic>" and each sub-topic, the page's current; none for a main
+ * topic without sub-topics (L2-089 AC1).
+ */
+export function topicTabs(slug: string): { label: string; href: string; current: boolean }[] {
+  const main = mainTopicOf(slug);
+  if (!main?.subtopics.length) return [];
+  return [{ ...main, name: `All ${main.name}` }, ...main.subtopics].map((topic) => ({
+    label: topic.name,
+    href: topicHref(topic.slug),
+    current: topic.slug === slug,
+  }));
+}
+
 /** The popular topics as links; the one a page's topic names is current (L2-088 AC1). */
 export function popularTopicLinks(
   pageTopic: string | null,

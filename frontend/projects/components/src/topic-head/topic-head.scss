@@ -1,0 +1,76 @@
+// The design system's topic head (docs/design-system/assets/components.css, "Topic head").
+@use '../masthead/section-nav' as nav;
+
+:host {
+  display: block;
+}
+
+.display {
+  font-family: var(--font-family-display);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.topic-head {
+  border-bottom: var(--border-width-hairline) solid var(--color-border-default);
+}
+
+.topic-head__inner {
+  max-width: var(--layout-container-max);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4) 0;
+
+  @media (min-width: 40rem) {
+    padding-inline: var(--space-6);
+  }
+
+  @media (min-width: 64rem) {
+    padding-top: var(--space-10);
+  }
+}
+
+.topic-head--plain .topic-head__inner {
+  padding-bottom: var(--space-6);
+}
+
+.topic-head__parent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-comfortable);
+  border-radius: var(--radius-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-accent);
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--space-0-5);
+  }
+}
+
+.topic-head__title {
+  font-size: var(--font-size-5xl);
+  line-height: var(--line-height-none);
+  font-weight: var(--font-weight-semibold);
+
+  @media (min-width: 40rem) {
+    font-size: var(--font-size-6xl);
+  }
+}
+
+.topic-head__tagline {
+  margin-top: var(--space-3);
+  max-width: var(--layout-measure);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-fg-muted);
+}
+
+@include nav.section-nav;
+
+.topic-head__tabs {
+  margin: var(--space-6) calc(-1 * var(--space-3)) 0;
+  padding-inline: 0;
+}

@@ -1,4 +1,12 @@
-import { MAIN_TOPICS, mainTopicOf, POPULAR_TOPICS, TOPICS, topicHref, topicOf } from './topics';
+import {
+  MAIN_TOPICS,
+  mainTopicOf,
+  POPULAR_TOPICS,
+  TOPICS,
+  topicHref,
+  topicOf,
+  topicTabs,
+} from './topics';
 
 // L2-087: the one case table both stacks read (ADR 0126). Slug, name, main topic, description,
 // in the order the topics show.
@@ -156,5 +164,22 @@ describe('the topic catalogue', () => {
 
   it('addresses a topic by its slug', () => {
     expect(topicHref('meal-prep')).toBe('/topics/meal-prep');
+  });
+});
+
+describe('topicTabs', () => {
+  it('lists "All <main topic>" and each sub-topic, the page marked current', () => {
+    expect(topicTabs('strength').map((t) => [t.label, t.href, t.current])).toEqual([
+      ['All Training', '/topics/training', false],
+      ['Running', '/topics/running', false],
+      ['Strength', '/topics/strength', true],
+      ['Workouts', '/topics/workouts', false],
+      ['Recovery', '/topics/recovery', false],
+    ]);
+    expect(topicTabs('nutrition')[0].current).toBe(true);
+  });
+
+  it.each(['pros', 'nope'])('has none for %j', (slug) => {
+    expect(topicTabs(slug)).toEqual([]);
   });
 });

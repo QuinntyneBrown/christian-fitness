@@ -1,0 +1,25 @@
+<div [attr.class]="tabs().length ? 'topic-head' : 'topic-head topic-head--plain'">
+  <div class="topic-head__inner">
+    @if (parent(); as up) {
+      <a class="topic-head__parent" [href]="up.href" (click)="follow($event, up.href)">
+        {{ up.name }}
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+    }
+    <h1 class="display topic-head__title">{{ heading() }}</h1>
+    <p class="topic-head__tagline">{{ tagline() }}</p>
+    @if (tabs().length) {
+      <nav class="section-nav topic-head__tabs" [attr.aria-label]="tabsLabel()">
+        @for (tab of tabs(); track tab.href) {
+          <a
+            class="section-nav__link"
+            [href]="tab.href"
+            [attr.aria-current]="tab.current ? 'page' : null"
+            (click)="follow($event, tab.href)"
+            >{{ tab.label }}</a
+          >
+        }
+      </nav>
+    }
+  </div>
+</div>
