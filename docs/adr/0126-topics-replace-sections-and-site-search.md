@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted, 29 November 2026. A design decision for behaviour not yet built. Supersedes in part ADR
+Accepted, 29 November 2026. A design decision for behaviour not yet built. Its search read and its word matching without an index are superseded by ADR 0127. Supersedes in part ADR
 0071 (the section address), ADR 0072 (which reads `public-reads` counts, and the feeds that exist),
 ADR 0107 (the sections of the front page) and ADR 0110 (how many feeds Subscribe lists).
 

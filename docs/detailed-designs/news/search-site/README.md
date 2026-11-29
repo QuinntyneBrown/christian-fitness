@@ -9,8 +9,8 @@ button of the topic row (`navigate-topics`) opens a panel under it. Stories, eve
 are found by meaning; topics are found by name. This search is separate from the search of events
 on Events (`events/browse-events`, `L2-075`). It is **designed, not yet built**.
 [ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md) records the panel's
-decisions. Its decision that search matches words without an index is superseded by `L2-091`; the
-ADR that records the change is `<TO SUPPLY>`.
+decisions. Its decision that search matches words without an index is superseded by
+[ADR 0127](../../../adr/0127-search-by-meaning-with-azure-openai-and-pgvector.md).
 
 - **search panel** — area under the topic row that holds the field, the status line and the results
 - **disclosure** — control that shows and hides content in place, without a modal dialog
