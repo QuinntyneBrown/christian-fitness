@@ -121,7 +121,7 @@ SPEC = {
         ("dont", '<p class="posted-by">Posted by the Christian Fitness team</p>', "The old line: names no host and leads nowhere."),
         ("do", '<span class="host-card__name"><span>Christian Fitness</span>' + VERIFIED + "</span>", "The verified mark has a name."),
         ("dont", '<span class="host-card__name"><span>Christian Fitness</span><span class="verified-mark">' + icon("badge-check") + "</span></span>",
-         "A bare icon: screen readers skip it and the listing's vetting is lost."),
+         "A bare icon: screen readers skip it and the Verified mark is lost."),
         ("do", EMPTY, "Say there is nothing hosted and what to do."),
         ("dont", '<ul class="hosting"></ul><p class="hosting__empty">None</p>', "\"None\" under an empty list says nothing useful."),
     ],

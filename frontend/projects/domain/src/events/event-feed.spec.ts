@@ -13,6 +13,7 @@ function event(n: number): EventSummaryDto {
     capacity: 10,
     going: 0,
     imageKey: null,
+    external: null,
   };
 }
 const events = (from: number, count: number): EventSummaryDto[] =>

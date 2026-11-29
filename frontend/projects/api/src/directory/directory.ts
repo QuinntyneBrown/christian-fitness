@@ -119,6 +119,8 @@ export interface ListingProfileDto {
   connections: ListingConnectionDto[];
   /** The Services listing of the same owner, or that staff linked, for "Also offers services" (ADR 0061). */
   serviceListingId: string | null;
+  /** The public page CF Team made the listing from (journey 37); null otherwise. */
+  sourceUrl: string | null;
   /** Whether the signed-in member follows it (ADR 0088). */
   following: boolean;
   /** Whether the signed-in member owns it: the profile shows Edit listing (ADR 0095). */

@@ -88,6 +88,28 @@ export class WebServicesPage {
     this.mobileCurrentItem = tabs.locator('[aria-current="page"]');
   }
 
+  /** The source note of a listing made from public pages (journey 37). */
+  get sourceStatement(): Locator {
+    return this.detail.locator('.source-note__text');
+  }
+
+  get sourceHint(): Locator {
+    return this.detail.locator('.source-note__hint');
+  }
+
+  get sourceLink(): Locator {
+    return this.detail.getByRole('link', { name: /^Source:/ });
+  }
+
+  get correctionLink(): Locator {
+    return this.detail.getByRole('link', { name: 'Ask for a correction or removal' });
+  }
+
+  /** Under "Contact on their website": where it goes. */
+  get contactDestination(): Locator {
+    return this.detail.locator('.service-detail__goes');
+  }
+
   filter(name: string): Locator {
     return this.page
       .getByRole('group', { name: 'Filter professionals' })

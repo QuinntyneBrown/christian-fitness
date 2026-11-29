@@ -40,7 +40,7 @@ export class AuthLayout implements AfterViewInit {
   protected readonly points = [
     'Register for runs, workouts and retreats',
     'Chat with your event groups',
-    'Book vetted Christian professionals',
+    'Find health and fitness professionals in the GTA',
   ];
 
   readonly heading = input.required<string>();

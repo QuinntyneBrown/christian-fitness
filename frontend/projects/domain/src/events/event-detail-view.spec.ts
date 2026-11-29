@@ -16,6 +16,7 @@ const BOOTCAMP: EventDetailDto = {
   imageKey: null,
   registration: null,
   series: null,
+  external: null,
   attendees: ['Grace Thompson'],
   host: {
     id: 'h1',
@@ -46,6 +47,60 @@ describe('eventDetailViewOf', () => {
       payNote: null,
       attendees: ['Grace Thompson'],
       attendeeLabel: 'Grace and 37 others',
+      external: null,
+    });
+  });
+
+  // Journey 37: another organizer's event is worded with their price and addresses, and nothing of ours.
+  it.each([
+    {
+      why: 'their price, in their words',
+      external: {
+        signUpUrl: 'https://register.example.org/10k',
+        sourceUrl: 'https://www.example.org/races',
+        price: 'From $45',
+      },
+      price: 'From $45',
+      signUp: { href: 'https://register.example.org/10k', text: 'register.example.org' },
+      source: { href: 'https://www.example.org/races', text: 'example.org' },
+    },
+    {
+      why: 'no price, and addresses that are not https',
+      external: {
+        signUpUrl: 'http://register.example.org/',
+        sourceUrl: 'javascript:alert(1)',
+        price: null,
+      },
+      price: 'See organizer for price',
+      signUp: null,
+      source: null,
+    },
+  ])('words another organizer\u2019s event: $why', ({ external, price, signUp, source }) => {
+    expect(
+      eventDetailViewOf({
+        ...BOOTCAMP,
+        priceCents: 0,
+        capacity: 5,
+        going: 5,
+        registration: 'reserved',
+        external,
+      }),
+    ).toMatchObject({
+      price,
+      spots: '',
+      going: '',
+      full: false,
+      registered: false,
+      payNote: null,
+      attendees: [],
+      attendeeLabel: null,
+      external: {
+        organizedBy:
+          "Organized by Christian Fitness. Christian Fitness doesn't run this event: sign up, pay and check the details with them.",
+        priced: external.price !== null,
+        signUp,
+        source,
+      },
     });
   });
 

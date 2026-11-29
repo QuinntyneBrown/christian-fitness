@@ -31,6 +31,7 @@ import {
   TagList,
   type ToastData,
   ToastRegion,
+  SourceNote,
 } from '@cf/components';
 import {
   connectionRowViewOf,
@@ -41,6 +42,7 @@ import {
   ListingFollowStore,
   listingProfileViewOf,
   ToastStore,
+  sourcedNoteOf,
 } from '@cf/domain';
 import type { Subscription } from 'rxjs';
 import type {
@@ -83,6 +85,7 @@ const LISTING_UPDATED = 'Your listing is updated';
     MiniRow,
     Skeleton,
     SkeletonRegion,
+    SourceNote,
     Split,
     TagList,
     ToastRegion,
@@ -113,6 +116,8 @@ export default class ListingProfilePage {
   protected readonly profile = signal<ListingProfileDto | null>(null);
   /** Message could not open the conversation: a refusal or a lost connection. */
   protected readonly messageFailed = signal(false);
+  /** What the aside says of a listing made from public pages (journey 37). */
+  protected readonly source = computed(() => sourcedNoteOf(this.profile()?.sourceUrl, 'listing'));
   protected readonly view = computed(() => {
     const profile = this.profile();
     return profile ? listingProfileViewOf(profile) : null;

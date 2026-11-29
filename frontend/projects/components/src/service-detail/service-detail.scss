@@ -95,6 +95,23 @@
   gap: var(--space-3);
 }
 
+.service-detail__out {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.service-detail__goes {
+  margin-top: var(--space-3);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-muted);
+}
+
 .service-detail__also {
   margin-top: var(--space-3);
   font-size: var(--font-size-sm);

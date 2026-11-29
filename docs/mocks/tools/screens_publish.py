@@ -1190,7 +1190,7 @@ def _():
 # Listings
 # ===========================================================================
 def listings_page(body: str, tab: str = "Suggestions", *, pending: object = 3, listed: object = len(LISTINGS)) -> str:
-    return (admin_header("Listings", "Nothing goes in the directory until it passes all four checks.") + "\n"
+    return (admin_header("Listings", "A suggested listing goes in the directory only after it passes all four checks.") + "\n"
             + tabs("Listings", [("Suggestions", pending, href("admin-listings")), ("Listed", listed, href("admin-listings", "listed"))], tab) + "\n" + body)
 
 
@@ -1410,7 +1410,7 @@ def directory_listing_editor(*, invalid: bool = False, busy: bool = False, faile
     {file_field("Logo or photo", "image", hint="JPEG, PNG or WebP, up to 5 MB", optional=True, readonly=ro)}
     {field("Focus", "focus", v["focus"], hint="Up to 6, separated by commas", readonly=ro)}
     {field("Contact email", "contact", v["contact"], type_="email", optional=True, hint="Shown to members who message the listing", readonly=ro)}
-    <p class="field__hint">The Verified mark comes from the four checks and cannot be changed here.</p>"""
+    <p class="field__hint">The Verified mark means staff checked the listing, or it was confirmed to exist from public sources. It cannot be changed here.</p>"""
     go = (f'<button class="btn btn--primary btn--grow" type="submit" disabled aria-busy="true">{busy_label("Saving…")}</button>' if busy
           else f'<button class="btn btn--primary btn--grow" type="submit" data-mock-href="{href("admin-listings", "listing-saved")}">Save changes</button>')
     cancel = f'<button class="btn btn--secondary btn--grow" type="button" data-mock-href="{href("admin-listings", "listed")}"{" disabled" if busy else ""}>Cancel</button>'

@@ -90,8 +90,12 @@
   color: var(--color-fg-muted);
 }
 
+// Another organizer's price is in their words: it wraps within its share of the row.
 .event-row__end {
   flex-shrink: 0;
+  max-width: 35%;
+  overflow-wrap: anywhere;
+  text-align: right;
   font-size: var(--font-size-sm);
   color: var(--color-fg-muted);
 }

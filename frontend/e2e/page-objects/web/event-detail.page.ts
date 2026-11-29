@@ -50,8 +50,24 @@ export class WebEventDetailPage extends ErrorScreen {
   readonly seriesDates: Locator;
   readonly seriesLink: Locator;
 
+  /** Another organizer's event (journey 37): its sign-up card and what is in it. */
+  readonly signUpAside: Locator;
+  readonly externalPrice: Locator;
+  readonly organizerLine: Locator;
+  readonly signUpLink: Locator;
+  readonly destinationNote: Locator;
+  readonly sourceLink: Locator;
+  readonly externalHostCard: Locator;
+
   constructor(page: Page) {
     super(page);
+    this.signUpAside = page.getByRole('complementary', { name: 'Sign up' });
+    this.externalPrice = this.signUpAside.locator('.event-detail__price');
+    this.organizerLine = this.signUpAside.locator('.event-detail__organizer');
+    this.signUpLink = this.signUpAside.getByRole('link', { name: /^Sign up with the organizer/ });
+    this.destinationNote = this.signUpAside.locator('.event-detail__note');
+    this.sourceLink = this.signUpAside.getByRole('link', { name: /^Source:/ });
+    this.externalHostCard = this.signUpAside.locator('a.host-card');
     this.backLink = page.getByRole('link', { name: 'All events' });
     this.image = page.locator('.event-detail__image');
     this.eyebrow = page.locator('.event-detail__eyebrow');

@@ -15,6 +15,8 @@ export interface ServiceListingFixture {
   hasContactLink: boolean;
   /** The published directory listing of the same professional, for "Also in the directory" (ADR 0087). */
   directoryListingId: string | null;
+  /** The public page CF Team listed them from (journey 37); null or absent when they applied. */
+  sourceUrl?: string | null;
 }
 
 /** What the fixture answers unless a spec says otherwise: nobody listed (mock `services/empty`). */
@@ -33,6 +35,22 @@ export const DANIELLE: ServiceListingFixture = {
   publishedAt: '2026-02-10T15:00:00Z',
   hasContactLink: false,
   directoryListingId: null,
+};
+
+/** A professional CF Team listed from their public page (mock `services/sourced`; journey 37). */
+export const SOURCED_PHYSIO: ServiceListingFixture = {
+  id: '0190c0de-0000-7000-8000-0000000b00f1',
+  name: 'Morgan Ellis',
+  role: 'Physiotherapist',
+  category: 'Physio',
+  where: 'In person · Leslieville',
+  price: 'See their website',
+  credentials: 'Registered Physiotherapist, as their page states',
+  about: 'Running and lifting injuries, with a graded plan to get back to training.',
+  publishedAt: '2026-03-12T15:00:00Z',
+  hasContactLink: true,
+  directoryListingId: null,
+  sourceUrl: 'https://www.leslievillephysio.example/team',
 };
 
 /** The mock `services/selected` listing: published March 2026. */

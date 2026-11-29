@@ -148,7 +148,7 @@ test.describe('Member app, browse professionals', () => {
 
     await expect(services.noResults).toBeVisible();
     await expect(services.noResultsText).toHaveText(
-      'No Physio professionals right now. New ones are listed as the team approves them.',
+      'No Physio professionals right now. New ones show here as they are listed.',
     );
     await services.clearFilter.click();
     await expect(services.rows).toHaveCount(1);
@@ -226,6 +226,10 @@ test.describe('Member app, browse professionals', () => {
     await services.open();
 
     await expect(services.emptyHeading).toBeVisible();
+    // Journey 37: nothing here says a professional was vetted, applied or is Christian.
+    await expect(services.noResultsText).toHaveText(
+      'Trainers, dietitians, physios and counsellors in the GTA will show here. The first ones are on their way.',
+    );
     await expect(services.browseEventsLink).toHaveAttribute('href', '/events');
     await expect(services.rows).toHaveCount(0);
     await expect(services.applyButton).toBeVisible();

@@ -20,6 +20,7 @@ const profile = (over: Partial<ListingProfileDto> = {}): ListingProfileDto => ({
   hosting: [],
   connections: [],
   serviceListingId: null,
+  sourceUrl: null,
   following: false,
   isOwner: false,
   owner: null,

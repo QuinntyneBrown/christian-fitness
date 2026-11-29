@@ -12,7 +12,13 @@ import {
   ServiceDetail,
   SkeletonRegion,
 } from '@cf/components';
-import { directoryListingHref, serviceCategoryOf, servicesHref, verifiedText } from '@cf/domain';
+import {
+  directoryListingHref,
+  serviceCategoryOf,
+  servicesHref,
+  verifiedText,
+  sourcedNoteOf,
+} from '@cf/domain';
 import type { Subscription } from 'rxjs';
 import { HttpServicesService } from '../../services/http-services.service';
 import { ProfessionalContact } from '../../services/professional-contact';
@@ -49,6 +55,10 @@ export default class ServiceDetailPage {
     return id === null ? '' : directoryListingHref(id);
   });
   private readonly router = inject(Router);
+  /** What the card says when they were listed from their public page (journey 37). */
+  protected readonly source = computed(() =>
+    sourcedNoteOf(this.listing()?.sourceUrl, 'professional'),
+  );
 
   /** Follows a link inside the app through the router. */
   protected navigate(href: string): void {

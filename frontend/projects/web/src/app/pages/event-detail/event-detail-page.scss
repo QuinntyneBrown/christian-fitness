@@ -95,6 +95,7 @@
 
 .event-detail__aside {
   align-self: start;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 64rem) {
@@ -116,6 +117,12 @@
   font-size: var(--font-size-4xl);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-4xl);
+}
+
+// Another organizer's event (components.css, "register__price--words", "register__organizer").
+.event-detail__price--words {
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-2xl);
 }
 
 .event-detail__spots {
@@ -148,9 +155,18 @@
 }
 
 .event-detail__check {
-  flex: none;
   width: 1.5rem;
   height: 1.5rem;
+}
+
+.event-detail__out {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.event-detail__check,
+.event-detail__out {
+  flex: none;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -158,10 +174,15 @@
   stroke-linejoin: round;
 }
 
-.event-detail__note {
+.event-detail__note,
+.event-detail__organizer {
   margin-top: var(--space-3);
   font-size: var(--font-size-sm);
   color: var(--color-fg-muted);
+}
+
+.event-detail__note--center {
+  text-align: center;
 }
 
 .event-detail__error {

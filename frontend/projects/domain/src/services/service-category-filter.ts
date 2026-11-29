@@ -49,5 +49,5 @@ export function serviceCategoryChips(current: ServiceCategory | null): ServiceCa
 
 /** The no-results sentence for a category nobody is listed in yet (a stand-in, ADR 0051). */
 export function noCategoryServicesText(category: ServiceCategory): string {
-  return `No ${category} professionals right now. New ones are listed as the team approves them.`;
+  return `No ${category} professionals right now. New ones show here as they are listed.`;
 }

@@ -43,6 +43,23 @@ export class WebServiceDetailPage extends ErrorScreen {
     this.alsoInDirectory = this.card.getByRole('link', { name: 'Also in the directory' });
   }
 
+  /** The source note of a listing made from public pages (journey 37). */
+  get sourceStatement(): Locator {
+    return this.card.locator('.source-note__text');
+  }
+
+  get sourceHint(): Locator {
+    return this.card.locator('.source-note__hint');
+  }
+
+  get sourceLink(): Locator {
+    return this.card.getByRole('link', { name: /^Source:/ });
+  }
+
+  get correctionLink(): Locator {
+    return this.card.getByRole('link', { name: 'Ask for a correction or removal' });
+  }
+
   async open(id: string, query = ''): Promise<void> {
     await this.page.goto(`/services/${id}${query}`);
   }

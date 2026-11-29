@@ -81,6 +81,7 @@ The mocks now render with this system: `docs/mocks/assets/tokens.css` and `ui.cs
 | [Series card](components/series-card.html) | Data display | Event series rows, the series summary, its panel and progress. |
 | [Session list](components/session-list.html) | Data display | The dated sessions of a series with their state and seat meter. |
 | [Host card](components/host-card.html) | Data display | Who hosts an event, and what a listing is hosting. |
+| [Source note](components/source-note.html) | Data display | Where an event's or listing's facts came from, and how to correct them. |
 | [Listing row](components/listing-row.html) | Data display | Directory listings: mark, name, kind, verified mark and profile head. |
 | [Story editor](components/editor.html) | Data display | The admin writing surface with its notes and side panels. |
 | [Pick list](components/pick-list.html) | Data display | Choose stories, events and sessions for an issue or a post. |

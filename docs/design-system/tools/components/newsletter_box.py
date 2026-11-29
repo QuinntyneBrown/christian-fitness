@@ -12,7 +12,7 @@ def box(uid="nb", a=""):
 
 
 JOIN = (f'<div class="join-card"><p class="display join-card__title">Life to the full.</p>'
-        '<p class="join-card__text">A Christian community for health in body and spirit. Find events, train with friends, and meet professionals who share your faith.</p>'
+        '<p class="join-card__text">A Christian community for health in body and spirit. Find events, train with friends, and find health and fitness professionals in the GTA.</p>'
         f'<a class="btn btn--inverse" href="#top">Join the community {icon("arrow-right")}</a>'
         '<p class="join-card__proof">2,400+ members across the GTA</p></div>')
 

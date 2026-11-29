@@ -14,6 +14,7 @@ function listing(id: string): ServiceListingDto {
     publishedAt: '2026-03-12T15:00:00Z',
     hasContactLink: false,
     directoryListingId: null,
+    sourceUrl: null,
   };
 }
 

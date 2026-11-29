@@ -151,6 +151,7 @@ COMPONENTS = [
     ("series-card", "Series card", "Data display", "Event series rows, the series summary, its panel and progress."),
     ("session-list", "Session list", "Data display", "The dated sessions of a series with their state and seat meter."),
     ("host-card", "Host card", "Data display", "Who hosts an event, and what a listing is hosting."),
+    ("source-note", "Source note", "Data display", "Where an event's or listing's facts came from, and how to correct them."),
     ("listing-row", "Listing row", "Data display", "Directory listings: mark, name, kind, verified mark and profile head."),
     ("editor", "Story editor", "Data display", "The admin writing surface with its notes and side panels."),
     ("pick-list", "Pick list", "Data display", "Choose stories, events and sessions for an issue or a post."),

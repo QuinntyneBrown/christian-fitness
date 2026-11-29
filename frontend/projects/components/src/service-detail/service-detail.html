@@ -33,15 +33,26 @@
     </div>
     <p class="service-detail__about">{{ about() }}</p>
     <cf-description-list variant="spec" [items]="facts()" />
-    <p class="service-detail__verified">
-      <svg class="icon service-detail__icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
-        />
-        <path d="m9 12 2 2 4-4" />
-      </svg>
-      {{ verified() }}
-    </p>
+    @if (source(); as from) {
+      <cf-source-note
+        [text]="from.text"
+        [sourceHref]="from.sourceHref"
+        [sourceHost]="from.sourceHost"
+        [correctionHref]="from.correctionHref"
+        [hint]="from.hint"
+        (navigate)="navigate.emit($event)"
+      />
+    } @else {
+      <p class="service-detail__verified">
+        <svg class="icon service-detail__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+          />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        {{ verified() }}
+      </p>
+    }
     @if (directoryHref()) {
       <p class="service-detail__also">
         <cf-link variant="text" [href]="directoryHref()" (click)="follow($event)"
@@ -55,7 +66,18 @@
       </div>
     }
     <div class="service-detail__actions">
-      @if (hasContactLink()) {
+      @if (source()) {
+        <cf-button variant="secondary" size="md" grow [busy]="busy()" (click)="openContact.emit()"
+          >Contact on their website<svg
+            class="service-detail__out"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M15 3h6v6" />
+            <path d="M10 14 21 3" />
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg
+        ></cf-button>
+      } @else if (hasContactLink()) {
         <cf-button variant="secondary" size="md" grow [busy]="busy()" (click)="openContact.emit()"
           >Contact</cf-button
         >
@@ -66,5 +88,8 @@
         >
       }
     </div>
+    @if (source()) {
+      <p class="service-detail__goes">Opens their own website in a new tab.</p>
+    }
   </cf-card>
 }

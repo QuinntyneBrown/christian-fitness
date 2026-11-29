@@ -66,7 +66,7 @@ describe('serviceCategoryChips', () => {
 describe('noCategoryServicesText', () => {
   it('names the category', () => {
     expect(noCategoryServicesText('Physio')).toBe(
-      'No Physio professionals right now. New ones are listed as the team approves them.',
+      'No Physio professionals right now. New ones show here as they are listed.',
     );
   });
 });

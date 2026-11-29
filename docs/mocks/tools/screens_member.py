@@ -2,7 +2,7 @@
 Layout and copy follow the Magic Patterns prototype "Christian Fitness" frame for frame."""
 from __future__ import annotations
 
-from cf_data import (CONVERSATIONS, CV, EV, EVENT_CATEGORIES, EVENTS, INTERESTS, LS, ME, MEMBER_EVENTS, MICHAEL, MOST_READ,
+from cf_data import (EXTERNAL_EVENT, EXTERNAL_LONG, SEE_ORGANIZER, SOURCED_LONG, SOURCED_PRO, CONVERSATIONS, CV, EV, EVENT_CATEGORIES, EVENTS, INTERESTS, LS, ME, MEMBER_EVENTS, MICHAEL, MOST_READ,
                      NEWSLETTER, SCHEDULE, SECTIONS, SERIES, SERVICE_CATEGORIES, SERVICES, SR, STORIES, SV)
 from cf_ui import (CUR, avatar, busy_label, document, empty_block, error_block, error_summary, field, form_alert,
                    google_button, google_g, href, icon, image, listing_mark, loading_region, lockup, member_shell, note,
@@ -121,7 +121,7 @@ def landing(top: str, stories: str, *, section: str = "Latest", events: str | No
       <aside class="rail" aria-label="Join, events and newsletter">
         <div class="join-card">
           <p class="display join-card__title">Life to the full.</p>
-          <p class="join-card__text">A Christian community for health in body and spirit. Find events, train with friends, and meet professionals who share your faith.</p>
+          <p class="join-card__text">A Christian community for health in body and spirit. Find events, train with friends, and find health and fitness professionals in the GTA.</p>
           <a class="btn btn--inverse" href="{href("join")}">Join the community {icon("arrow-right")}</a>
           <p class="join-card__proof">2,400+ members across the GTA</p>
         </div>
@@ -274,7 +274,7 @@ def _():
 # ===========================================================================
 def auth(form: str) -> str:
     points = "".join(f'<li>{icon("check")}{t}</li>' for t in [
-        "Register for runs, workouts and retreats", "Chat with your event groups", "Book vetted Christian professionals"])
+        "Register for runs, workouts and retreats", "Chat with your event groups", "Find health and fitness professionals in the GTA"])
     return f"""<div class="auth">
   <aside class="auth__brand" aria-label="Christian Fitness">
     {lockup(href("landing"), light=True)}
@@ -767,7 +767,7 @@ def home_rows(events) -> str:
     out = []
     for e in events:
         end = ('<span class="event-row__end event-row__end--going">Going</span>' if e["registered"]
-               else f'<span class="event-row__end">{e["price"]}</span>')
+               else f'<span class="event-row__end">{e["price"] or SEE_ORGANIZER}</span>')
         out.append(f"""<li><a class="event-row" href="{ev_link(e)}">
               <div class="event-row__date"><p class="event-row__month">{e["month"]}</p><p class="event-row__day">{e["day"]}</p></div>
               <div class="event-row__body"><p class="event-row__title">{e["title"]}</p><p class="event-row__meta">{e["weekday"]} {e["time"]} · {e["area"]}</p></div>
@@ -915,6 +915,11 @@ def _():
     return member_shell("home", home(messages=msgs), unread=0)
 
 
+@s("external", "Coming up includes events run by other organizers: each ends with the organizer's price, or \"See organizer for price\", never \"Free\".")
+def _():
+    return member_shell("home", home(rows=home_rows([EV["park-bootcamp"], EXTERNAL_EVENT, EXTERNAL_LONG])))
+
+
 @s("offline", "No connection: home stays on screen with an offline banner until reconnected.")
 def _():
     b = banner("warning", "wifi-off", "<strong>You're offline.</strong> Pages you've opened stay on screen. Check your connection to load new updates.", dismiss=False)
@@ -958,13 +963,30 @@ def part_of_line(e: dict) -> str:
     return f'Part of {SR[e["series"]]["title"]}'
 
 
+def going_foot(e: dict, left_html: str) -> str:
+    return f'<div class="event-card__foot"><span class="event-card__going">{e["going"]} going{left_html}</span><span class="event-card__price">{e["price"]}</span></div>'
+
+
+def card_link(e: dict) -> str:
+    if not e.get("external"):
+        return ev_link(e)
+    return href("event-detail", "external" if e["id"] == "lakeside-10k" else "external-no-price")
+
+
+def external_card_foot(e: dict) -> str:
+    """Another organizer's event: no going count or spots; the price in the organizer's words."""
+    return ('<div class="event-card__foot"><span class="event-card__organizer">Another organizer</span>'
+            f'<span class="event-card__price">{e["price"] or SEE_ORGANIZER}</span></div>')
+
+
 def event_card(e: dict) -> str:
-    left = e["capacity"] - e["going"]
+    external = bool(e.get("external"))
+    left = 99 if external else e["capacity"] - e["going"]
     left_html = f'<span class="event-card__left"> · {left} spots left</span>' if left <= 10 else ""
     going = '<span class="going-pill">Going</span>' if e["registered"] else ""
     series = (f'<p class="event-card__series">{icon("repeat", "icon--xs")}<span>{part_of_line(e)} · {session_line(e)}</span></p>'
               if e.get("series") else "")
-    return f"""<li><a class="event-card" href="{ev_link(e)}">
+    return f"""<li><a class="event-card" href="{card_link(e)}">
             <div class="event-card__media">
               {image(e["image"], "event-card__image")}
               <div class="date-badge" aria-hidden="true"><span class="date-badge__month">{e["month"]}</span><span class="date-badge__day">{e["day"]}</span></div>
@@ -976,7 +998,7 @@ def event_card(e: dict) -> str:
               <h2 class="display event-card__title">{e["title"]}</h2>
               <p class="place place--sm">{icon("map-pin")}<span>{e["place"]}</span></p>
               <div class="event-card__spacer"></div>
-              <div class="event-card__foot"><span class="event-card__going">{e["going"]} going{left_html}</span><span class="event-card__price">{e["price"]}</span></div>
+              {external_card_foot(e) if external else going_foot(e, left_html)}
             </div>
           </a></li>"""
 
@@ -1116,6 +1138,11 @@ def _():
 def _():
     return member_shell("events", events_page(error_block(
         "Events didn't load", "We couldn't reach Christian Fitness. Check your connection and try again.", retry="default.html", ref="CF-E3K9")))
+
+
+@s("external", "Events run by other organizers sit in the grid with ours: \"Another organizer\" in place of the going count, and their price in their words or \"See organizer for price\"; no spots, no \"Free\".")
+def _():
+    return member_shell("events", events_page(grid([EV["sunrise-5k"], EXTERNAL_EVENT, EXTERNAL_LONG])))
 
 
 @s("loading-more", "The end of the list reached: the next 20 are on their way, a spinner under the cards.")
@@ -1260,6 +1287,41 @@ def register_panel(e: dict, mode: str) -> str:
           </aside>"""
 
 
+ABOUT_MORE = '<p class="prose--muted">All paces welcome. Our volunteers will be wearing Bordeaux shirts at the meeting point. If you need to cancel, please do so 24 hours ahead so someone on the waitlist can take your place.</p>'
+
+
+def outside_link(host: str, label: str) -> str:
+    """A text link that leaves the app: a new tab, no access back, and it says so."""
+    return (f'<a class="text-link" href="https://{host}/" target="_blank" rel="noopener noreferrer">{label}'
+            f'{icon("external-link", "link__external")}<span class="visually-hidden"> (opens in a new tab)</span></a>')
+
+
+def source_note(host: str, *, text: str = "", correction: str = "", hint: str = "") -> str:
+    """The design system's source note: what the page is, where its facts came from and how to correct it."""
+    lead = f'<p class="source-note__text">{text}</p>' if text else ""
+    fix = f'<a class="text-link" href="{correction}">Ask for a correction or removal</a>' if correction else ""
+    tip = f'<p class="source-note__hint">{hint}</p>' if hint else ""
+    return f'<div class="source-note">{lead}<p class="source-note__links">{outside_link(host, "Source: " + host)}{fix}</p>{tip}</div>'
+
+
+def organizer_panel(e: dict) -> str:
+    """Another organizer's event: their price, who runs it, their sign-up link and the source."""
+    x = e["external"]
+    words = "" if e["price"] else " register__price--words"
+    return f"""<aside class="sticky-aside" aria-label="Sign up">
+            <div class="card card--pad-sm">
+              <p class="register__price{words}">{e["price"] or SEE_ORGANIZER}</p>
+              <p class="register__organizer">Organized by {LS[e["host"]]["name"]}. Christian Fitness doesn't run this event: sign up, pay and check the details with them.</p>
+              <div class="register__state">
+                <a class="btn btn--primary btn--lg btn--block" href="https://{x["signup_host"]}/" target="_blank" rel="noopener noreferrer">Sign up with the organizer{icon("external-link")}<span class="visually-hidden"> on {x["signup_host"]} (opens in a new tab)</span></a>
+                <p class="register__note" aria-hidden="true">Goes to {x["signup_host"]} in a new tab</p>
+              </div>
+              {source_note(x["source_host"])}
+            </div>
+            {host_card(e["host"])}
+          </aside>"""
+
+
 def detail(e: dict, mode: str) -> str:
     schedule = ""
     if e["id"] == "sunrise-5k":
@@ -1283,11 +1345,11 @@ def detail(e: dict, mode: str) -> str:
           <section class="block-section" aria-labelledby="about-title">
             <h2 class="display section-title" id="about-title">About</h2>
             <p class="prose lead">{e["summary"]}</p>
-            <p class="prose--muted">All paces welcome. Our volunteers will be wearing Bordeaux shirts at the meeting point. If you need to cancel, please do so 24 hours ahead so someone on the waitlist can take your place.</p>
+            {"" if mode == "external" else ABOUT_MORE}
           </section>
           {schedule}
         </div>
-        {register_panel(e, mode)}
+        {organizer_panel(e) if mode == "external" else register_panel(e, mode)}
       </div>
     </div>"""
 
@@ -1331,6 +1393,16 @@ def _():
 @s("full", "Saturday Park Bootcamp at capacity (50 of 50): \"This event is full\" in place of the Register button; no waitlist.")
 def _():
     return member_shell("events", detail(dict(EV["park-bootcamp"], going=50), "full"))
+
+
+@s("external", "Another organizer's event: their price in their words, who runs it, \"Sign up with the organizer\" and the source, each saying it opens in a new tab. No Register, spots, attendees or group chat.")
+def _():
+    return member_shell("events", detail(EXTERNAL_EVENT, "external"))
+
+
+@s("external-no-price", "Another organizer's event with no price, long organizer and host names (they wrap) and no picture of its own (its category's photo): \"See organizer for price\".")
+def _():
+    return member_shell("events", detail(EXTERNAL_LONG, "external"))
 
 
 @s("loading", "Event detail loading: banner, title, facts and registration panel as skeletons.")
@@ -1382,6 +1454,34 @@ def svc_list(items, current: str) -> str:
     return f'<ul class="card card--list" aria-label="Professionals">{rows}</ul>'
 
 
+def sourced_detail(sv: dict) -> str:
+    """A professional listed from their public page: no account, so no booking or message; their own website only."""
+    note_html = source_note(
+        sv["source_host"],
+        text="Listed by CF Team from their public page. They didn't apply and have no account here, and Christian Fitness doesn't endorse them.",
+        correction=href("feedback", "correction"), hint="Name the professional in your note.")
+    return f"""<article class="card card--pad sticky-aside" aria-labelledby="svc-name">
+            <div class="service-detail__head">
+              {service_avatar(sv, "2xl")}
+              <div class="mini-row__body">
+                <p class="eyebrow">{sv["role"]}</p>
+                <h2 class="display service-detail__name" id="svc-name">{sv["name"]}</h2>
+                <p class="service-detail__where">{icon("map-pin")} {sv["where"]}</p>
+              </div>
+            </div>
+            <p class="lead service-detail__about">{sv["about"]}</p>
+            <dl class="spec-list">
+              <div><dt>Credentials</dt><dd>{sv["credentials"]}</dd></div>
+              <div><dt>Rate</dt><dd>{sv["price"]}</dd></div>
+            </dl>
+            {note_html}
+            <div class="actions-split">
+              <button class="btn btn--secondary btn--md btn--grow" type="button">Contact on their website{icon("external-link")}</button>
+            </div>
+            <p class="service-detail__goes">Opens their own website in a new tab.</p>
+          </article>"""
+
+
 def svc_detail(sv: dict) -> str:
     av = image(sv["image"], "avatar avatar--2xl avatar--photo-square") if sv.get("image") else avatar(sv["initials"], size="2xl")
     # ADR 0061, ADR 0087: Danielle also owns a directory listing, so her card links to it.
@@ -1412,7 +1512,7 @@ def svc_detail(sv: dict) -> str:
 def services_page(body: str, active: str = "All") -> str:
     return f"""    <div class="container page">
       <h1 class="display page-title">Services</h1>
-      <p class="subtitle subtitle--narrow">Christian professionals, each one checked and listed by our team.</p>
+      <p class="subtitle subtitle--narrow">Find health and fitness professionals in the GTA.</p>
       <p><button class="btn btn--secondary btn--sm" type="button" data-mock-href="{href("apply-to-be-listed")}">Apply to be listed</button></p>
       {svc_chips(active)}
 {body}
@@ -1422,7 +1522,7 @@ def services_page(body: str, active: str = "All") -> str:
 s = screen("services", "page", "Services", route="/services", source=SRC + "Services (ahxe4g3aviYzxvXrWbnCHB)")
 
 
-@s("default", "All five vetted professionals; Danielle Okafor selected with her details, rate and booking actions.")
+@s("default", "All five professionals; Danielle Okafor selected with her details, rate and booking actions.")
 def _():
     return member_shell("services", services_page(f'<div class="split split--services">{svc_list(SERVICES, "okafor")}{svc_detail(SV["okafor"])}</div>'))
 
@@ -1438,6 +1538,18 @@ def _():
     return member_shell("services", services_page(f'<div class="split split--services">{svc_list(items, "lee")}{svc_detail(SV["lee"])}</div>', "Nutrition"))
 
 
+@s("sourced", "A professional CF Team listed from their public page is selected: how they came to be listed, the source, a way to ask for a correction or removal, and one action to their own website; no booking or message.")
+def _():
+    items = [SOURCED_PRO, *SERVICES[:3]]
+    return member_shell("services", services_page(f'<div class="split split--services">{svc_list(items, SOURCED_PRO["id"])}{sourced_detail(SOURCED_PRO)}</div>'))
+
+
+@s("sourced-long", "A sourced professional with a long name and source host: both wrap and every link stays reachable.")
+def _():
+    items = [SOURCED_LONG, *SERVICES[:3]]
+    return member_shell("services", services_page(f'<div class="split split--services">{svc_list(items, SOURCED_LONG["id"])}{sourced_detail(SOURCED_LONG)}</div>'))
+
+
 @s("loading", "Services loading: list rows and the detail card as skeletons.")
 def _():
     row = ('<li class="service-row"><span class="skeleton skeleton--avatar-xl"></span><div class="mini-row__body skeleton-stack">'
@@ -1448,10 +1560,10 @@ def _():
     return member_shell("services", services_page(loading_region("Loading professionals", f'<div class="split split--services"><ul class="card card--list">{row * 5}</ul>{det}</div>')))
 
 
-@s("empty", "No professionals listed yet: explains vetting and points to events.")
+@s("empty", "No professionals listed yet: says who will show here and points to events.")
 def _():
     return member_shell("services", services_page(empty_block(
-        "No professionals yet", "Every trainer, dietitian, physio and counsellor is checked by our team before they're listed. The first ones are on their way.",
+        "No professionals yet", "Trainers, dietitians, physios and counsellors in the GTA will show here. The first ones are on their way.",
         f'<a class="btn btn--primary btn--sm" href="{href("events")}">Browse events</a>')))
 
 

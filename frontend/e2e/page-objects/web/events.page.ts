@@ -56,6 +56,11 @@ export class WebEventsPage {
   readonly navLinks: Locator;
   readonly currentNavLink: Locator;
 
+  /** The note on each card another organizer runs (journey 37). */
+  get otherOrganizer(): Locator {
+    return this.page.locator('.event-card__organizer');
+  }
+
   constructor(private readonly page: Page) {
     this.main = page.locator('main');
     this.heading = page.getByRole('heading', { level: 1 });

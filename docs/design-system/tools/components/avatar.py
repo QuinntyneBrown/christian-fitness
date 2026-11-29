@@ -9,7 +9,7 @@ SPEC = {
     "overview": """<p>Use an avatar next to a person's or group's name. It is always decorative: the name beside it carries the meaning, so the avatar is <code>aria-hidden</code> (initials) or has empty <code>alt</code> (photo).</p>
 <ul>
 <li><b>Initials</b> (default): accent-subtle circle with one or two display-font letters.</li>
-<li><b>Photo</b>: an <code>&lt;img class="avatar"&gt;</code>, used for vetted professionals.</li>
+<li><b>Photo</b>: an <code>&lt;img class="avatar"&gt;</code>, used for professionals.</li>
 <li><b>Group</b> (<code>.avatar--group</code>): a rounded square in inverse colours for event group chats ("5K").</li>
 <li><b>Solid</b> (<code>.avatar--solid</code>): bordeaux fill for the signed-in person's own avatar.</li>
 <li><b>Stack</b> (<code>.avatar-stack</code>): overlapping small avatars with a "Michael, Danielle and 140 others" label.</li>

@@ -42,6 +42,7 @@ export class WebLandingPage {
   readonly riverEnd: Locator;
   readonly rail: Locator;
   readonly joinCard: Locator;
+  readonly joinCardText: Locator;
   readonly joinTheCommunity: Locator;
   readonly rows: Locator;
   readonly events: Locator;
@@ -85,6 +86,7 @@ export class WebLandingPage {
     this.riverEnd = this.river.locator('.feed-end');
     this.rail = page.getByRole('complementary', { name: 'Join, events and newsletter' });
     this.joinCard = this.rail.locator('.join-card');
+    this.joinCardText = this.joinCard.locator('.join-card__text');
     this.joinTheCommunity = this.joinCard.getByRole('link', { name: 'Join the community' });
     this.events = this.rail.getByRole('region', { name: 'Upcoming events' });
     this.rows = this.events.locator('.event-row');

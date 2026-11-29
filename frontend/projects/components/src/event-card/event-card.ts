@@ -53,7 +53,8 @@ export class EventCard {
   readonly heading = input.required<string>();
   readonly headingLevel = input<2 | 3>(2);
   readonly place = input.required<string>();
-  readonly going = input.required<number>();
+  /** How many are going; none for another organizer's event, which the foot says instead. */
+  readonly going = input<number>();
   readonly price = input.required<string>();
   /** Spots left, passed only when few remain. */
   readonly spotsLeft = input<number>();

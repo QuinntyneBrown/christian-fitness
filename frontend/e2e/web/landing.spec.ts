@@ -117,6 +117,9 @@ test.describe('Member app, news front page', () => {
       ]);
       await expect(landing.moreStories).toHaveCount(0);
       await expect(landing.joinCard.locator('.join-card__title')).toHaveText('Life to the full.');
+      await expect(landing.joinCardText).toHaveText(
+        'A Christian community for health in body and spirit. Find events, train with friends, and find health and fitness professionals in the GTA.',
+      );
       await expect(landing.joinTheCommunity).toHaveAttribute('href', '/join');
       expect(await landing.eventRows()).toEqual([
         {

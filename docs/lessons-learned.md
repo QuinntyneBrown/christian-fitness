@@ -3874,3 +3874,42 @@ the email can join again (ADR 0118). Replies to a deleting member's feedback are
   `cf erase-accounts`, `DELETE /api/account` or the validator were changed and re-rendered.
 - "Prove an absence by exact keys": `GET /api/preferences`' keys, the erasure's counts of what the
   member owned (all zero) and the refusals' bodies are asserted exactly.
+
+## Journey 37: Fill the site with sourced content
+
+Requirements `L2-081` to `L2-085`; ADR 0119 to 0124. 100% of the journey.
+
+**What slowed it**
+
+- The model assumed every professional had an account: making `MemberId` nullable let two
+  ownerless records match each other (`null == null`) in the "Also in the directory" link. Only a
+  test with two such professionals, each with a directory entry, showed it.
+- The importer was written before its tests. Breaking its nine rules one at a time afterwards
+  showed each had a test that failed.
+- Research reports were uneven. Independent checkers found wrong current prices, invented advice,
+  a helmet rule misread and weekly dates that no page listed.
+- Trimming a page stylesheet for its budget also removed an icon's size rule: a 31 px overflow at
+  320 px that no behaviour spec saw.
+- The mock and design-system generators were behind the committed HTML, so only the generator
+  changes could be merged onto it.
+- Terms text made a claim the new content turned false, and the notice rule needed an email the
+  release was not allowed to send (ADR 0124).
+
+**New lessons**
+
+- Before making a foreign key nullable, find every comparison on it and ask what `null` matches.
+- An import that must not undo staff changes records each key it has brought in; matching by name
+  cannot tell "removed by staff" from "never added".
+- Because the import never updates a piece, do not ship a value that will change before it matters
+  (a race price tier).
+- Have a second reader who did not gather a fact check it against the page before publishing it.
+- When content changes what the product does, search the legal text for claims about it.
+- After removing CSS for a budget, look at the screen at 320 px.
+- After breaking code to see a spec fail, rebuild before using `CF_SERVE_BUILT` again.
+
+**How earlier lessons worked**
+
+- "Break each rule alone" caught nothing untested in the importer, and proved it.
+- "Prove an absence by exact keys" meant every new field showed up in the key-list tests at once.
+- Running the full suite against the built apps (`CF_SERVE_BUILT=1`) passed all 1,052 specs.
+

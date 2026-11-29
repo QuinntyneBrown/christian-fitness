@@ -457,7 +457,7 @@ def manage_services(apps: str, count: str, listings: str | None = None, listing_
     action = f'<button class="btn btn--primary btn--md" type="button" data-mock-href="{href("listing-editor")}">{icon("plus")} Add listing</button>'
     count_html = f' <span class="section-title__count">{count}</span>' if count else ""
     lc = f' <span class="section-title__count--muted">{listing_count}</span>' if listing_count else ""
-    return f"""{admin_header("Services", "Every professional is checked before members can see them.", action)}
+    return f"""{admin_header("Services", "Applications wait for your decision before members can see them.", action)}
         <section class="mt-section" aria-labelledby="apps-title">
           <h2 class="display section-title" id="apps-title">Applications{count_html}</h2>
           {apps}
@@ -502,7 +502,7 @@ def _():
     return admin_shell("admin-services", loading_region("Loading services", body))
 
 
-@s("empty", "No applications and no listings yet: explains vetting and offers Add listing.")
+@s("empty", "No applications and no listings yet: explains the checks and offers Add listing.")
 def _():
     body = manage_services('<p class="note-card">No applications waiting. New ones show up here and on the dashboard.</p>', "",
                            empty_block("No listings yet", "Add a professional you've checked yourself, or approve an application when one comes in.",
@@ -512,7 +512,7 @@ def _():
 
 @s("error", "Services failed to load: retry in place.")
 def _():
-    body = admin_header("Services", "Every professional is checked before members can see them.") + error_block(
+    body = admin_header("Services", "Applications wait for your decision before members can see them.") + error_block(
         "Services didn't load", "We couldn't reach the server. Applications you already decided are saved.", retry="default.html", ref="CF-A3S5")
     return admin_shell("admin-services", body)
 

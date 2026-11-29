@@ -13,6 +13,7 @@ const SUNRISE: EventSummaryDto = {
   capacity: 200,
   going: 142,
   imageKey: null,
+  external: null,
 };
 
 // ADR 0027: what a card says of an event, read in Toronto whatever the browser's zone.
@@ -82,6 +83,27 @@ describe('eventCardViewOf', () => {
 });
 
 // L2-009 AC1 (ADR 0080, ADR 0093): a session's card adds its series line; a standalone event none.
+// Journey 37: a card of another organizer's event carries their price and none of our counts.
+describe('eventCardViewOf, another organizer\u2019s event', () => {
+  const external = { signUpUrl: 'https://a.example/', sourceUrl: 'https://b.example/' };
+
+  it.each([
+    { price: 'From $45', expected: 'From $45' },
+    { price: null, expected: 'See organizer for price' },
+  ])('prices it "$expected"', ({ price, expected }) => {
+    const card = eventCardViewOf({
+      ...SUNRISE,
+      capacity: 5,
+      going: 5,
+      external: { ...external, price },
+    });
+
+    expect(card.price).toBe(expected);
+    expect(card).not.toHaveProperty('going');
+    expect(card).not.toHaveProperty('spotsLeft');
+  });
+});
+
 describe('eventCardViewOf, a session', () => {
   it.each([
     {

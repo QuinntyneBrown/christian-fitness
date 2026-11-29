@@ -42,12 +42,18 @@ export function feedbackQuestionOf(kind: FeedbackKind): FeedbackQuestion {
   return QUESTIONS[kind];
 }
 
+/** The pages besides stories that ask for a correction: a professional and a listing (journey 37). */
+const CORRECTABLE_PAGES: readonly string[] = ['page:services/:id', 'page:directory/:id'];
+
 /**
  * The kind the form starts with (L2-063 AC2, AC3): Correction when the address asks for it about a
- * story, as a story's "Send a correction" does; Idea otherwise.
+ * story, as a story's "Send a correction" does, or about a professional or a listing, as "Ask for a
+ * correction or removal" does; Idea otherwise.
  */
 export function startingFeedbackKind(kind: string | null, about: string | null): FeedbackKind {
-  return kind === 'correction' && about?.startsWith('story:') ? 'correction' : 'idea';
+  const correctable =
+    about !== null && (about.startsWith('story:') || CORRECTABLE_PAGES.includes(about));
+  return kind === 'correction' && correctable ? 'correction' : 'idea';
 }
 
 /** The sentence an empty note shows (L2-063 AC5). */

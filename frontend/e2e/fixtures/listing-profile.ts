@@ -81,6 +81,8 @@ export interface ListingProfileFixture {
   following: boolean;
   /** Whether the signed-in member owns it (ADR 0095). */
   isOwner: boolean;
+  /** The public page a listing was made from (journey 37); null or absent otherwise. */
+  sourceUrl?: string | null;
   /** What only the owner reads: the contact email and a waiting name or kind (ADR 0095). */
   owner: OwnListingFixture | null;
 }

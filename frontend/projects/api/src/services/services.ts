@@ -27,6 +27,11 @@ export interface ServiceListingDto {
    * the directory" (ADR 0061, ADR 0087); the oldest when several match.
    */
   directoryListingId: string | null;
+  /**
+   * The public page CF Team listed this professional from: they did not apply and have no account
+   * here (journey 37). Null for a professional who applied.
+   */
+  sourceUrl: string | null;
 }
 
 /** The listings, in name order, at most 50, and how many match in all (ADR 0051). */

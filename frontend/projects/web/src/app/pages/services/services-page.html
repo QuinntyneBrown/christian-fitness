@@ -1,7 +1,7 @@
 <main id="main" class="services-page">
   <cf-container page="default">
     <h1 class="display page-title">Services</h1>
-    <p class="subtitle">Christian professionals, each one checked and listed by our team.</p>
+    <p class="subtitle">Find health and fitness professionals in the GTA.</p>
     <p class="services-page__apply">
       <cf-button variant="secondary" size="sm" (click)="apply()">Apply to be listed</cf-button>
     </p>
@@ -34,7 +34,7 @@
     } @else if (rows().length === 0) {
       <cf-empty-state
         heading="No professionals yet"
-        text="Every trainer, dietitian, physio and counsellor is checked by our team before they're listed. The first ones are on their way."
+        text="Trainers, dietitians, physios and counsellors in the GTA will show here. The first ones are on their way."
       >
         <cf-button slot="actions" size="sm" href="/events">Browse events</cf-button>
       </cf-empty-state>
@@ -58,6 +58,7 @@
             (startMessage)="contact.message(listing.id)"
             (openContact)="contact.contact(listing.id)"
             [directoryHref]="directoryHref()"
+            [source]="source()"
             (navigate)="navigate($event)"
           />
         }

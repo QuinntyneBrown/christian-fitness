@@ -21,6 +21,8 @@ export interface EventSummary {
     total: number;
     cadence: { weekday: number | null; dates: number };
   } | null;
+  /** Another organizer's event (journey 37); null or absent for one of our own. */
+  external?: { signUpUrl: string; sourceUrl: string; price: string | null } | null;
 }
 
 /** The first event of the mock `events/default`: 6:45 AM on Saturday, April 18 in Toronto. */
@@ -207,6 +209,43 @@ export const SUNRISE_DETAIL: EventDetail = {
   series: null,
   host: hostCardOf(TEAM),
   attendees: ['Michael Chen', 'Danielle Okafor', 'Priya Nair', 'Ama Kwarteng', 'Jordan Reyes'],
+};
+
+/**
+ * Another organizer's run (journey 37). It carries a free price, a capacity and going count on
+ * purpose: a screen that shows any of them is wrong.
+ */
+export const EXTERNAL_RACE: EventSummary = {
+  id: '0190c0de-0000-7000-8000-00000000e0f1',
+  title: 'Lakeside Charity 10K',
+  category: 'run',
+  startsAt: '2026-05-02T13:00:00Z',
+  place: 'Coronation Park',
+  area: 'Waterfront',
+  priceCents: 0,
+  capacity: 200,
+  going: 7,
+  imageKey: null,
+  external: {
+    signUpUrl: 'https://register.harbourfrontrunners.example/lakeside-10k',
+    sourceUrl: 'https://www.harbourfrontrunners.example/races',
+    price: 'From $45',
+  },
+};
+
+export const EXTERNAL_RACE_DETAIL: EventDetail = {
+  ...EXTERNAL_RACE,
+  series: null,
+  summary: 'A chip-timed 10K along the lake.',
+  registration: null,
+  host: {
+    id: '0190c0de-0000-7000-8000-00000000a0f1',
+    kind: 'organization',
+    name: 'Harbourfront Road Runners',
+    isVerified: true,
+    photoKey: null,
+  },
+  attendees: ['Michael Chen'],
 };
 
 /**
