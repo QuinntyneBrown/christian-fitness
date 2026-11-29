@@ -4,13 +4,13 @@ Newsletter, Manage Event Series, Community Pick, Manage Listings and Feedback In
 from __future__ import annotations
 
 from cf_data import (ADMIN_STORIES, EASTSIDE, MODERATOR, LISTING_KINDS, AUTHORS, BYLINES, CHECKS, EV, FEEDBACK, FEEDBACK_KIND_ICON, LISTINGS, LS,
-                     MEMBER_EVENTS, NEWSLETTER, PAST_ISSUES, SECTIONS, SERIES, SR, ST, STORIES, STORY_BODY, STORY_STATUSES, SUGGESTIONS)
+                     MEMBER_EVENTS, NEWSLETTER, PAST_ISSUES, SERIES, SR, ST, STORIES, STORY_BODY, STORY_STATUSES, SUGGESTIONS, HUBS, TOPIC_LABEL, topic_of)
 from cf_ui import (CUR, banner, admin_header, admin_shell, avatar, busy_label, empty_block, error_block, error_summary, field, file_field,
                    form_alert, href, icon, image, listing_mark, loading_region, screen, select, textarea, toast, toast_region,
                    verified_badge)
 from overlays import autofocus_first, dialog, drawer, over_admin
 from screens_admin import G, SRC, table_skeleton
-from screens_news import story_page, story_shell
+from screens_news import preview_shell, story_page
 
 N = NEWSLETTER
 STATUS_CLASS = {"In review": "review", "New": "new", "Scheduled": "scheduled", "Replied": "replied", "Published": "published",
@@ -45,13 +45,13 @@ def stories_page(body: str, active: str = "All", *, review: bool = True, counts:
     bylines = f'<a class="btn btn--secondary btn--md" href="{href("admin-bylines")}">{icon("users")}Bylines</a>'
     banner = ""
     if review:
-        for sid, title, section, author, status, when, _ in ADMIN_STORIES:
+        for sid, title, topic, author, status, when, _ in ADMIN_STORIES:
             if status == "In review":
                 banner += f"""<a class="review-card" href="{href("admin-story-editor")}">
         <span class="review-card__body">
           <span class="review-card__label">Waiting for your review · {when}</span>
           <span class="review-card__title">{title}</span>
-          <span class="review-card__meta">{author} · {section}</span>
+          <span class="review-card__meta">{author} · {topic}</span>
         </span>
         <span class="btn btn--inverse btn--md review-card__action">Review {icon("arrow-right")}</span>
       </a>"""
@@ -63,21 +63,21 @@ def stories_page(body: str, active: str = "All", *, review: bool = True, counts:
 def stories_table(rows) -> str:
     trs = "".join(f"""<tr>
                 <td class="table__wrap"><a class="row-title" href="{href("admin-story-editor", EDITOR_STATE[status])}">{title}</a><p class="table__sub">{author}</p></td>
-                <td class="table__nowrap">{section}</td>
+                <td class="table__nowrap">{topic}</td>
                 <td>{pill(status)}</td>
                 <td class="table__nowrap muted">{when}</td>
                 <td class="table__end table__strong">{views or '<span aria-hidden="true">—</span><span class="visually-hidden">Not published</span>'}</td>
-              </tr>""" for sid, title, section, author, status, when, views in rows)
+              </tr>""" for sid, title, topic, author, status, when, views in rows)
     return f"""<div class="table-wrap">
           <table class="table table--wide">
             <caption class="visually-hidden">Stories</caption>
-            <thead><tr><th scope="col">Story</th><th scope="col">Section</th><th scope="col">Status</th><th scope="col">When</th><th scope="col" class="table__end">Reads</th></tr></thead>
+            <thead><tr><th scope="col">Story</th><th scope="col">Topic</th><th scope="col">Status</th><th scope="col">When</th><th scope="col" class="table__end">Reads</th></tr></thead>
             <tbody>{trs}</tbody>
           </table>
         </div>"""
 
 
-s = screen("admin-stories", "page", "Manage stories", route="/admin/stories", group=G, source=SRC + "Manage Stories (uEziYrDxcukG3Lb5EowXum)")
+s = screen("admin-stories", "page", "Manage stories", route="/admin/stories", group=G, requirements=["L2-068", "L2-087"], source=SRC + "Manage Stories (uEziYrDxcukG3Lb5EowXum)")
 
 
 @s("default", "Every story with its section, status (Draft, In review, Scheduled, Published), when it went or goes out and how often it was read; the story waiting for review is called out above the list.")
@@ -113,20 +113,42 @@ def _():
 # --- Story editor ---------------------------------------------------------------
 LENT = {"title": "Fasting and training: what a dietitian wants you to know before Lent ends",
         "dek": "Lena Park, RD, on how to keep a fast and keep moving, and the signs it’s time to ease off.",
-        "body": STORY_BODY["lent-fasting"], "image": "stretch", "section": "Nutrition", "author": "Priya Raman",
+        "body": STORY_BODY["lent-fasting"], "image": "stretch", "topics": ["fasting"], "author": "Priya Raman",
         "related": "Listing · Lena Park, RD", "slug": "fasting-and-training", "placement": "Top headlines"}
 GYM = {"title": ST["basement-gym"]["title"], "dek": ST["basement-gym"]["dek"], "body": STORY_BODY["basement-gym"], "image": "church-gym",
-       "section": "Community", "author": "Naomi Clarke", "related": "Listing · St. Paul’s Sports Ministry", "slug": "basement-gym",
+       "topics": ["church-sports", "community"], "author": "Naomi Clarke", "related": "Listing · St. Paul’s Sports Ministry", "slug": "basement-gym",
        "placement": "Lead story"}
 RETREAT = {"title": "What to pack for the Whole Life Retreat", "dek": "Three days at Muskoka Woods, one bag. Here is what the team is bringing.",
            "body": ["The Whole Life Retreat runs May 22 to 24 at Muskoka Woods. Cabins have bedding; you bring the rest.",
                     "Pack layers for cold mornings by the lake, trail shoes you have already broken in, a water bottle and a notebook."],
-           "image": "", "section": "Events", "author": "CF Team", "related": "Nothing", "slug": "retreat-packing-list", "placement": "The latest"}
-PICKLE = {"title": "Pickleball is filling church gyms in Scarborough. Here’s why", "dek": "", "image": "", "section": "Community",
+           "image": "", "topics": ["events"], "author": "CF Team", "related": "Nothing", "slug": "retreat-packing-list", "placement": "The latest"}
+PICKLE = {"title": "Pickleball is filling church gyms in Scarborough. Here’s why", "dek": "", "image": "", "topics": ["church-sports"],
           "body": ["On Wednesday nights the gym at Scarborough Community Church has a waiting list for its four courts."],
           "author": "Naomi Clarke", "related": "Nothing", "slug": "scarborough-pickleball", "placement": "The latest"}
-EMPTY = {"title": "", "dek": "", "body": [], "image": "", "section": "Community", "author": "CF Team", "related": "Nothing", "slug": "",
+EMPTY = {"title": "", "dek": "", "body": [], "image": "", "topics": [], "author": "CF Team", "related": "Nothing", "slug": "",
          "placement": "The latest"}
+
+
+TOPIC_GROUPS = [(h[1], [h[1]] + [k[1] for k in h[3]]) for h in HUBS]
+
+
+def feed_note(topics: list) -> str:
+    """A story is in the All stories feed and those of its topics and their main topics (L2-060, L2-069 AC6)."""
+    chosen = set(topics) | {h[0] for h in HUBS if any(k[0] in topics for k in h[3])}
+    names = ["All stories"] + [label for i, label in TOPIC_LABEL.items() if i in chosen]
+    if len(names) == 1:
+        return "Goes to the All stories RSS feed when published, and to its topics’ feeds once chosen."
+    return f'Goes to the {", ".join(names[:-1])} and {names[-1]} RSS feeds when published.'
+
+
+def topic_fields(topics: list, *, disabled: bool = False, invalid: bool = False) -> str:
+    """A required main topic and up to two more (L2-069 AC1, L2-087 AC3)."""
+    labels = [TOPIC_LABEL[t] for t in topics]
+    main = select("Main topic", "topic", ([] if labels else ["Choose a topic"]) + TOPIC_GROUPS, labels[0] if labels else "Choose a topic",
+                  disabled=disabled, error="Choose a main topic." if invalid else "")
+    more = "".join(select(name, f"topic-{n}", ["None"] + TOPIC_GROUPS, labels[n - 1] if len(labels) >= n else "None",
+                          disabled=disabled, hide_label=True) for n, name in ((2, "Second topic"), (3, "Third topic")))
+    return f'{main}<fieldset class="panel__group stack-2"><legend class="field__label">Also in (optional)</legend>{more}</fieldset>'
 
 
 def editor_actions(status: str, *, busy: bool = False, schedule: bool = False) -> str:
@@ -146,12 +168,14 @@ def editor_actions(status: str, *, busy: bool = False, schedule: bool = False) -
     return sec("Unpublish") + pri("Update")
 
 
-def editor(d: dict, status: str, *, schedule: bool = False, invalid: bool = False, busy: bool = False, failed: bool = False,
+def editor(d: dict, status: str, *, schedule: bool = False, invalid: str = "", busy: bool = False, failed: bool = False,
            saved: str = "Saved 2 min ago") -> str:
     ro = busy
     alert = ""
     if invalid:
-        alert = '<div class="editor__alert">' + form_alert("Add a headline before publishing", "A story needs a headline and some text to go out.").replace(
+        message = {"headline": ("Add a headline before publishing", "A story needs a headline and some text to go out."),
+                   "topic": ("Choose a main topic before publishing", "A story needs a main topic to go out.")}[invalid]
+        alert = '<div class="editor__alert">' + form_alert(*message).replace(
             'tabindex="-1"', 'tabindex="-1" autofocus') + "</div>"
     if failed:
         alert = '<div class="editor__alert">' + form_alert("We couldn't save your changes", "What you wrote is still here. Try again in a moment.").replace(
@@ -188,7 +212,7 @@ def editor(d: dict, status: str, *, schedule: bool = False, invalid: bool = Fals
           {lead}
           <div class="editor__text">
             <label class="visually-hidden" for="f-headline">Headline</label>
-            <textarea class="editor__headline" id="f-headline" name="headline" rows="2" placeholder="Headline"{' aria-invalid="true"' if invalid else ''}{r}>{d["title"]}</textarea>
+            <textarea class="editor__headline" id="f-headline" name="headline" rows="2" placeholder="Headline"{' aria-invalid="true"' if invalid == "headline" else ''}{r}>{d["title"]}</textarea>
             <label class="visually-hidden" for="f-summary">Summary</label>
             <textarea class="editor__summary" id="f-summary" name="summary" rows="2" placeholder="One or two sentences that make people want to read it"{r}>{d["dek"]}</textarea>
             <label class="visually-hidden" for="f-story">Story</label>
@@ -204,10 +228,10 @@ def editor(d: dict, status: str, *, schedule: bool = False, invalid: bool = Fals
             </div>
             <label class="check check--ui panel__group panel__group--ruled"><input class="check__box" type="checkbox" name="weekly" checked{" disabled" if ro else ""}>
               <span><span class="panel__strong">Include in the Weekly</span><span class="panel__sub">Issue #{N["issue"] + 1}, Sat Apr 18</span></span></label>
-            <p class="panel__note">Goes to the All stories and {d["section"]} RSS feeds when published.</p>
+            <p class="panel__note">{feed_note(d["topics"])}</p>
           </section>
           <section class="card card--pad-sm panel stack-4">
-            {select("Section", "section", SECTIONS[1:], d["section"], disabled=ro)}
+            {topic_fields(d["topics"], disabled=ro, invalid=invalid == "topic")}
             {select("Byline", "byline", AUTHORS, d["author"], disabled=ro)}
             {select("Points readers to", "related", related, d["related"], disabled=ro)}
             <div class="field"><label class="field__label" for="f-slug">Link</label>
@@ -223,10 +247,11 @@ def editor_page(*a, after: str = "", **kw) -> str:
 
 
 s = screen("admin-story-editor", "page", "Story editor", route="/admin/stories/:id", group=G, source=SRC + "Story Editor (aC6BNBAfK3eL6TegAPxd5b)",
+           requirements=["L2-069", "L2-087"],
            not_applicable={"empty": "One story; a new one is the new state, and a missing one is the admin not-found page."})
 
 
-@s("default", "A story in review: the lead image, headline, summary and text; when it publishes, where it sits on the front page, whether it goes in the Weekly, its section, byline (chosen from the Bylines list), what it points readers to and its link. An Admin can send it back to draft or approve and publish.")
+@s("default", "A story in review: the lead image, headline, summary and text; when it publishes, where it sits on the front page, whether it goes in the Weekly, its main topic and up to two more, byline (chosen from the Bylines list), what it points readers to and its link. An Admin can send it back to draft or approve and publish.")
 def _():
     return editor_page(LENT, "In review")
 
@@ -254,7 +279,7 @@ def _():
 @s("approved", "Approve & publish pressed: the status is Published and a toast confirms it.")
 def _():
     return editor_page(LENT, "Published", saved="Saved just now",
-                       after=toast_region(toast("success", "Approved and published", "It is on the front page and in the Nutrition feed."), admin=True))
+                       after=toast_region(toast("success", "Approved and published", "It is on the front page and in the Fasting feed."), admin=True))
 
 
 @s("saving", "A change is being saved: the primary button is busy and the fields are read-only.")
@@ -264,7 +289,12 @@ def _():
 
 @s("invalid", "Publish pressed with no headline: a message above the story (focused) and the headline is marked; nothing is published.")
 def _():
-    return editor_page(dict(PICKLE, title=""), "Draft", invalid=True)
+    return editor_page(dict(PICKLE, title=""), "Draft", invalid="headline")
+
+
+@s("invalid-topic", "Derived: publish pressed with no main topic: a message above the story (focused) and Main topic is marked; nothing is published.")
+def _():
+    return editor_page(dict(PICKLE, topics=[]), "Draft", invalid="topic")
 
 
 @s("failed", "Saving failed: a message above the story (focused); what was written is kept.")
@@ -301,7 +331,7 @@ s = screen("admin-story-preview", "page", "Story preview", route="/admin/stories
 
 @s("default", "The story In review as readers will see it, under a bar saying it is a preview that only Admins can see.")
 def _():
-    return story_shell(preview_bar("In review") + story_page(ST["basement-gym"]))
+    return preview_shell(preview_bar("In review") + story_page(ST["basement-gym"]))
 
 
 @s("loading", "Preview loading: the bar and masthead are there; the headline, image and text show as skeletons.")
@@ -312,12 +342,12 @@ def _():
           '<div class="story__figure"><span class="skeleton skeleton--block skeleton--image-16x9"></span></div>'
           '<div class="story__body skeleton-stack"><span class="skeleton skeleton--text w-90"></span>'
           '<span class="skeleton skeleton--text w-90"></span><span class="skeleton skeleton--text w-80"></span></div></div>')
-    return story_shell(preview_bar("loading") + loading_region("Loading preview", sk))
+    return preview_shell(preview_bar("loading") + loading_region("Loading preview", sk))
 
 
 @s("error", "Preview failed to load: retry, or close the preview and go back to the editor.")
 def _():
-    return story_shell(preview_bar("not loaded") + '<div class="story"><div class="story__head"><h1 class="visually-hidden">Story preview</h1>' + error_block(
+    return preview_shell(preview_bar("not loaded") + '<div class="story"><div class="story__head"><h1 class="visually-hidden">Story preview</h1>' + error_block(
         "The preview didn't load", "We couldn't reach Christian Fitness. Check your connection and try again.", retry="default.html",
         back=("Back to the editor", href("admin-story-editor")), ref="CF-A5P2") + "</div></div>")
 
@@ -538,7 +568,7 @@ def newsletter_page(*, scheduled: bool = False, tested: bool = False, invalid: b
         on = x["id"] in picked
         off = d or ("" if on else " disabled")
         also.append(f"""<li><label class="check check--ui pick-row"><input class="check__box" type="checkbox" name="also" value="{x["id"]}"{" checked" if on else ""}{off}>
-                  <span><span class="pick-row__title">{x["title"]}</span><span class="pick-row__meta">{x["section"]} · {x["ago"]}</span></span></label></li>""")
+                  <span><span class="pick-row__title">{x["title"]}</span><span class="pick-row__meta">{topic_of(x)} · {x["ago"]}</span></span></label></li>""")
     evs = "".join(f'<button class="interest" type="button" aria-pressed="{"true" if i < 3 else "false"}"{d}>{icon("check", "icon--xs") if i < 3 else ""}{e["title"]}</button>'
                   for i, e in enumerate(MEMBER_EVENTS[:4]))
     opts = "".join(f'<option value="{x["id"]}"{" selected" if x["id"] == lead else ""}>{x["title"]}</option>' for x in STORIES)
@@ -594,7 +624,7 @@ def newsletter_page(*, scheduled: bool = False, tested: bool = False, invalid: b
       </section>"""
 
 
-s = screen("admin-newsletter", "page", "Manage newsletter", route="/admin/newsletter", group=G, source=SRC + "Manage Newsletter (a8DT1WJeneyWzSHPUmcZow)",
+s = screen("admin-newsletter", "page", "Manage newsletter", route="/admin/newsletter", group=G, requirements=["L2-070", "L2-087"], source=SRC + "Manage Newsletter (a8DT1WJeneyWzSHPUmcZow)",
            not_applicable={"empty": "There is always a next issue to build; before the first is sent the Sent table says so."})
 
 

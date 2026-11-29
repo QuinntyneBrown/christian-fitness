@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Navigate topics
+
+Person(visitor, "Visitor", "Reads without an account")
+Person(member, "Member", "Signed in")
+System(cf, "Christian Fitness", "Community news by topic")
+
+Rel(visitor, cf, "Moves between topics")
+Rel(member, cf, "Moves between topics from stories")
+@enduml

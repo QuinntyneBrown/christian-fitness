@@ -15,6 +15,8 @@ Container_Boundary(api, "Christian Fitness API") {
   Component(rh, "RequestPasswordResetHandler", "MediatR", "Lease, account lookup, email")
   Component(rl2, "PasswordResetRequestLimiter", "Application singleton", "10 per client address per hour, in memory")
   Component(ca, "HttpClientAddress", "Infrastructure", "IPv4 or IPv6 /64 of the peer")
+  Component(pr, "PublicReads", "Rate-limiter policy", "public-reads: 120 a minute per client address")
+  Component(reads, "Public read controllers", "Controllers", "Stories, topics, search, directory, feeds")
   ComponentDb(db, "Christian Fitness database", "EF Core", "Messages")
 }
 Rel(web, hub, "SendMessage", "SignalR")
@@ -29,4 +31,6 @@ Rel(web, rctrl, "POST /api/account/password-reset", "JSON/HTTPS")
 Rel(rctrl, rh, "Sends RequestPasswordResetCommand")
 Rel(rh, ca, "Reads the client address")
 Rel(rh, rl2, "TryAcquire")
+Rel(web, pr, "GET public reads and searches", "JSON/HTTPS")
+Rel(pr, reads, "Admits")
 @enduml

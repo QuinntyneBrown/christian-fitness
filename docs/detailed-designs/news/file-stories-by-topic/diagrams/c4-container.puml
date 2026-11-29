@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — File stories by topic
+
+Person(admin, "Admin", "Files stories")
+System_Boundary(cf, "Christian Fitness") {
+  Container(console, "Admin web app", "Angular", "Story editor with the catalogue")
+  Container(member, "Member web app", "Angular", "Labels and topic pages with the catalogue")
+  Container(api, "Christian Fitness API", "ASP.NET Core", "Filing rules and topic lists")
+  Container(cli, "cf CLI", ".NET", "Applies migrations")
+  ContainerDb(db, "Database", "PostgreSQL", "Stories with topic slugs")
+}
+Rel(admin, console, "Uses", "HTTPS")
+Rel(console, api, "Saves stories", "JSON/HTTPS")
+Rel(member, api, "Reads stories", "JSON/HTTPS")
+Rel(api, db, "Reads and writes", "EF Core")
+Rel(cli, db, "Migrates", "EF Core")
+@enduml

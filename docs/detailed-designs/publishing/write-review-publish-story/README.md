@@ -8,17 +8,22 @@ Admin publishes here is what the public reads on the landing page (`L2-001`), on
 (`news/read-story`), in the RSS feeds (`news/publish-rss-feeds`) and in the next issue of the
 Weekly (`build-and-schedule-newsletter`).
 
+- **topic** — one of the 24 subjects a story is filed under (`news/file-stories-by-topic`)
+- **main topic** — here, the one topic an Admin chooses as the story's main one; it gives the story its label
 - **story status** — one of Draft, In review, Scheduled and Published (`L2-068`)
 - **byline** — name a story runs under, chosen from a list Admins manage (`L2-077`); not an account
-- **Publishing panel** — side panel of the editor: when, front-page placement, the Weekly, section, byline, what the story points to, and its link
+- **Publishing panel** — side panel of the editor: when, front-page placement, the Weekly, the topics, byline, what the story points to, and its link
 - **front-page placement** — where a published story sits on the landing page: Lead story, Top headlines or The latest
 - **autosave** — save of a Draft or In review story 2 seconds after the Admin stops typing
 - **version** — number the server increases on each save, used to refuse a save over a version the Admin has not seen
 - **scheduled time** — date and time in `America/Toronto` at which a Scheduled story publishes itself
 
+The built editor files a story in one of six sections. A main topic and up to two more replace it;
+that change is **designed, not yet built** ([ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md)).
+
 The editor is a screen of its own, not a drawer (`docs/mocks/README.md`, "Story editor"; mock
 `docs/mocks/pages/admin-story-editor/`, states `new`, `draft`, `default` (in review), `saving`,
-`failed`, `invalid`, `scheduled`, `published`, `approved`, `loading` and `error`). Its bar shows a
+`failed`, `invalid`, `invalid-topic`, `scheduled`, `published`, `approved`, `loading` and `error`). Its bar shows a
 way back to Stories, the status, when the story was last saved, Preview and the actions its status
 allows.
 
@@ -41,12 +46,21 @@ allows.
   Every part is the components library's:
   `Button` (bar actions, `aria-busy` while one runs), `Badge` for the status, `Textarea` for
   Headline, Summary and Story, each with a visible label (`L2-069` AC1), `RadioGroup` for When with
-  `TextField` date and time, `Select` for front page, section, byline and "Points readers to",
+  `TextField` date and time, `Select` for front page, the three topics, byline and "Points readers to",
   `Checkbox` "Include in the Weekly" with the next issue's number and date, `TextField` with the
   `/stories/` prefix for the link, `Alert` above the story, and `ToastRegion`. The panel's note
-  names the feeds the story goes to ("Goes to the All stories and Nutrition RSS feeds when
-  published"). A 404 `not_found` shows the admin not-found page; loading shows skeletons; another
+  names the feeds the story goes to: All stories, then the feed of each chosen topic and of its
+  main topic, in the catalogue's order ("Goes to the All stories, Nutrition and Fasting RSS feeds
+  when published."). With no topic chosen it reads "Goes to the All stories RSS feed when
+  published, and to its topics’ feeds once chosen." A 404 `not_found` shows the admin not-found page; loading shows skeletons; another
   failure shows "This story didn't load" with Try again and Stories (`L2-069` AC15).
+- **Topic fields** — a required `Select` "Main topic", with "Choose a topic" until one is chosen,
+  then a `fieldset` "Also in (optional)" with two selects, "Second topic" and "Third topic", their
+  labels visually hidden, each starting at "None". All three list the 24 topics in the catalogue's
+  order, grouped under the seven main topics (`optgroup`), so no more than three can be chosen.
+  `Select` gains option groups for this. Choosing one topic twice is not prevented by the
+  controls; the API refuses it and the editor marks the field. Autosave sends `topic` and
+  `moreTopics`.
 - **`StoryEditorStore`** — signal store in the `domain` library, on the page's `providers`: the
   fields, status, version, `savedAt` and a state (`idle`, `saving`, `acting`, `failed`,
   `invalid`, `conflict`). For Draft and In review it saves 2,000 ms after the last edit and
@@ -97,6 +111,12 @@ allows.
   (ADR 0025). Lengths are `<TO SUPPLY>`. The slug, when given, holds only lowercase letters, digits
   and hyphens (`slug_invalid`) and is unique among stories and former slugs (`slug_taken`); when
   empty, `StorySlug.From(headline)` makes it, adding a number on a clash (`L2-069` AC8).
+- **Topic rules** — `StoryFields` carries `Topic` and `MoreTopics` in place of `Section`.
+  `StoryFieldsValidator` refuses `topic_invalid`, `topic_limit` and `topic_repeated`, so a save
+  with such topics stores nothing (`L2-087` AC3; `news/file-stories-by-topic`). The publish
+  toast names the main topic's feed ("It is on the front page and in the Fasting feed.").
+  Publishing, updating and unpublishing evict the feeds of the story's topics and their main
+  topics (`news/publish-rss-feeds`).
 - **`SaveStoryCommand`** / handler — refuses a `Version` other than the stored one with 409
   `story_changed` (`L2-069` AC12), else applies `Edit`; a Scheduled or Published story is 409
   `status_conflict`. A slug changed on a story that has been published keeps the earlier slug in
@@ -105,8 +125,8 @@ allows.
   same version check and the same rules as Publish, then `UpdatePublished`, live at once
   (`L2-069` AC5). Audited `story.updated`.
 - **`PublishStoryCommand`** with **`PublishStoryValidator`** — saves the fields, then requires a
-  headline, text, section and byline, else 400 `validation_failed` with `fieldCodes`
-  `headline_required`, `text_required`, `section_required` or `byline_required`, publishing
+  headline, text, main topic and byline, else 400 `validation_failed` with `fieldCodes`
+  `headline_required`, `text_required`, `topic_required` or `byline_required`, publishing
   nothing (`L2-069` AC7), and calls `Publish(now)` on a Draft, a story In review or a Scheduled
   story (Publish now, `L2-069` AC4).
 - **`ScheduleStoryCommand`** with **`ScheduleStoryValidator`** — the same fields and rules plus
@@ -191,7 +211,7 @@ AC7).
 - **Audit of saves.** Only status changes, uploads and deletions are audited, not each autosave
   (`L2-069` AC14).
 - **The previous lead.** Publishing a story as Lead turns the previous lead into an ordinary story
-  in its section at its original publish time; there is only one Lead (`L2-069` AC6).
+  at its original publish time; there is only one Lead (`L2-069` AC6).
 - **Cropping to 16:9.** In the browser with the CDK-based crop dialog. The original is uploaded
   and the crop rectangle saved with the story; the server stores the original and readers draw
   the rectangle. No server image library (`L2-069` AC9). Until a mock draws the dialog, the editor
@@ -212,7 +232,7 @@ criteria; the text below condenses those criteria faithfully.
 
 | L2 ID    | Refines (L1) | Requirement |
 | -------- | ------------ | ----------- |
-| `L2-069` | `L1-022`     | The story editor shall have a bar with a way back to Stories, the status, when last saved, Preview and the actions the status allows; the lead image; a labelled Headline, Summary and Story text; and Publishing: when (on publishing, or a date and time), front-page placement (Lead story, Top headlines, The latest), inclusion in the next Weekly named with its issue and date, section, byline (chosen from the bylines list), what it points to (nothing, a published event or a published listing) and its link under `/stories/`. A Draft's "Send for review" shall make it In review, and its primary action shall publish now or, with a date and time, read "Schedule" and make it Scheduled. A story In review shall show no writer's note; "Back to draft" shall make it a Draft and tell no one; "Approve & publish" (or "Approve & schedule") shall publish or schedule it. A Scheduled story shall be published within a minute of its time; before then "Unschedule" shall make it a Draft and "Publish now" publish it. A Published story's Update shall make changes live at once; "Unpublish" shall make it a Draft and remove it from the front page, the feeds and its address. A published story shall appear on the front page where placed, replacing the Lead story if it is the lead, in the All stories feed and its section's feed, and in the next issue if included, with a toast naming what happened. Publishing or scheduling with an empty headline or text, a missing section or byline, or a past time shall publish nothing, focus a message naming what is missing and mark the field. An empty link shall be made from the headline; a link shall hold only lowercase letters, digits and hyphens, be unique, and keep its earlier address working when changed after publishing. A lead image shall be a JPEG, PNG or WebP at least 1600 px wide and at most 5 MB, cropped to 16:9, with "Replace image"; a story may be published without one. A paragraph beginning with `>` shall be published as a pull quote, and the text shall be stored and rendered as text, never HTML. A Draft or In review story shall be saved 2 seconds after typing stops with the bar saying when; a Published or Scheduled story shall change only on Update or an action; a failed save shall say so above the story and keep the text. A save over an unseen version shall be refused with `story_changed`, offering to load the newer version without losing what was typed. Preview shall open the story as readers see it in a new tab, whatever its status, for Admins only. Each status change shall record an audit entry of who, which story and the change. An unknown story id shall show the admin not-found page; loading shall show skeletons; a failure shall offer Try again and a way back to Stories. |
+| `L2-069` | `L1-022` | The story editor shall have a bar with a way back to Stories, the status, when last saved, Preview and the actions the status allows; the lead image; a labelled Headline, Summary and Story text; and Publishing: when (on publishing, or a date and time), front-page placement (Lead story, Top headlines, The latest), inclusion in the next Weekly named with its issue and date, a main topic and up to two more topics, byline (chosen from the bylines list), what it points to (nothing, a published event or a published listing) and its link under `/stories/`. A Draft's "Send for review" shall make it In review, and its primary action shall publish now or, with a date and time, read "Schedule" and make it Scheduled. A story In review shall show no writer's note; "Back to draft" shall make it a Draft and tell no one; "Approve & publish" (or "Approve & schedule") shall publish or schedule it. A Scheduled story shall be published within a minute of its time; before then "Unschedule" shall make it a Draft and "Publish now" publish it. A Published story's Update shall make changes live at once; "Unpublish" shall make it a Draft and remove it from the front page, the feeds and its address. A published story shall appear on the front page where placed, replacing the Lead story if it is the lead, in the All stories feed and the feeds of its topics and their main topics, and in the next issue if included, with a toast naming what happened. Publishing or scheduling with an empty headline or text, a missing main topic or byline, or a past time shall publish nothing, focus a message naming what is missing and mark the field. An empty link shall be made from the headline; a link shall hold only lowercase letters, digits and hyphens, be unique, and keep its earlier address working when changed after publishing. A lead image shall be a JPEG, PNG or WebP at least 1600 px wide and at most 5 MB, cropped to 16:9, with "Replace image"; a story may be published without one. A paragraph beginning with `>` shall be published as a pull quote, and the text shall be stored and rendered as text, never HTML. A Draft or In review story shall be saved 2 seconds after typing stops with the bar saying when; a Published or Scheduled story shall change only on Update or an action; a failed save shall say so above the story and keep the text. A save over an unseen version shall be refused with `story_changed`, offering to load the newer version without losing what was typed. Preview shall open the story as readers see it in a new tab, whatever its status, for Admins only. Each status change shall record an audit entry of who, which story and the change. An unknown story id shall show the admin not-found page; loading shall show skeletons; a failure shall offer Try again and a way back to Stories. |
 | `L2-077` | `L1-022`     | Admins shall manage bylines under Stories → Bylines, listed by name with short bio and how many stories use each, with Add, Edit and Remove. The seed shall create the starting set once. A byline shall have a name (unique without regard to case, else `byline_name_taken`), a short bio of at most 200 characters and an optional photo. An edit shall show on every story using it. A byline no story uses shall be removable; one that stories use shall not (`byline_in_use`), and no story shall lose its byline. The editor's Byline field shall list them in name order. Moderators shall be refused with `forbidden_role`; each change shall be audited. |
 
 ## Diagrams

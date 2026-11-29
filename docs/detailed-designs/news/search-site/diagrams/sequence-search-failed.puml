@@ -1,0 +1,28 @@
+@startuml
+title UML sequence behaviour — A search that fails
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Reader as reader
+box "Frontend — Member web app" #E0F2FE
+  participant "cf-search-panel" as panel
+  participant "StorySearchState" as state
+end box
+box "Backend — Christian Fitness API" #D1FADF
+  participant "public-reads" as limit
+end box
+state -> limit : GET api/public/story-search?q=text
+limit --> state : 429 too_many_requests with Retry-After
+state --> panel : Failed, the text kept
+panel --> reader : Search didn't work. Try again (L2-090 AC9)
+reader -> panel : Press Try again
+panel -> state : retry
+state -> limit : Ask again for the same text
+@enduml

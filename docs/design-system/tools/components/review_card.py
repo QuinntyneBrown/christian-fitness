@@ -4,7 +4,7 @@ SPIN = icon("loader", "icon--spin")
 
 
 def review(a="", title="Fasting and training: what a dietitian wants you to know",
-           label="Waiting for your review · Submitted 1 hour ago", meta="Priya Raman · Nutrition"):
+           label="Waiting for your review · Submitted 1 hour ago", meta="Priya Raman · Fasting"):
     return (f'<a class="review-card" href="#"{a}><span class="review-card__body">'
             f'<span class="review-card__label">{label}</span>'
             f'<span class="review-card__title">{title}</span>'
@@ -42,7 +42,7 @@ def panel(uid="p", ro=False, schedule=False):
             f'<select class="select" id="{uid}-placement" name="placement"{d}><option>Lead story</option><option selected>Top headlines</option><option>The latest</option></select></div></div>'
             f'<label class="check check--ui panel__group panel__group--ruled"><input class="check__box" type="checkbox" name="weekly" checked{d}>'
             '<span><span class="panel__strong">Include in the Weekly</span><span class="panel__sub">Issue #49, Sat Apr 18</span></span></label>'
-            '<p class="panel__note">Goes to the All stories and Nutrition RSS feeds when published.</p></section>')
+            '<p class="panel__note">Goes to the All stories, Nutrition and Fasting RSS feeds when published.</p></section>')
 
 
 def summary(uid="s", title="Couch to 5K Run Club", host="Lakeshore Runners Fellowship", img="run",
@@ -129,7 +129,7 @@ SPEC = {
             (kbd("Space"), "Ticks \"Include in the Weekly\"."),
         ],
         "focus": "<p>The review card shows the shared ring outside its <code>--radius-xl</code> corners in <code>--color-focus-ring</code> (it sits on the canvas). Buttons inside the send card use <code>--color-focus-ring-on-dark</code>.</p>",
-        "labelling": "<p>The review card reads as: \"Waiting for your review · Submitted 1 hour ago, Fasting and training: …, Priya Raman · Nutrition, Review\". The summary card's Edit details adds the series name in visually hidden text. Date and time in a panel have visually hidden labels because the legend \"When\" names them.</p>",
+        "labelling": "<p>The review card reads as: \"Waiting for your review · Submitted 1 hour ago, Fasting and training: …, Priya Raman · Fasting, Review\". The summary card's Edit details adds the series name in visually hidden text. Date and time in a panel have visually hidden labels because the legend \"When\" names them.</p>",
         "pairs": [
             ("Review and send label", "--color-highlight", "--color-bg-chrome", 4.5),
             ("Title and date on chrome", "--color-fg-on-chrome", "--color-bg-chrome", 4.5),
@@ -145,7 +145,7 @@ SPEC = {
     "content": """<ul>
 <li>Review label: what is waiting and since when: \"Waiting for your review · Submitted 1 hour ago\"; the action is one verb: \"Review\".</li>
 <li>Send card: \"Goes out\" then the date in display type (\"Sat Apr 18\"), then \"7:00 AM Eastern · 6,800 people\". Scheduled: \"Scheduled for\" and \"Unschedule to edit\".</li>
-<li>Panel notes say what follows from the choice: \"Goes to the All stories and Nutrition RSS feeds when published.\"</li>
+<li>Panel notes say what follows from the choice: \"Goes to the All stories, Nutrition and Fasting RSS feeds when published.\"</li>
 <li>Series stats are counts in words and numerals: \"31 of 40\", \"Drop-in $10\", \"5 of 8\".</li>
 </ul>""",
     "dodont": [
@@ -174,7 +174,7 @@ SPEC = {
   <span class="review-card__body">
     <span class="review-card__label">Waiting for your review · Submitted 1 hour ago</span>
     <span class="review-card__title">Fasting and training: what a dietitian wants you to know</span>
-    <span class="review-card__meta">Priya Raman · Nutrition</span>
+    <span class="review-card__meta">Priya Raman · Fasting</span>
   </span>
   <span class="btn btn--inverse btn--md review-card__action">Review <svg class="icon" aria-hidden="true">…</svg></span>
 </a>
@@ -190,7 +190,7 @@ SPEC = {
   <h2 class="display section-title">Publishing</h2>
   <fieldset class="panel__group"><legend class="field__label">When</legend>…</fieldset>
   <div class="panel__group panel__group--ruled">…select…</div>
-  <p class="panel__note">Goes to the All stories and Nutrition RSS feeds when published.</p>
+  <p class="panel__note">Goes to the All stories, Nutrition and Fasting RSS feeds when published.</p>
 </section>''',
         "classes": [
             ("<code>.review-card</code> <code>__body</code> <code>__label</code> <code>__title</code> <code>__meta</code> <code>__action</code>", "Review call-out on the chrome."),

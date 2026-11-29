@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Navigate topics
+
+Person(reader, "Visitor or member", "Reads the news")
+System_Boundary(cf, "Christian Fitness") {
+  Container(spa, "Member web app", "Angular", "Masthead, topic row, topic menu")
+  Container(api, "Christian Fitness API", "ASP.NET Core", "Serves the pages' stories")
+}
+Rel(reader, spa, "Uses", "HTTPS, touch or keyboard")
+Rel(spa, api, "Reads the page that was chosen", "JSON/HTTPS")
+@enduml

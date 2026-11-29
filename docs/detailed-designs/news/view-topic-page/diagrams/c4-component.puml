@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — View a topic page
+
+Container_Boundary(spa, "Member web app") {
+  Component(page, "TopicPage", "Routed component", "States and river")
+  Component(frame, "TopicFrame", "Component", "Navigation and search")
+  Component(head, "cf-topic-head", "Library component", "Name, description, tabs")
+  Component(client, "HttpStoriesService", "STORIES_SERVICE", "topic(slug, skip)")
+}
+Container_Boundary(api, "Christian Fitness API") {
+  Component(ctrl, "PublicTopicsController", "ASP.NET Core controller", "public-reads")
+  Component(handler, "GetTopicStoriesHandler", "MediatR handler", "Lead, headlines, river, borrowed")
+  Component(published, "PublishedStories", "Query", "At and InTopic")
+}
+ContainerDb(db, "Database", "PostgreSQL", "Stories and bylines")
+Rel(page, frame, "Is wrapped in")
+Rel(page, head, "Draws")
+Rel(page, client, "Calls")
+Rel(client, ctrl, "GET api/public/topics/{slug}/stories", "JSON/HTTPS")
+Rel(ctrl, handler, "Sends GetTopicStoriesQuery")
+Rel(handler, published, "Narrows with")
+Rel(handler, db, "Reads", "EF Core")
+@enduml

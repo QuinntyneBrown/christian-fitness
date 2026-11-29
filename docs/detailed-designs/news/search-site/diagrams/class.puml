@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Search the site
+
+interface StorySearchState {
+  +text() : string
+  +phase() : SearchPhase
+  +type(text)
+  +retry()
+  +dispose()
+}
+class StorySearchStore
+enum SearchPhase {
+  latest
+  searching
+  results
+  noMatch
+  failed
+}
+interface StorySearchApi {
+  +search(text)
+}
+class HttpStorySearchService
+class SearchStoriesQuery {
+  +string? Text
+}
+class SearchStoriesHandler {
+  +Handle(query): StorySearchDto
+}
+class StorySearchDto {
+  +StorySearchResultDto[] Stories
+}
+class StorySearchResultDto {
+  +string Slug
+  +string? Topic
+  +string Headline
+}
+
+StorySearchStore ..|> StorySearchState
+StorySearchStore --> StorySearchApi
+StorySearchState --> SearchPhase
+HttpStorySearchService ..|> StorySearchApi
+SearchStoriesHandler ..> SearchStoriesQuery : handles
+SearchStoriesHandler ..> StorySearchDto : answers
+StorySearchDto o-- StorySearchResultDto
+@enduml

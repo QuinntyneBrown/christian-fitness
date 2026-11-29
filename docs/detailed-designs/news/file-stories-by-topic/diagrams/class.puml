@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — File stories by topic
+
+class Topic {
+  +string Slug
+  +string Name
+  +string Description
+  +string? ParentSlug
+}
+class Topics <<static>> {
+  +Every : IReadOnlyList<Topic>
+  +Mains : IReadOnlyList<Topic>
+  +Popular : IReadOnlyList<Topic>
+  +BySlug(slug) : Topic?
+  +SubTopicsOf(slug) : IReadOnlyList<Topic>
+  +MainOf(slug) : Topic?
+  +Covering(slug) : IReadOnlyList<string>
+}
+class Story {
+  +string? MainTopic
+  +IReadOnlyList<string> MoreTopics
+  +Edit(content, now)
+  +UpdatePublished(content, now)
+}
+class StoryContent {
+  +string? MainTopic
+  +IReadOnlyList<string> MoreTopics
+}
+class PublishedStories <<static>> {
+  +At(db, now) : IQueryable<Story>
+  +InTopic(stories, slug) : IQueryable<Story>
+}
+class StoryFieldsValidator
+class LegacySections <<static>> {
+  +TopicOf(sectionName) : string?
+}
+
+Topics "1" o-- "24" Topic
+Story ..> StoryContent : applies
+Story ..> Topics : slugs of
+StoryFieldsValidator ..> Topics : checks against
+PublishedStories ..> Topics : covers
+LegacySections ..> Topics : maps to
+@enduml

@@ -49,6 +49,14 @@
       event.preventDefault();
       return;
     }
+    var disclosure = event.target.closest('[data-mock-toggle]');
+    if (disclosure) {
+      var expanded = disclosure.getAttribute('aria-expanded') !== 'true';
+      var controlled = document.getElementById(disclosure.getAttribute('aria-controls'));
+      disclosure.setAttribute('aria-expanded', String(expanded));
+      if (controlled) controlled.hidden = !expanded;
+      return;
+    }
     var setter = event.target.closest('[data-set-state]');
     if (setter) {
       var target = document.querySelector(setter.getAttribute('data-target') || 'body');
@@ -57,6 +65,9 @@
   });
 
   document.addEventListener('keydown', function (event) {
+    // The topic menu drawer and the search panel close on Escape, from inside the search field too.
+    var escapable = event.key === 'Escape' && document.querySelector('[data-escape-href]');
+    if (escapable) { location.href = escapable.getAttribute('data-escape-href'); return; }
     if (event.target.matches('input, textarea, select, [contenteditable]')) return;
     if (event.key === 't' && !event.metaKey && !event.ctrlKey && !event.altKey) applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
     if (event.key === 'Escape') {

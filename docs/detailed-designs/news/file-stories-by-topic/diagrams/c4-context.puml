@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — File stories by topic
+
+Person(admin, "Admin", "Writes and files stories")
+Person(reader, "Visitor or member", "Reads stories by topic")
+System(cf, "Christian Fitness", "Community news, filed under topics")
+
+Rel(admin, cf, "Files each story under topics")
+Rel(reader, cf, "Reads topic pages, labels and feeds")
+@enduml

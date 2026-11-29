@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from html import escape
 
-from cf_data import ADMIN, IMAGE_SIZES, ME, PERSON_KINDS
+from cf_data import ADMIN, HEADER_TOPICS, HUBS, IMAGE_SIZES, ME, NEWSLETTER, PERSON_KINDS, TOPIC_LABEL
 
 PROJECT = "Christian Fitness"
 CUR = ' aria-current="page"'
@@ -124,6 +124,9 @@ ICONS = {
     "lock": '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     "plus": '<path d="M5 12h14"/><path d="M12 5v14"/>',
     "x": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    "menu": '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+    "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+    "chevron-right": '<path d="m9 18 6-6-6-6"/>',
     "flag": '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
     "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     "layout-dashboard": '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
@@ -262,6 +265,122 @@ NAV = [("home", "Home", "home"), ("events", "Events", "calendar-days"), ("direct
        ("services", "Services", "heart-handshake"), ("messages", "Messages", "message-circle")]
 
 
+# ---------------------------------------------------------------------------
+# Public editorial shell (prototype shared/cf/SiteShell.tsx): the masthead with the menu button,
+# the popular topics and search; the topic menu as a rail from 1280px and a drawer below it.
+# ---------------------------------------------------------------------------
+def topic_href(topic: str) -> str:
+    """The topic page mock that stands for a topic: a hub, a sub-topic or a topic with few stories."""
+    if topic == "pros":
+        return href("topic-landing", "few-stories")
+    return href("topic-landing", "default" if any(h[0] == topic for h in HUBS) else "subtopic")
+
+
+def topic_menu(current: str = "latest", *, uid: str = "rail", expanded: str | None = None, member: bool = False) -> str:
+    """The topic accordion. A hub's name opens its page; the button beside it only shows its sub-topics.
+    The hub of the current topic starts open."""
+    items = []
+    for hid, label, _, kids in HUBS:
+        is_open = hid == expanded or hid == current or any(k[0] == current for k in kids)
+        cur = CUR if hid == current else ""
+        toggle = sub_list = ""
+        if kids:
+            sid = f"{uid}-{hid}-topics"
+            toggle = (f'<button class="topic-menu__toggle" type="button" aria-expanded="{"true" if is_open else "false"}" '
+                      f'aria-controls="{sid}" aria-label="{escape(label)} sub-topics" data-mock-toggle>{icon("chevron-down")}</button>')
+            subs = "".join(f'<li><a class="topic-menu__sublink" href="{topic_href(k)}"{CUR if k == current else ""}>{escape(kl)}</a></li>'
+                           for k, kl, _ in kids)
+            sub_list = f'<ul class="topic-menu__sub" id="{sid}"{"" if is_open else " hidden"}>{subs}</ul>'
+        items.append(f'<li><div class="topic-menu__row"><a class="topic-menu__link" href="{topic_href(hid)}"{cur}>{escape(label)}</a>'
+                     f'{toggle}</div>{sub_list}</li>')
+    # A member's / is Home, so their menu has no "Latest stories" (L2-088 AC7).
+    latest = "" if member else f'<a class="topic-menu__link" href="{href("landing")}"{CUR if current == "latest" else ""}>Latest stories</a>'
+    return f"""<nav class="topic-menu" aria-label="All topics">
+        {latest}
+        <p class="topic-menu__heading" id="{uid}-topics-heading">Topics</p>
+        <ul class="topic-menu__list" aria-labelledby="{uid}-topics-heading">{"".join(items)}</ul>
+        <ul class="topic-menu__more">
+          <li><a class="topic-menu__link topic-menu__link--quiet" href="{href("newsletter")}">{NEWSLETTER["name"]}</a></li>
+          <li><a class="topic-menu__link topic-menu__link--quiet" href="{href("subscribe", "default", "rss")}">{icon("rss")} Subscribe &amp; RSS</a></li>
+        </ul>
+      </nav>"""
+
+
+def public_masthead(current: str = "latest", *, search: str = "", menu_open: bool = False) -> str:
+    """search: the open search panel's HTML, or "" while search is closed."""
+    links = "".join(f'<a class="section-nav__link" href="{topic_href(t)}"{CUR if t == current else ""}>{escape(TOPIC_LABEL[t])}</a>'
+                    for t in HEADER_TOPICS)
+    menu_to = href("topic-menu", "default" if current == "latest" else "topic-open")
+    search_to = href("landing", "default" if search else "search")
+    controls = ' aria-controls="site-search-panel"' if search else ""
+    return f"""<header class="masthead masthead--topics">
+    <div class="masthead__bar">
+      <button class="icon-button masthead__menu" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="{"true" if menu_open else "false"}" data-mock-href="{menu_to}">{icon("menu", "icon--md")}</button>
+      {lockup(href("landing")).replace('class="lockup"', 'class="lockup lockup--fit"')}
+      <div class="site-header__actions">
+        <a class="btn btn--ghost site-header__signin" href="{href("sign-in")}">Sign in</a>
+        <a class="btn btn--primary" href="{href("join")}">Join free</a>
+      </div>
+    </div>
+    <div class="masthead__topics">
+      <nav class="section-nav masthead__popular" aria-label="Popular topics">{links}</nav>
+      <button class="masthead__search" type="button" aria-label="{"Close search" if search else "Search"}" aria-expanded="{"true" if search else "false"}"{controls} data-mock-href="{search_to}">{icon("x" if search else "search", "icon--md")}</button>
+    </div>
+    {search}
+  </header>"""
+
+
+def member_topic_row(current: str, *, search: str = "") -> str:
+    """Under the member header on stories and topic pages: Menu, the popular topics and search (L2-088 AC7).
+    search: the open search panel's HTML, or "" while search is closed."""
+    links = "".join(f'<a class="section-nav__link" href="{topic_href(t)}"{CUR if t == current else ""}>{escape(TOPIC_LABEL[t])}</a>'
+                    for t in HEADER_TOPICS)
+    search_to = href("topic-landing", "member" if search else "member-search")
+    controls = ' aria-controls="site-search-panel"' if search else ""
+    return f"""<div class="masthead masthead--topics masthead--member">
+    <div class="masthead__topics">
+      <button class="icon-button masthead__menu" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" data-mock-href="{href("topic-menu", "member")}">{icon("menu", "icon--md")}</button>
+      <nav class="section-nav masthead__popular" aria-label="Popular topics">{links}</nav>
+      <button class="masthead__search" type="button" aria-label="{"Close search" if search else "Search"}" aria-expanded="{"true" if search else "false"}"{controls} data-mock-href="{search_to}">{icon("x" if search else "search", "icon--md")}</button>
+    </div>
+    {search}
+  </div>"""
+
+
+def public_footer() -> str:
+    return f"""<footer class="site-footer">
+    <p>© 2026 Christian Fitness · Toronto</p>
+    <p class="site-footer__links">
+      <a href="{href("newsletter")}">Newsletter</a>
+      <a href="{href("subscribe", "default", "rss")}">{icon("rss", "icon--xs")} RSS</a>
+      <a href="{href("feedback")}">Send feedback</a>
+      <a href="{href("privacy")}">Privacy</a>
+      <a href="{href("terms")}">Terms</a>
+    </p>
+  </footer>"""
+
+
+def public_shell(content: str, current: str = "latest", *, search: str = "", menu_open: bool = False,
+                 inert: bool = False, after: str = "") -> str:
+    shell = f"""<div class="site">
+  {public_masthead(current, search=search, menu_open=menu_open)}
+  <div class="site__body">
+    <div class="site__rail">
+      {topic_menu(current)}
+    </div>
+    <div class="site__content">
+  <main id="main">
+{content}
+  </main>
+  {public_footer()}
+    </div>
+  </div>
+</div>"""
+    if inert:
+        shell = '<div inert aria-hidden="true">' + shell + '</div>'
+    return shell + (after and "\n" + after)
+
+
 def member_footer() -> str:
     """Under every member page that scrolls; a page that fills the window (Messages) has none."""
     links = "".join(f'<a href="{href(k)}">{label}</a>' for k, label in [
@@ -279,7 +398,8 @@ def bell(count: int, *, current: bool = False) -> str:
 
 
 def member_shell(active: str, content: str, *, unread: int = 4, fill: bool = False, banner: str = "",
-                 after: str = "", inert: bool = False, notes: int = 2) -> str:
+                 after: str = "", inert: bool = False, notes: int = 2, topic: str = "", search: str = "") -> str:
+    """topic: the topic of a story or topic page, which adds the topic row and menu (L2-008)."""
     def cur(k):
         return ' aria-current="page"' if active == k else ""
     links = []
@@ -292,7 +412,21 @@ def member_shell(active: str, content: str, *, unread: int = 4, fill: bool = Fal
         dot = (f'<span class="tab-bar__dot" aria-hidden="true"></span><span class="visually-hidden">, {unread} unread</span>'
                if key == "messages" and unread else "")
         tabs.append(f'<a class="tab-bar__item" href="{href(key)}"{cur(key)}>{icon(ic, "icon--lg")}{label}{dot}</a>')
-    shell = f"""<div class="app{' app--fill' if fill else ''}">
+    body = f"""  <main id="main" class="app__main">
+{content}
+  </main>
+  {"" if fill else member_footer()}"""
+    if topic:
+        body = f"""  {member_topic_row(topic, search=search)}
+  <div class="site__body site__body--app">
+    <div class="site__rail">
+      {topic_menu(topic, member=True)}
+    </div>
+    <div class="site__content">
+{body}
+    </div>
+  </div>"""
+    shell = f"""<div class="app{' app--fill' if fill else ''}{' app--topics' if topic else ''}">
   <header class="app-header">
     <div class="app-header__inner">
       {lockup(href("home"), compact=True)}
@@ -305,10 +439,7 @@ def member_shell(active: str, content: str, *, unread: int = 4, fill: bool = Fal
     </div>
   </header>
   {banner}
-  <main id="main" class="app__main">
-{content}
-  </main>
-  {"" if fill else member_footer()}
+{body}
   <nav class="tab-bar" aria-label="Primary, mobile">
     {''.join(tabs)}
   </nav>
@@ -539,10 +670,17 @@ def textarea(label: str, name: str, value: str, *, rows: int = 4, error: str = "
             f'<textarea {attrs}>{escape(value)}</textarea>{sub}</div>')
 
 
-def select(label: str, name: str, options: list[str], selected: str, *, disabled: bool = False) -> str:
-    opts = "".join(f'<option{" selected" if o == selected else ""}>{escape(o)}</option>' for o in options)
-    return (f'<div class="field"><label class="field__label" for="f-{name}">{label}</label>'
-            f'<select class="select" id="f-{name}" name="{name}"{" disabled" if disabled else ""}>{opts}</select></div>')
+def select(label: str, name: str, options: list, selected: str, *, disabled: bool = False, hide_label: bool = False,
+           error: str = "") -> str:
+    """options: names, or (group, [names]) pairs shown as option groups."""
+    def one(o):
+        return f'<option{" selected" if o == selected else ""}>{escape(o)}</option>'
+    opts = "".join(f'<optgroup label="{escape(o[0])}">{"".join(one(x) for x in o[1])}</optgroup>' if isinstance(o, tuple) else one(o)
+                   for o in options)
+    invalid = f' aria-invalid="true" aria-describedby="f-{name}-error"' if error else ""
+    message = f'<p class="field__error" id="f-{name}-error">{error}</p>' if error else ""
+    return (f'<div class="field"><label class="{"visually-hidden" if hide_label else "field__label"}" for="f-{name}">{label}</label>'
+            f'<select class="select" id="f-{name}" name="{name}"{" disabled" if disabled else ""}{invalid}>{opts}</select>{message}</div>')
 
 
 def error_summary(title: str, items: list[tuple[str, str]], aid: str = "error-summary") -> str:

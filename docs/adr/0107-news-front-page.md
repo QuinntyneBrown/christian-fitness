@@ -3,7 +3,9 @@
 ## Status
 
 Accepted, 26 November 2026 (journey 25, issue 175). Builds on ADR 0069, ADR 0071, ADR 0072,
-ADR 0097 and ADR 0105; supersedes ADR 0057 and the layout parts of ADR 0037.
+ADR 0097 and ADR 0105; supersedes ADR 0057 and the layout parts of ADR 0037. Superseded in part by
+ADR 0126: topics replace the sections, `/?section=` shows the front page, and the visitor story
+page takes the topics masthead.
 
 ## Context
 

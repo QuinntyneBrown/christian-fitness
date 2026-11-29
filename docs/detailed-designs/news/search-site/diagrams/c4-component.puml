@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Search the site
+
+Container_Boundary(spa, "Member web app") {
+  Component(frame, "TopicFrame", "Component", "Search button and panel")
+  Component(panel, "cf-search-panel", "Library component", "Field and results")
+  Component(state, "StorySearchState", "Domain service", "Delay, cancel, phase")
+  Component(client, "HttpStorySearchService", "STORY_SEARCH", "search(text)")
+}
+Container_Boundary(api, "Christian Fitness API") {
+  Component(limit, "public-reads", "Rate limiter", "Counts every caller of search")
+  Component(ctrl, "PublicStoriesController", "ASP.NET Core controller", "api/public/story-search")
+  Component(handler, "SearchStoriesHandler", "MediatR handler", "Matches published stories")
+}
+ContainerDb(db, "Database", "PostgreSQL", "Stories and bylines")
+Rel(frame, panel, "Shows")
+Rel(frame, state, "Provides")
+Rel(panel, state, "Is drawn from")
+Rel(state, client, "Calls")
+Rel(client, limit, "Passes through", "HTTPS")
+Rel(limit, ctrl, "Admits")
+Rel(ctrl, handler, "Sends SearchStoriesQuery")
+Rel(handler, db, "Reads", "EF Core")
+@enduml

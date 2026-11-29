@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — Refuse a covered read past the limit
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Visitor or member" as reader
+box "Frontend — Member web app" #E0F2FE
+  participant "Member web app" as web
+end box
+box "Backend — Christian Fitness API" #D1FADF
+  participant "public-reads policy" as policy
+  participant "Public read controller" as controller
+end box
+reader -> web : Read or search
+web -> policy : GET
+alt signed in, and the endpoint is not search
+  policy -> controller : Admit without counting
+else anonymous, or search with a session (L2-034 AC4)
+  policy -> policy : Count the client address
+  alt fewer than 120 in the window
+    policy -> controller : Admit
+    controller --> web : 200
+  else the limit is reached (L2-034 AC5)
+    policy --> web : 429 too_many_requests with Retry-After
+    web --> reader : The screen's failure state
+  end
+end
+@enduml

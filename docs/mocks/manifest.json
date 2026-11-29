@@ -28,11 +28,14 @@
       "group": "Public",
       "route": "/",
       "source": "Magic Patterns · prototype Christian Fitness · frame Landing (m6TmegBz1WUe34iTU1vouC)",
-      "requirements": [],
+      "requirements": [
+        "L2-001",
+        "L2-002",
+        "L2-088",
+        "L2-090"
+      ],
       "states": [
         "default",
-        "section",
-        "section-empty",
         "loading",
         "empty",
         "error",
@@ -42,7 +45,12 @@
         "more-stories",
         "more-stories-loading",
         "more-stories-failed",
-        "river-capped"
+        "river-capped",
+        "search",
+        "search-results",
+        "search-no-results",
+        "search-loading",
+        "search-failed"
       ]
     },
     {
@@ -881,7 +889,9 @@
       "group": "Public",
       "route": "/subscribe",
       "source": "Magic Patterns · prototype Christian Fitness · frame Subscribe (prZo9PZRE912z1ogbLVetQ)",
-      "requirements": [],
+      "requirements": [
+        "L2-060"
+      ],
       "states": [
         "default",
         "invalid",
@@ -906,7 +916,10 @@
       "group": "Public",
       "route": "/newsletter",
       "source": "Magic Patterns · prototype Christian Fitness · frame Newsletter (62CNnfd3SQy5AKXEw2f5Qj)",
-      "requirements": [],
+      "requirements": [
+        "L2-059",
+        "L2-087"
+      ],
       "states": [
         "default",
         "unpublished",
@@ -924,10 +937,17 @@
       "group": "Public",
       "route": "/stories/:slug",
       "source": "Magic Patterns · prototype Christian Fitness · frame Story (hGiAndA4Pcm2AdLB2FBgU2)",
-      "requirements": [],
+      "requirements": [
+        "L2-008",
+        "L2-061",
+        "L2-088",
+        "L2-090"
+      ],
       "states": [
         "default",
         "link-copied",
+        "link-refused",
+        "member",
         "plain",
         "vetting",
         "loading",
@@ -1084,7 +1104,10 @@
       "group": "Admin console",
       "route": "/admin/stories",
       "source": "Magic Patterns · prototype Admin Console · frame Manage Stories (uEziYrDxcukG3Lb5EowXum)",
-      "requirements": [],
+      "requirements": [
+        "L2-068",
+        "L2-087"
+      ],
       "states": [
         "default",
         "filtered",
@@ -1100,7 +1123,10 @@
       "group": "Admin console",
       "route": "/admin/stories/:id",
       "source": "Magic Patterns · prototype Admin Console · frame Story Editor (aC6BNBAfK3eL6TegAPxd5b)",
-      "requirements": [],
+      "requirements": [
+        "L2-069",
+        "L2-087"
+      ],
       "states": [
         "default",
         "new",
@@ -1110,6 +1136,7 @@
         "approved",
         "saving",
         "invalid",
+        "invalid-topic",
         "failed",
         "loading",
         "error"
@@ -1125,7 +1152,10 @@
       "group": "Admin console",
       "route": "/admin/newsletter",
       "source": "Magic Patterns · prototype Admin Console · frame Manage Newsletter (a8DT1WJeneyWzSHPUmcZow)",
-      "requirements": [],
+      "requirements": [
+        "L2-070",
+        "L2-087"
+      ],
       "states": [
         "default",
         "moderator",
@@ -1404,6 +1434,57 @@
         "empty",
         "error"
       ]
+    },
+    {
+      "id": "topic-landing",
+      "kind": "page",
+      "title": "Topic page",
+      "group": "Public",
+      "route": "/topics/:slug",
+      "source": "Magic Patterns · prototype Christian Fitness · frame Topic Landing (9RZxErzMQAF27MRHzZeGFS)",
+      "requirements": [
+        "L2-008",
+        "L2-087",
+        "L2-088",
+        "L2-089",
+        "L2-090"
+      ],
+      "states": [
+        "default",
+        "subtopic",
+        "few-stories",
+        "loading",
+        "empty",
+        "error",
+        "more-stories",
+        "more-stories-loading",
+        "more-stories-failed",
+        "river-capped",
+        "member",
+        "member-search",
+        "member-error"
+      ]
+    },
+    {
+      "id": "topic-menu",
+      "kind": "dialog",
+      "title": "Topic menu",
+      "group": "Public",
+      "opens_from": "landing",
+      "source": "Magic Patterns · prototype Christian Fitness · frame shared/cf/SiteShell.tsx (drawer)",
+      "requirements": [
+        "L2-008",
+        "L2-088"
+      ],
+      "states": [
+        "default",
+        "topic-open",
+        "member"
+      ],
+      "not_applicable": {
+        "busy": "Navigation only: nothing is submitted.",
+        "invalid": "There is no input."
+      }
     },
     {
       "id": "admin-event-attendance",

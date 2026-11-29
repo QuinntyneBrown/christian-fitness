@@ -39,19 +39,20 @@ alt Signed-in member (L2-001 AC8)
   guard --> actor : Redirect to /home
 else Visitor
   guard -> page : Activate
-  page -> page : newsSectionOf(query): Latest
-  page --> actor : Masthead (Sign in, Join free, sections; Latest aria-current),\nskeletons for stories and events (L2-001 AC1)
+  page --> actor : Masthead (Sign in, Join free, popular topics, search),\ntopic menu with Latest stories current,\nskeletons for stories and events (L2-001 AC1)
   par Stories
-    page -> stories : frontPage(Latest)
+    page -> stories : frontPage(0)
     stories -> sctrl : GET /api/public/stories
-    sctrl -> front : Send ListFrontPageStoriesQuery(null)
+    sctrl -> front : Send ListFrontPageStoriesQuery(0)
     front -> db : Published stories, newest first (bounded)
     db --> front : Rows
-    front --> sctrl : FrontPageDto: lead, 4 headlines, latest
+    front -> db : Three newest of Training, Life Stages, Faith & Body
+    db --> front : Rows
+    front --> sctrl : FrontPageDto: lead, 4 headlines, latest, topic rows
     sctrl --> stories : 200 FrontPageDto
     alt Stories answered
       stories --> page : FrontPageDto
-      page --> actor : Lead, headlines and "The latest" as text (L2-001 AC2, AC10),\nor "No stories yet. Check back soon." (AC4)
+      page --> actor : Lead, headlines, "The latest" and topic rows as text\n(L2-001 AC2, AC10, AC12),\nor "No stories yet. Check back soon." (AC4)
     else Failed
       stories --> page : error
       page --> actor : "Stories didn't load." with Try again; rail unaffected (AC7)

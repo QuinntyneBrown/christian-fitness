@@ -11,7 +11,7 @@ Container_Boundary(web, "Member web app") {
   Component(flag, "CopiedFlag, feedlyUrl", "Domain library", "2-second Copied; reader address")
 }
 Container_Boundary(api, "Christian Fitness API") {
-  Component(feeds, "FeedsController", "ASP.NET Core controller, anonymous, no cookie", "GET /feed, GET /{section}/feed")
+  Component(feeds, "FeedsController", "ASP.NET Core controller, anonymous, no cookie", "GET /feed, GET /{topic}/feed")
   Component(pub, "PublicStoriesController", "ASP.NET Core controller, anonymous", "GET /api/public/feeds")
   Component(q, "GetStoryFeedHandler", "MediatR handler", "30 newest published, version, 304")
   Component(lq, "ListFeedsHandler", "MediatR handler", "Names, addresses, stories a week")

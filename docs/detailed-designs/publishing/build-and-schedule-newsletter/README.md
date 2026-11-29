@@ -65,7 +65,8 @@ share of opens and clicks.
 - **`GetNewsletterDeskQuery`** / handler — answers the name and cadence (settings of
   `news/subscribe-to-newsletter`), the number of confirmed subscribers (`L2-070` AC1), the next
   issue (number, status, send time, fields, `missedSend`), the published stories newest first
-  with section, age and `includeInWeekly`, the next four published upcoming events, and
+  with main topic (`topic`, a slug, on `DeskStoryDto`, labelled from the catalogue; `L2-087` AC5,
+  **designed, not yet built** in place of the section), age and `includeInWeekly`, the next four published upcoming events, and
   the sent issues newest first with number, date, subject and recipient count
   (`L2-070` AC10). When no next issue exists it creates Draft number n + 1 with the next cadence
   time (Saturday 7:00 AM Toronto, through `EventSchedule`).

@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — File stories by topic
+
+Container_Boundary(api, "Christian Fitness API") {
+  Component(ctrl, "AdminStoriesController", "ASP.NET Core controller", "Admin story requests")
+  Component(valid, "StoryFieldsValidator", "FluentValidation", "Refuses invalid topics")
+  Component(goes, "StoryGoesOutValidator", "FluentValidation", "Requires a main topic to go out")
+  Component(published, "PublishedStories", "Query", "InTopic narrows readable stories")
+  Component(topics, "Topics", "Domain", "The 24 topics in order")
+  Component(story, "Story", "Domain entity", "Holds topic slugs")
+}
+ContainerDb(db, "Database", "PostgreSQL", "Stories")
+Rel(ctrl, valid, "Validates the command")
+Rel(ctrl, goes, "Validates before publishing")
+Rel(valid, topics, "Checks slugs against")
+Rel(published, topics, "Reads Covering from")
+Rel(published, db, "Queries", "EF Core")
+Rel(story, db, "Is stored in", "EF Core")
+@enduml

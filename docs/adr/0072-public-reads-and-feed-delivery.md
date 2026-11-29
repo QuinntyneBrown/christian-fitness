@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted, 24 November 2026.
+Accepted, 24 November 2026. Superseded in part by ADR 0126: `public-reads` also covers topic pages
+and search, counting a search with a session too, and topic feeds replace the five section feeds.
 
 ## Context
 

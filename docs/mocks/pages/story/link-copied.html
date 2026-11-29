@@ -8,6 +8,7 @@
 <meta name="mock:screen" content="story">
 <meta name="mock:state" content="link-copied">
 <meta name="mock:source" content="Magic Patterns · prototype Christian Fitness · frame Story (hGiAndA4Pcm2AdLB2FBgU2)">
+<meta name="mock:requirements" content="L2-008, L2-061, L2-088, L2-090">
 <meta name="description" content="Copy link pressed: the button reads &quot;Link copied&quot; for a moment and a status message says so.">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/ui.css">
@@ -16,20 +17,38 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="site">
-  <header class="masthead">
+  <header class="masthead masthead--topics">
     <div class="masthead__bar">
-      <a class="lockup" href="../../pages/landing/default.html"><svg class="seal seal--lockup" viewBox="0 0 200 200" aria-hidden="true"><circle class="seal__ring" cx="100" cy="100" r="96" stroke-width="7"/><rect class="seal__cross" x="88" y="38" width="24" height="128" rx="2"/><rect class="seal__cross" x="56" y="70" width="88" height="22" rx="2"/></svg><span class="lockup__name">Christian Fitness</span></a>
+      <button class="icon-button masthead__menu" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" data-mock-href="../../dialogs/topic-menu/topic-open.html"><svg class="icon icon--md" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      <a class="lockup lockup--fit" href="../../pages/landing/default.html"><svg class="seal seal--lockup" viewBox="0 0 200 200" aria-hidden="true"><circle class="seal__ring" cx="100" cy="100" r="96" stroke-width="7"/><rect class="seal__cross" x="88" y="38" width="24" height="128" rx="2"/><rect class="seal__cross" x="56" y="70" width="88" height="22" rx="2"/></svg><span class="lockup__name">Christian Fitness</span></a>
       <div class="site-header__actions">
         <a class="btn btn--ghost site-header__signin" href="../../pages/sign-in/default.html">Sign in</a>
         <a class="btn btn--primary" href="../../pages/join/default.html">Join free</a>
       </div>
     </div>
+    <div class="masthead__topics">
+      <nav class="section-nav masthead__popular" aria-label="Popular topics"><a class="section-nav__link" href="../../pages/topic-landing/subtopic.html">Running</a><a class="section-nav__link" href="../../pages/topic-landing/subtopic.html">Strength</a><a class="section-nav__link" href="../../pages/topic-landing/subtopic.html">Workouts</a><a class="section-nav__link" href="../../pages/topic-landing/subtopic.html">Meal Prep</a><a class="section-nav__link" href="../../pages/topic-landing/subtopic.html">Fasting</a><a class="section-nav__link" href="../../pages/topic-landing/subtopic.html">Mental Health</a><a class="section-nav__link" href="../../pages/topic-landing/subtopic.html" aria-current="page">Church Sports</a><a class="section-nav__link" href="../../pages/topic-landing/subtopic.html">Events</a></nav>
+      <button class="masthead__search" type="button" aria-label="Search" aria-expanded="false" data-mock-href="../../pages/landing/search.html"><svg class="icon icon--md" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </div>
+    
   </header>
+  <div class="site__body">
+    <div class="site__rail">
+      <nav class="topic-menu" aria-label="All topics">
+        <a class="topic-menu__link" href="../../pages/landing/default.html">Latest stories</a>
+        <p class="topic-menu__heading" id="rail-topics-heading">Topics</p>
+        <ul class="topic-menu__list" aria-labelledby="rail-topics-heading"><li><div class="topic-menu__row"><a class="topic-menu__link" href="../../pages/topic-landing/default.html">Training</a><button class="topic-menu__toggle" type="button" aria-expanded="false" aria-controls="rail-training-topics" aria-label="Training sub-topics" data-mock-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="topic-menu__sub" id="rail-training-topics" hidden><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Running</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Strength</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Workouts</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Recovery</a></li></ul></li><li><div class="topic-menu__row"><a class="topic-menu__link" href="../../pages/topic-landing/default.html">Nutrition</a><button class="topic-menu__toggle" type="button" aria-expanded="false" aria-controls="rail-nutrition-topics" aria-label="Nutrition sub-topics" data-mock-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="topic-menu__sub" id="rail-nutrition-topics" hidden><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Meal Prep</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Fasting</a></li></ul></li><li><div class="topic-menu__row"><a class="topic-menu__link" href="../../pages/topic-landing/default.html">Faith &amp; Body</a><button class="topic-menu__toggle" type="button" aria-expanded="false" aria-controls="rail-faith-body-topics" aria-label="Faith &amp; Body sub-topics" data-mock-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="topic-menu__sub" id="rail-faith-body-topics" hidden><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Sabbath &amp; Rest</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Devotions</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Mental Health</a></li></ul></li><li><div class="topic-menu__row"><a class="topic-menu__link" href="../../pages/topic-landing/default.html">Life Stages</a><button class="topic-menu__toggle" type="button" aria-expanded="false" aria-controls="rail-life-stages-topics" aria-label="Life Stages sub-topics" data-mock-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="topic-menu__sub" id="rail-life-stages-topics" hidden><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Women</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Men</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Families &amp; Kids</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Seniors</a></li></ul></li><li><div class="topic-menu__row"><a class="topic-menu__link" href="../../pages/topic-landing/default.html">Community</a><button class="topic-menu__toggle" type="button" aria-expanded="true" aria-controls="rail-community-topics" aria-label="Community sub-topics" data-mock-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="topic-menu__sub" id="rail-community-topics"><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html" aria-current="page">Church Sports</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Events</a></li></ul></li><li><div class="topic-menu__row"><a class="topic-menu__link" href="../../pages/topic-landing/few-stories.html">Pros</a></div></li><li><div class="topic-menu__row"><a class="topic-menu__link" href="../../pages/topic-landing/default.html">Tech &amp; Gear</a><button class="topic-menu__toggle" type="button" aria-expanded="false" aria-controls="rail-tech-gear-topics" aria-label="Tech &amp; Gear sub-topics" data-mock-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><ul class="topic-menu__sub" id="rail-tech-gear-topics" hidden><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Fitness Apps</a></li><li><a class="topic-menu__sublink" href="../../pages/topic-landing/subtopic.html">Gear</a></li></ul></li></ul>
+        <ul class="topic-menu__more">
+          <li><a class="topic-menu__link topic-menu__link--quiet" href="../../pages/newsletter/default.html">The Abundant Weekly</a></li>
+          <li><a class="topic-menu__link topic-menu__link--quiet" href="../../pages/subscribe/default.html#rss"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg> Subscribe &amp; RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site__content">
   <main id="main">
     <article class="story">
       <header class="story__head">
-        <a class="back-link" href="../../pages/landing/default.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All stories</a>
-        <p class="story__section story__kicker">Community</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb__list"><li class="breadcrumb__item"><a class="breadcrumb__link" href="../../pages/landing/default.html">Home</a></li><li class="breadcrumb__item"><a class="breadcrumb__link" href="../../pages/topic-landing/default.html">Community</a></li><li class="breadcrumb__item"><a class="breadcrumb__link" href="../../pages/topic-landing/subtopic.html">Church Sports</a></li></ol></nav>
         <h1 class="story__title">A West End church turned its basement into a free gym. Two hundred neighbours now train there every week</h1>
         <p class="story__dek">Rowers, kettlebells and a Thursday prayer circle: how St. Anne’s made fitness the front door to its parish.</p>
         <div class="story__byline">
@@ -52,10 +71,10 @@
       <div class="story-more__inner">
         <h2 class="display river__title" id="more-title">Keep reading</h2>
         <ul class="story-more__list"><li><a class="story-card" href="../../pages/story/default.html">
-            <img class="story-card__image" src="../../assets/images/seniors-walk.jpg" alt="" width="1200" height="896">
-            <span class="story__section story-card__section">Community</span>
-            <span class="story-card__title">The Tuesday walking group that got 40 seniors off the couch and into the park</span>
-            <span class="story__meta">Priya Raman · Yesterday</span>
+            <img class="story-card__image" src="../../assets/images/hoops.jpg" alt="" width="1200" height="896">
+            <span class="story__section story-card__section">Church Sports</span>
+            <span class="story-card__title">Women’s Hoops & Devotion Night is adding a second court after a waitlist of 60</span>
+            <span class="story__meta">CF Team · Yesterday</span>
           </a></li><li><a class="story-card" href="../../pages/story/default.html">
             <img class="story-card__image" src="../../assets/images/run.jpg" alt="" width="1376" height="768">
             <span class="story__section story-card__section">Events</span>
@@ -79,6 +98,18 @@
       </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <p>© 2026 Christian Fitness · Toronto</p>
+    <p class="site-footer__links">
+      <a href="../../pages/newsletter/default.html">Newsletter</a>
+      <a href="../../pages/subscribe/default.html#rss"><svg class="icon icon--xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg> RSS</a>
+      <a href="../../pages/feedback/default.html">Send feedback</a>
+      <a href="../../pages/privacy/default.html">Privacy</a>
+      <a href="../../pages/terms/default.html">Terms</a>
+    </p>
+  </footer>
+    </div>
+  </div>
 </div>
 <nav class="mock-bar" aria-label="Mock navigation">
   <a class="mock-bar__home" href="../../index.html" aria-label="All mocks">⌂</a>
@@ -87,6 +118,7 @@
     <li><a href="default.html">default</a></li>
     <li><a href="link-copied.html" aria-current="page">link-copied</a></li>
     <li><a href="link-refused.html">link-refused</a></li>
+    <li><a href="member.html">member</a></li>
     <li><a href="plain.html">plain</a></li>
     <li><a href="vetting.html">vetting</a></li>
     <li><a href="loading.html">loading</a></li>

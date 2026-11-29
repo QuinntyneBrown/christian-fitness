@@ -26,13 +26,13 @@ it; a Moderator sees "Admins only" (`L2-019` AC5).
   `HttpAdminStoriesService`. It renders the `page-head` with "Stories", the subtitle and New story
   (to `/stories/new`), then:
   - one review card per story In review (mock block `review-card`: "Waiting for your review ·
-    Submitted <when>", the headline, byline and section, and Review to `/stories/{id}`; `L2-068`
+    Submitted <when>", the headline, byline and main topic, and Review to `/stories/{id}`; `L2-068`
     AC2), built from the library's `Card` and `Button`;
   - the library's `Tabs` as links All, Draft, In review, Scheduled and Published with each count
     (`tabs__count`), the current one with `aria-current="page"`, and the choice in the address as
     `?status=draft|review|scheduled|published` (`L2-068` AC3);
   - the library's `Table` (`table--wide`): the headline as a link to the editor with the byline
-    under it, section, a `Badge` with the status in words (`status--draft`, `status--review`,
+    under it, main topic, a `Badge` with the status in words (`status--draft`, `status--review`,
     `status--scheduled`, `status--published`), when, and Reads, which shows the count for a
     published story and "—" with "Not published" for assistive technology otherwise (`L2-068`
     AC1, AC4);
@@ -83,6 +83,13 @@ it; a Moderator sees "Admins only" (`L2-019` AC5).
   (`L2-068` AC7); Newsletter, Event series, Community Pick, Listings and Feedback are open to a
   Moderator too.
 
+### Topics
+
+The built list has a Section column. A "Topic" column replaces it, and the review card names the
+main topic in the section's place. Both show the catalogue name of the story's main topic, or
+nothing where it has none (`L2-087` AC5). `AdminStoryRowDto` and `AdminStoryReviewDto` carry
+`topic`, a slug, in place of `section`. This change is **designed, not yet built** ([ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md)).
+
 ## Requirements
 
 The feature realizes the following level-2 (L2) requirements. Each L2 requirement refines a
@@ -91,7 +98,7 @@ acceptance criteria; the text below condenses those criteria faithfully.
 
 | L2 ID    | Refines (L1) | Requirement |
 | -------- | ------------ | ----------- |
-| `L2-068` | `L1-022`     | A story shall be a Draft, In review, Scheduled or Published. Stories shall list every story, newest activity first, with title, author, section, status, when (edited, submitted, scheduled for or published) and, once published, how many times it was read; a story never published shall show no count. Each story in review shall be called out above the list with "Waiting for your review", when submitted, title, author and section, and Review, which opens it in the editor. The tabs All, Draft, In review, Scheduled and Published shall show only stories of that status, mark the current tab, show each count and carry the choice in the address. A row's title shall open the story in the editor; "New story" shall open an empty draft. The navigation's Stories shall carry the number of stories in review, in words for assistive technology ("1 story to review"). Loading shall show skeleton rows; no stories shall show an empty state with New story; a failure shall offer Try again. A Moderator opening Stories or any story by its address shall see "Admins only", and every stories endpoint shall refuse them with `forbidden_role`. More than 50 stories shall be paged 50 at a time. |
+| `L2-068` | `L1-022` | A story shall be a Draft, In review, Scheduled or Published. Stories shall list every story, newest activity first, with title, author, main topic, status, when (edited, submitted, scheduled for or published) and, once published, how many times it was read; a story never published shall show no count. Each story in review shall be called out above the list with "Waiting for your review", when submitted, title, author and main topic, and Review, which opens it in the editor. The tabs All, Draft, In review, Scheduled and Published shall show only stories of that status, mark the current tab, show each count and carry the choice in the address. A row's title shall open the story in the editor; "New story" shall open an empty draft. The navigation's Stories shall carry the number of stories in review, in words for assistive technology ("1 story to review"). Loading shall show skeleton rows; no stories shall show an empty state with New story; a failure shall offer Try again. A Moderator opening Stories or any story by its address shall see "Admins only", and every stories endpoint shall refuse them with `forbidden_role`. More than 50 stories shall be paged 50 at a time. |
 | `L2-019` | `L1-008`     | A Moderator opening an area by its address shall see the "Admins only" screen in place while the address is kept, and a read the API refuses with `forbidden_role` shall show the same screen (AC5). |
 
 ## Diagrams

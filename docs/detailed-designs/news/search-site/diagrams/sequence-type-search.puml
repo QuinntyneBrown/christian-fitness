@@ -1,0 +1,44 @@
+@startuml
+title UML sequence behaviour — Type and search
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Reader as reader
+box "Frontend — Member web app" #E0F2FE
+  participant "cf-search-panel" as panel
+  participant "StorySearchState" as state
+end box
+box "Backend — Christian Fitness API" #D1FADF
+  participant "PublicStoriesController" as controller
+end box
+box "Backend — Application and Domain" #ECFDF3
+  participant "SearchStoriesHandler" as handler
+end box
+box "Backend — Infrastructure" #FFF4E5
+  database "Database" as db
+end box
+reader -> panel : Type
+panel -> state : type(text)
+state -> state : Cancel the earlier wait and request
+state --> panel : Searching…
+state -> state : Wait 300 ms
+state -> controller : GET api/public/story-search?q=text
+controller -> controller : Count against public-reads (L2-090 AC12)
+controller -> handler : Send SearchStoriesQuery
+handler -> db : Six newest published matches
+db --> handler : Stories
+handler --> controller : StorySearchDto
+controller --> state : 200
+opt the text is still in the field (L2-090 AC7)
+  state -> state : Match topic names
+  state --> panel : Topics and stories, or no match
+  panel --> reader : The status line is announced
+end
+@enduml

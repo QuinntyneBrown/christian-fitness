@@ -24,7 +24,8 @@ class Story <<entity>> {
   +string Headline
   +string Summary
   +string Text
-  +StorySection? Section
+  +string? MainTopic
+  +string[] MoreTopics
   +Guid? BylineId
   +string? ImageKey
   +StoryPointer PointsTo
@@ -50,7 +51,7 @@ class GetPublishedStoryHandler {
 class PublishedStoryDto {
   +Guid Id
   +string Slug
-  +string? Section
+  +string? Topic
   +string Headline
   +string Summary
   +string? Author

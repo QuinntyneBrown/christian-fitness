@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — Load more topic stories
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Reader as reader
+box "Frontend — Member web app" #E0F2FE
+  participant "TopicPage" as page
+  participant "HttpStoriesService" as client
+end box
+box "Backend — Christian Fitness API" #D1FADF
+  participant "PublicTopicsController" as controller
+end box
+reader -> page : More stories
+page --> reader : Loading more stories…
+page -> client : topic(slug, stories shown in the river)
+client -> controller : GET with skip
+alt the next page arrives
+  controller --> client : Up to 12 and more
+  client --> page : Stories
+  page -> page : Append, never past 60 (L2-089 AC3)
+  page --> reader : More stories, the capped line or nothing
+else it fails without a 5xx
+  controller --> client : Refusal or no answer
+  client --> page : Error
+  page --> reader : Rows kept, with Try again
+end
+@enduml

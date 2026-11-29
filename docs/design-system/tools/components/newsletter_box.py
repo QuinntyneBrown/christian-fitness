@@ -13,8 +13,7 @@ def box(uid="nb", a=""):
 
 JOIN = (f'<div class="join-card"><p class="display join-card__title">Life to the full.</p>'
         '<p class="join-card__text">A Christian community for health in body and spirit. Find events, train with friends, and find health and fitness professionals in the GTA.</p>'
-        f'<a class="btn btn--inverse" href="#top">Join the community {icon("arrow-right")}</a>'
-        '<p class="join-card__proof">2,400+ members across the GTA</p></div>')
+        f'<a class="btn btn--inverse" href="#top">Join the community {icon("arrow-right")}</a></div>')
 
 BAND = ('<section class="story-subscribe" aria-label="Newsletter band, example"><div class="story-subscribe__inner"><div>'
         f'<p class="display story-subscribe__title">{N["name"]}</p>'
@@ -74,7 +73,7 @@ SPEC = {
     "overview": """<p>Four call-outs, one per place, each asking for one thing:</p>
 <ul>
 <li><b>Newsletter box</b> (<code>.newsletter-box</code>): in the front page's rail. A 2px ink frame, the newsletter's name, one line, an email field and "Subscribe free", and a quiet "Or follow by RSS". The field posts to Subscribe, where the address is confirmed.</li>
-<li><b>Join card</b> (<code>.join-card</code>): the first thing in the rail, on a bordeaux brand panel: \"Life to the full.\", what the community is, \"Join the community\" and social proof. It asks people to join, not to subscribe.</li>
+<li><b>Join card</b> (<code>.join-card</code>): the first thing in the rail, on a bordeaux brand panel: \"Life to the full.\", what the community is, \"Join the community\". It states no member count. It asks people to join, not to subscribe. On a topic page it reads \"Train with us\" and \"Join free\", for visitors only.</li>
 <li><b>Story subscribe band</b> (<code>.story-subscribe</code>): the last thing on a story page, on the dark chrome surface: the newsletter's name, one line and \"Subscribe free\" as a link to Subscribe. No field: a reader who has just finished a story decides on the next page.</li>
 <li><b>Subscribe</b> (<code>.subscribe</code>): the Subscribe page's main column: title, lead, the form, and the panels that replace the form when it is done.</li>
 </ul>
@@ -190,7 +189,7 @@ SPEC = {
 </section>''',
         "classes": [
             ("<code>.newsletter-box</code> <code>__title</code> <code>__text</code> <code>__form</code> <code>__rss</code>", "The rail's framed sign-up."),
-            ("<code>.join-card</code> <code>__title</code> <code>__text</code> <code>__proof</code>", "Brand panel asking people to join."),
+            ("<code>.join-card</code> <code>__title</code> <code>__text</code>", "Brand panel asking people to join."),
             ("<code>.story-subscribe</code> <code>__inner</code> <code>__title</code> <code>__text</code>", "Chrome band after a story."),
             ("<code>.subscribe</code> <code>__main</code> <code>__lead</code> <code>__state</code> <code>__form</code> <code>__row</code> <code>__alert</code>", "Subscribe page and form."),
             ("<code>__note</code>", "The reassurance line."),

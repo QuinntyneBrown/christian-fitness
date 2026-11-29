@@ -57,4 +57,12 @@ CreateAccountHandler ..> AccountCreationLimiter
 CreateAccountHandler ..> IClientAddress
 RequestPasswordResetHandler ..> PasswordResetRequestLimiter
 RequestPasswordResetHandler ..> IClientAddress
+class PublicReads {
+  +Policy = "public-reads"
+  +PermitLimit = 120
+  +Window = 1 minute
+  +SegmentsPerWindow = 6
+}
+class CountsSignedInCallers <<endpoint metadata>>
+PublicReads ..> CountsSignedInCallers : reads from the endpoint
 @enduml

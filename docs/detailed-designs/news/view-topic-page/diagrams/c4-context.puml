@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — View a topic page
+
+Person(reader, "Visitor or member", "Follows a topic")
+System(cf, "Christian Fitness", "Community news by topic")
+
+Rel(reader, cf, "Reads one topic's stories")
+@enduml

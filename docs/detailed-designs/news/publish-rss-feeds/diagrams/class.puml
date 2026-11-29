@@ -13,16 +13,17 @@ title Class structure — Publish RSS feeds
 
 class StoryFeeds <<domain>> {
   +{static} All: FeedDefinition
-  +{static} Sections: FeedDefinition[5]
+  +{static} Topics: FeedDefinition[24]
+  +{static} Listed: FeedDefinition[8]
   +{static} BySlug(slug): FeedDefinition?
 }
 class FeedDefinition <<value>> {
   +string Name
   +string Path
-  +StorySection? Section
+  +string? Topic
 }
 class GetStoryFeedQuery {
-  +string? SectionSlug
+  +string? TopicSlug
   +string? IfNoneMatch
   +DateTimeOffset? IfModifiedSince
 }
@@ -41,7 +42,7 @@ class FeedItem {
   +string Title
   +string Link
   +string? Summary
-  +string Section
+  +string Topic
   +string Byline
   +DateTimeOffset PublishedAt
 }
@@ -58,7 +59,8 @@ class FeedSummaryDto {
 class Story <<entity>> {
   +Guid Id
   +StoryStatus Status
-  +StorySection Section
+  +string? MainTopic
+  +string[] MoreTopics
   +DateTimeOffset? PublishedAt
   +DateTimeOffset EditedAt
 }

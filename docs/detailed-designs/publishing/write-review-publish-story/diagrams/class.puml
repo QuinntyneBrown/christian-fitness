@@ -33,7 +33,8 @@ class Story <<entity>> {
   +string Headline
   +string? Summary
   +string Text
-  +StorySection? Section
+  +string? MainTopic
+  +string[] MoreTopics
   +Guid? BylineId
   +string? ImageKey
   +StoryStatus Status
@@ -72,7 +73,8 @@ class StoryFields {
   +string Headline
   +string? Summary
   +string Text
-  +string? Section
+  +string? Topic
+  +string[] MoreTopics
   +Guid? BylineId
   +string? Slug
   +string? ImageKey
@@ -95,7 +97,7 @@ interface IAuditableCommand {
 }
 class PublishStoryValidator {
   headline_required, text_required
-  section_required, byline_required
+  topic_required, byline_required
   publish_at_in_past, slug_invalid, slug_taken
 }
 Story --> StoryStatus

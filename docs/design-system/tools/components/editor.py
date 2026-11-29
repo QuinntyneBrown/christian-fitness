@@ -56,7 +56,7 @@ def side(uid, ro=False):
             f'<select class="select" id="{uid}-pl"{d}><option>Lead story</option><option selected>Top headlines</option><option>The latest</option></select></div></div>'
             f'<label class="check check--ui panel__group panel__group--ruled"><input class="check__box" type="checkbox" checked{d}>'
             '<span><span class="panel__strong">Include in the Weekly</span><span class="panel__sub">Issue #49, Sat Apr 18</span></span></label>'
-            '<p class="panel__note">Goes to the All stories and Nutrition RSS feeds when published.</p></section></aside>')
+            '<p class="panel__note">Goes to the All stories, Nutrition and Fasting RSS feeds when published.</p></section></aside>')
 
 
 def editor(uid, status="In review", *, note=True, lead="image", alert="", invalid=False, busy=False, saved="Saved 2 min ago",

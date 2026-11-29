@@ -1,4 +1,4 @@
-from cf_data import MOST_READ, ST, STORIES, STORY_BODY
+from cf_data import MOST_READ, ST, STORIES, STORY_BODY, topic_of
 from dslib import ex, icon, image, kbd, matrix, mock, themes
 
 
@@ -7,14 +7,14 @@ def a(text):
 
 
 def headline(st, tag="h3"):
-    return (f'<li class="headline"><div class="headline__body"><p class="story__section">{st["section"]}</p>'
+    return (f'<li class="headline"><div class="headline__body"><p class="story__section">{topic_of(st)}</p>'
             f'<{tag} class="headline__title">{a(st["title"])}</{tag}>'
             f'<p class="story__meta">{st["author"]} · {st["ago"]}</p></div>{image(st["image"], "headline__image")}</li>')
 
 
 def lead(st=STORIES[0], tag="h2"):
     return (f'<article class="story-lead">{image(st["image"], "story-lead__image")}'
-            f'<p class="story__section story-lead__section">{st["section"]}</p>'
+            f'<p class="story__section story-lead__section">{topic_of(st)}</p>'
             f'<{tag} class="story-lead__title">{a(st["title"])}</{tag}>'
             f'<p class="story-lead__dek">{st["dek"]}</p>'
             f'<p class="story__meta story-lead__meta"><strong>{st["author"]}</strong> · {st["ago"]}</p></article>')
@@ -27,7 +27,7 @@ def headlines(items, plain=False, tag="h3"):
 def row(st):
     dek = f'<p class="story-row__dek">{st["dek"]}</p>' if st.get("dek") else ""
     return (f'<li class="story-row"><div class="story-row__body">'
-            f'<p class="story__section">{st["section"]} <span class="story__ago">· {st["ago"]}</span></p>'
+            f'<p class="story__section">{topic_of(st)} <span class="story__ago">· {st["ago"]}</span></p>'
             f'<h3 class="story-row__title">{a(st["title"])}</h3>{dek}<p class="story__meta">{st["author"]}</p></div>'
             f'{image(st["image"], "story-row__image")}</li>')
 
@@ -42,7 +42,7 @@ RAIL = f'<aside class="rail" aria-label="Most read, example"><section><p class="
 
 TOP = f'<section class="top-stories" aria-label="Top stories, example">{lead()}{headlines(STORIES[1:5])}</section>'
 NEWS = f'<div class="news">{river(STORIES[5:7])}{RAIL}</div>'
-NEWS_FLUSH = f'<div class="news news--flush">{river([x for x in STORIES if x["section"] == "Events"][:2], "Events")}{RAIL}</div>'
+NEWS_FLUSH = f'<div class="news news--flush">{river([x for x in STORIES if topic_of(x) == "Events"][:2], "Events")}{RAIL}</div>'
 
 
 def nxt(label="In the directory", title="Find church sports ministries near you", a_=""):
@@ -52,7 +52,7 @@ def nxt(label="In the directory", title="Find church sports ministries near you"
 
 def card(st):
     return (f'<a class="story-card" href="#top">{image(st["image"], "story-card__image")}'
-            f'<span class="story__section story-card__section">{st["section"]}</span>'
+            f'<span class="story__section story-card__section">{topic_of(st)}</span>'
             f'<span class="story-card__title">{st["title"]}</span>'
             f'<span class="story__meta">{st["author"]} · {st["ago"]}</span></a>')
 
@@ -76,8 +76,12 @@ def paras(body):
     return "".join(f'<blockquote class="story__quote"><p>{p[2:]}</p></blockquote>' if p.startswith("> ") else f"<p>{p}</p>" for p in body)
 
 
-ARTICLE = (f'<article class="story"><header class="story__head"><a class="back-link" href="#top">{icon("arrow-left")} All stories</a>'
-           f'<p class="story__section story__kicker">{BG["section"]}</p><h2 class="story__title">{BG["title"]}</h2>'
+CRUMBS = ('<nav class="breadcrumb" aria-label="Breadcrumb, story example"><ol class="breadcrumb__list">'
+          + "".join(f'<li class="breadcrumb__item"><a class="breadcrumb__link" href="#top">{t}</a></li>' for t in ["Home", "Community", "Church Sports"])
+          + '</ol></nav>')
+
+ARTICLE = (f'<article class="story"><header class="story__head">{CRUMBS}'
+           f'<h2 class="story__title">{BG["title"]}</h2>'
            f'<p class="story__dek">{BG["dek"]}</p>{byline()}</header>'
            f'<figure class="story__figure">{image(BG["image"], "story__image")}</figure>'
            f'<div class="story__body">{paras(STORY_BODY["basement-gym"][:3])}{nxt()}'
@@ -109,22 +113,22 @@ SPEC = {
     "meta": ["Status: new", "Headline links, not whole-card links (except cards)", "Public site"],
     "overview": """<p>One family of blocks shows stories at different weights. Pick the form by how much attention the story should get and how much room there is:</p>
 <ul>
-<li><b>Story lead</b> (<code>.story-lead</code>): the single most important story, on the front page's Latest view only, with a 16:9 photo, its section, a large headline, the dek and the byline.</li>
+<li><b>Story lead</b> (<code>.story-lead</code>): the single most important story, on the front page's Latest view only, with a 16:9 photo, its topic, a large headline, the dek and the byline.</li>
 <li><b>Headline list</b> (<code>.headline-list</code>, <code>.headline</code>): the next four stories beside the lead under a 2px ink rule; small thumbnails. <code>--plain</code> drops the rule where a <a href="section-heading.html">rule title</a> already heads the list (the newsletter's "Worth your time").</li>
 <li><b>Top stories</b> (<code>.top-stories</code>): the lead and the headline list together, two columns from 1024px.</li>
-<li><b>River</b> (<code>.river</code>, <code>.story-row</code>): the newest stories in order, each a row with section and age, headline, dek and author, and a 4:3 photo on the right. Used for "The latest" and for a section's page.</li>
+<li><b>River</b> (<code>.river</code>, <code>.story-row</code>): the newest stories in order, each a row with topic and age, headline, dek and author, and a 4:3 photo on the right. Used for "The latest" and for a section's page.</li>
 <li><b>Ranked list</b> (<code>.ranked</code>): "Most read", numbered in italic display numerals, each title a link to its story. Rail only.</li>
 <li><b>News layout</b> (<code>.news</code>, <code>.rail</code>): the river and the rail (Join card, upcoming events, newsletter box, most read) side by side from 1024px. <code>--flush</code> drops the top border when there are no top stories above it (section pages, empty and error states).</li>
-<li><b>Story page</b> (<code>.story</code>): one story to read: head (back link, section, title, dek, byline with Copy link), figure, body with pull quotes.</li>
+<li><b>Story page</b> (<code>.story</code>): one story to read: head (back link, topic, title, dek, byline with Copy link), figure, body with pull quotes.</li>
 <li><b>Story next</b> (<code>.story-next</code>): the one next step a story points to: an event to register for or a listing to visit. Only when the story has one.</li>
-<li><b>Keep reading</b> (<code>.story-more</code>, <code>.story-card</code>): three cards after a story, same section first.</li>
+<li><b>Keep reading</b> (<code>.story-more</code>, <code>.story-card</code>): three cards after a story, same topic first.</li>
 </ul>
-<p>Headlines are links (<code>.story-link</code>) inside headings; the photo, section and meta around them are not. Only the story card and story next are whole-block links, because they hold no other content.</p>""",
+<p>Headlines are links (<code>.story-link</code>) inside headings; the photo, topic and meta around them are not. Only the story card and story next are whole-block links, because they hold no other content.</p>""",
     "anatomy": {
         "figure": f'<div class="w-80">{SMALL_ROW}</div>',
         "callouts": [(8, 18), (30, 34), (40, 62), (8, 85), (88, 30)],
         "parts": [
-            ("Section and age", "<code>.story__section</code> in 14px accent semibold; <code>.story__ago</code> in muted regular."),
+            ("Topic and age", "<code>.story__section</code> in 14px accent semibold; <code>.story__ago</code> in muted regular."),
             ("Headline", "A heading holding one <code>.story-link</code>; underlines on hover."),
             ("Dek", "<code>.story-row__dek</code>, muted, relaxed line height; hidden below 640px."),
             ("Meta", "<code>.story__meta</code>: author, and age where the section line does not carry it; <code>strong</code> bolds the author in the lead."),
@@ -133,12 +137,12 @@ SPEC = {
     },
     "variants": "<h3>Top stories: lead and headline list</h3>" + ex(TOP, "Landing, Latest: the lead (an <code>h1</code> on that page) and four headlines with thumbnails. Two columns from 1024px.", True, mod="block")
     + "<h3>News: river and rail</h3>" + ex(NEWS, "Landing: \"The latest\" as story rows beside the rail's Most read. The full rail also holds the Join card, events and the newsletter box.", True, mod="block")
-    + "<h3>News, flush</h3>" + ex(NEWS_FLUSH, "A section page (Events): no top stories, so <code>.news--flush</code> drops the top border; the river title is the page's <code>h1</code>.", mod="block")
+    + "<h3>News, flush</h3>" + ex(NEWS_FLUSH, "A topic page (Events): no top stories, so <code>.news--flush</code> drops the top border; the river title is the page's <code>h1</code>.", mod="block")
     + "<h3>Plain headline list</h3>" + ex(headlines([ST["meal-prep-ministry"], ST["sabbath-rest"]], plain=True), "Newsletter issue, \"Worth your time\": no 2px rule, because the section's rule title is right above.", True, mod="block")
     + "<h3>Ranked</h3>" + ex(RAIL, "Rail, Most read: numerals hidden from assistive technology; the <code>&lt;ol&gt;</code> carries the order.", True, mod="block")
     + "<h3>Story page</h3>" + ex(ARTICLE, "A story: head with byline and Copy link, figure, body with pull quote, story next and the correction line. (Its title is the page's <code>h1</code>.)", True, mod="block")
     + "<h3>Story next</h3>" + ex(nxt("From this story", "Register for the Easter Sunrise 5K") + nxt(), "\"From this story\" points to an event; \"In the directory\" to a listing.", True, mod="stack")
-    + "<h3>Keep reading</h3>" + ex(MORE, "After every story: three cards, same section first. One column, three from 768px.", True, mod="block"),
+    + "<h3>Keep reading</h3>" + ex(MORE, "After every story: three cards, same topic first. One column, three from 768px.", True, mod="block"),
     "sizes": SIZES,
     "states": {
         "intro": "<p>Story links underline on hover and show the shared focus ring. Only <code>.story-next</code> has a <code>data-state=\"hover\"</code> hook; headline links and story cards are hover-styled through <code>:hover</code> alone, so their hover cannot be shown statically here (see sources). Nothing disables: an unavailable story is the not-found page.</p>",
@@ -152,7 +156,7 @@ SPEC = {
         + "<h3>Loading</h3>" + ex(SKELETON, "Story rows as skeletons while the river loads; the lead and headlines have their own skeleton shapes.", True, mod="block")
         + "<h3>Empty</h3>" + ex('<div class="river"><p class="display river__title">Training</p><p class="river__empty">No stories in Training yet this week.</p></div>'
                                 '<aside class="rail" aria-label="Upcoming events, empty example"><p class="rail__empty">No events posted yet. Check back soon.</p></aside>',
-                                "A section with no stories, and the rail's empty events list.", True, mod="block")
+                                "A topic with no stories, and the rail's empty events list.", True, mod="block")
         + "<h3>Error</h3>" + ex(ERROR, "Stories failed to load: an inline error with a retry in place; the rail still works.", True, mod="block"),
         "themes": themes(f'<div class="news news--flush">{river([STORIES[5]])}{RAIL}</div>', "block"),
         "notes": """<ul>
@@ -170,7 +174,7 @@ SPEC = {
 <li>The story body is capped at <code>--layout-measure</code> (42rem), the head at 48rem and the figure at 64rem, all centred.</li>
 <li>Grid children set <code>min-width: 0</code>, so long headlines wrap (<code>text-wrap: pretty</code>) instead of widening the page.</li>
 </ul>""",
-    "theming": "<p>Stories sit on the site surface <code>--color-bg-surface</code>. Sections, ranked numerals, the story-next label and arrow read <code>--color-fg-accent</code>; deks, meta, ages and the correction line <code>--color-fg-muted</code>; headlines <code>--color-fg-default</code>. Rules are <code>--color-fg-default</code> at 2px (headline list, Keep reading) or <code>--color-border-default</code> hairlines between items. Story next fills <code>--color-accent-subtle</code>, hover <code>--color-accent-subtle-hover</code>; the pull quote's bar is <code>--color-accent</code>. Photos are unchanged in dark theme.</p>",
+    "theming": "<p>Stories sit on the site surface <code>--color-bg-surface</code>. Topic labels, ranked numerals, the story-next label and arrow read <code>--color-fg-accent</code>; deks, meta, ages and the correction line <code>--color-fg-muted</code>; headlines <code>--color-fg-default</code>. Rules are <code>--color-fg-default</code> at 2px (headline list, Keep reading) or <code>--color-border-default</code> hairlines between items. Story next fills <code>--color-accent-subtle</code>, hover <code>--color-accent-subtle-hover</code>; the pull quote's bar is <code>--color-accent</code>. Photos are unchanged in dark theme.</p>",
     "accessibility": {
         "pattern": "<p>Lists of stories are <code>&lt;ul&gt;</code> (<code>&lt;ol&gt;</code> for Most read); each headline is a real heading holding one link, so heading navigation lists the stories and the link name is the headline alone. The lead is an <code>&lt;article&gt;</code>; the story page is an <code>&lt;article&gt;</code> with a <code>&lt;header&gt;</code>. Pull quotes are <code>&lt;blockquote&gt;</code>. Story cards and story next are single links with no nested controls.</p>",
         "keys": [
@@ -181,7 +185,7 @@ SPEC = {
         "focus": "<p>The shared 2px <code>--color-focus-ring</code> at 2px offset. Square-cornered blocks (cards, story next) take a square ring.</p>",
         "labelling": "<p>Photos are decorative (<code>alt=\"\"</code>) because the headline says what the story is. Ranked numerals are <code>aria-hidden</code>; the ordered list announces position. The section landmarks are named: \"Top stories\", \"Stories\", \"Keep reading\". The page's <code>h1</code> is the lead headline on Latest, the section name on a section page, and the story's title on a story.</p>",
         "pairs": [
-            ("Section label", "--color-fg-accent", "--color-bg-surface", 4.5),
+            ("Topic label", "--color-fg-accent", "--color-bg-surface", 4.5),
             ("Meta, dek, age", "--color-fg-muted", "--color-bg-surface", 4.5),
             ("Headline", "--color-fg-default", "--color-bg-surface", 4.5),
             ("Story next label", "--color-fg-accent", "--color-accent-subtle", 4.5),
@@ -212,7 +216,7 @@ SPEC = {
          "A stack of next steps: the story points to one thing, or to none."),
     ],
     "tokens": [
-        ("Section, ranked numeral, story-next label", "--color-fg-accent", "color"),
+        ("Topic label, ranked numeral, story-next label", "--color-fg-accent", "color"),
         ("Dek, meta, age", "--color-fg-muted", "color"),
         ("Headline, ink rules", "--color-fg-default", "color"),
         ("Hairlines", "--color-border-default", "color"),
@@ -231,7 +235,7 @@ SPEC = {
         "snippet": '''<section class="top-stories" aria-label="Top stories">
   <article class="story-lead">
     <img class="story-lead__image" src="church-gym.jpg" alt="" width="1376" height="768">
-    <p class="story__section story-lead__section">Community</p>
+    <p class="story__section story-lead__section">Church Sports</p>
     <h1 class="story-lead__title"><a class="story-link" href="/stories/basement-gym">A West End church turned its basement…</a></h1>
     <p class="story-lead__dek">Rowers, kettlebells and a Thursday prayer circle…</p>
     <p class="story__meta story-lead__meta"><strong>Naomi Clarke</strong> · 2 hours ago</p>
@@ -275,8 +279,6 @@ SPEC = {
     "sources": {
         "mocks": [
             mock("pages/landing/default", "top stories, river, rail, ranked"),
-            mock("pages/landing/section", "news--flush, river title as h1"),
-            mock("pages/landing/section-empty", "river empty"),
             mock("pages/landing/loading", "skeletons"),
             mock("pages/landing/empty", "river and rail empty"),
             mock("pages/landing/error", "inline error in the river"),

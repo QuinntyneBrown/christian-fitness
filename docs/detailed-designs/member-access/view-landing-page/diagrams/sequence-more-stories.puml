@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — Visitor loads more stories
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Visitor as visitor
+box "Frontend — Member web app" #E0F2FE
+  participant "LandingPage" as page
+  participant "HttpStoriesService" as stories
+end box
+box "Backend — Christian Fitness API" #D1FADF
+  participant "PublicStoriesController" as controller
+end box
+visitor -> page : More stories
+page --> visitor : Loading more stories…
+page -> stories : frontPage(stories shown in the river)
+stories -> controller : GET /api/public/stories?skip=n
+alt the next page arrives
+  controller --> stories : Up to 12 and more
+  stories --> page : FrontPageDto
+  page -> page : Append, never past 60
+  page --> visitor : More stories, the capped line or nothing (L2-001 AC11)
+else it fails without a 5xx
+  controller --> stories : Refusal or no answer
+  stories --> page : error
+  page --> visitor : More stories didn't load. Try again; rows kept
+end
+@enduml

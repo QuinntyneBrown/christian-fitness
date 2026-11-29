@@ -45,7 +45,10 @@ The mocks now render with this system: `docs/mocks/assets/tokens.css` and `ui.cs
 | [Tab bar](components/tab-bar.html) | Navigation | Bottom navigation for the member app on phones. |
 | [Bell](components/bell.html) | Navigation | The member top bar's link to Notifications with the unread count. |
 | [Sidebar navigation](components/sidebar-navigation.html) | Navigation | The admin console sidebar with counts. |
-| [Masthead](components/masthead.html) | Navigation | The news front page's nameplate, date line and section navigation. |
+| [Masthead](components/masthead.html) | Navigation | The public nameplate, the popular-topics row and search. |
+| [Topic menu](components/topic-menu.html) | Navigation | The public left accordion: a rail on wide screens, a flyout below. |
+| [Search panel](components/search-panel.html) | Navigation | Site search under the masthead: topics and stories as you type. |
+| [Topic head](components/topic-head.html) | Navigation | A topic page's head, front-page topic rows and Keep exploring. |
 | [Side navigation](components/side-navigation.html) | Navigation | In-page section links for Preferences and the legal pages. |
 | [Steps](components/steps.html) | Navigation | What happens next, as a short numbered list after a form is sent. |
 | [Tabs](components/tabs.html) | Navigation | Underline tabs with counts for filtered views. |

@@ -1,4 +1,4 @@
-from dslib import ex, icon, kbd, matrix, mock, themes
+from dslib import cf_ui, ex, icon, kbd, matrix, mock, themes
 
 X = icon("x", "icon--lg")
 # .drawer and .scrim are position: fixed; the transformed frame contains them.
@@ -24,6 +24,13 @@ def drawer(uid, *, title="New event", busy=False, body=None, h="36rem", labelled
     return FRAME.format(h=h, inner=inner)
 
 
+FLYOUT = FRAME.format(h="32rem", inner=(
+    '<div class="scrim" aria-hidden="true"></div><div class="drawer drawer--start" role="dialog" aria-modal="true" aria-label="All topics, example">'
+    f'<div class="drawer__head drawer__head--brand">{cf_ui.lockup("#top")}<button class="icon-button" type="button" aria-label="Close menu">{X}</button></div>'
+    '<div class="drawer__body drawer__body--flush"><nav class="topic-menu" aria-label="All topics, flyout example">'
+    '<a class="topic-menu__link" href="#top" aria-current="page">Latest stories</a><a class="topic-menu__link" href="#top">Training</a>'
+    '<a class="topic-menu__link" href="#top">Nutrition</a></nav></div></div>'))
+
 SPEC = {
     "lead": "A drawer slides in from the right so staff can create or edit an event or listing without losing their place in the list.",
     "meta": ["Status: stable", "<code>role=\"dialog\"</code> + <code>aria-modal</code>", "Admin console"],
@@ -44,8 +51,9 @@ SPEC = {
         ],
     },
     "variants": ex(drawer("v1"), "New event.", True)
-    + ex(drawer("v2", title="Edit event"), "Edit event: same layout, filled values.", True),
-    "sizes": "<p>One size: up to <code>--layout-dialog-max</code> (512px) wide, full height; full width on phones.</p>",
+    + ex(drawer("v2", title="Edit event"), "Edit event: same layout, filled values.", True)
+    + "<h3>Start: the topic menu flyout</h3>" + ex(FLYOUT, "<code>.drawer--start</code> slides from the left, holding the brand, Close and the <a href=\"topic-menu.html\">topic menu</a>. Public site, below 1280px.", True),
+    "sizes": "<p>The editing drawer is up to <code>--layout-dialog-max</code> (512px) wide, full height; full width on phones. The start flyout is <code>--layout-nav-drawer-width</code> (300px), at most 85% of the screen.</p>",
     "states": {
         "intro": "<p>Open, busy, invalid and failed, like the dialog. Controls keep their own states.</p>",
         "matrix": matrix([("Default", ""), ("Hover", ' data-state="hover"'), ("Focus", ' data-state="focus"'), ("Active", ' data-state="active"')], [

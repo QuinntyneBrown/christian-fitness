@@ -18,7 +18,7 @@ end box
 box "Backend — Christian Fitness Infrastructure" #FFF4E5
   database "Christian Fitness database" as db
 end box
-actor -> limit : GET /feed or /{section}/feed, with If-None-Match / If-Modified-Since
+actor -> limit : GET /feed or /{topic}/feed, with If-None-Match / If-Modified-Since
 limit -> limit : Count request for client IP (L2-034 AC4)
 alt limit reached
   limit --> actor : 429 ProblemDetails too_many_requests; Retry-After (L2-034 AC5)
@@ -28,13 +28,13 @@ alt fresh cache entry
   cache --> actor : Cached feed or 304 if validators match
 else cache miss
 cache -> ctrl : Forward request
-ctrl -> h : Send GetStoryFeedQuery(section, validators)
-alt section unknown
+ctrl -> h : Send GetStoryFeedQuery(topic, validators)
+alt topic unknown
   h --> ctrl : RefusalException not_found
   ctrl --> actor : 404 ProblemDetails
 else known feed
   h -> db : 30 newest Published stories of the feed (L2-060 AC1, AC6)
-  db --> h : Id, slug, title, summary, section, byline, PublishedAt, EditedAt
+  db --> h : Id, slug, title, summary, main topic, byline, PublishedAt, EditedAt
   h -> h : ETag = hash of ids and EditedAt; Last-Modified = newest change
   alt validators match
     h --> ctrl : StoryFeed NotModified

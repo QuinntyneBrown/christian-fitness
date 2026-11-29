@@ -113,6 +113,14 @@ Read with ADR 0110, which settles what this design left open and what waits for 
 - **Design-system gaps.** The mocks' `issue-preview` block has no page in
   `docs/design-system/components/`; it is built with journey 29.
 
+### Topics
+
+Topics change two things here, both **designed, not yet built**. The feed list holds All stories
+and the seven main topics' feeds (`publish-rss-feeds`, `L2-060` AC4). Besides the landing page,
+two more places lead to Subscribe: "Subscribe & RSS" in the topic menu opens `/subscribe#rss`
+(`navigate-topics`), and a topic page's "Get the newsletter" opens `/subscribe`
+(`view-topic-page`). Subscribing itself does not change.
+
 ## Requirements
 
 The feature realizes the following level-2 (L2) requirements. Each L2 requirement refines a

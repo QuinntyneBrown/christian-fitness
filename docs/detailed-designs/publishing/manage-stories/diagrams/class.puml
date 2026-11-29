@@ -39,7 +39,7 @@ class AdminStoryRowDto {
   +Guid Id
   +string Headline
   +string? Byline
-  +string? Section
+  +string? Topic
   +string Status
   +DateTimeOffset When
   +int? Reads
@@ -48,7 +48,7 @@ class AdminStoryReviewDto {
   +Guid Id
   +string Headline
   +string? Byline
-  +string? Section
+  +string? Topic
   +DateTimeOffset SubmittedAt
 }
 class Story <<entity>> {

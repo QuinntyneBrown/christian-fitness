@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Navigate topics
+
+class TopicFrame {
+  +topic : string?
+  +member : boolean
+  +latestCurrent : boolean
+  ~openMenu()
+  ~toggleSearch()
+}
+class Masthead {
+  +topics : MastheadTopic[]
+  +member : boolean
+  +searchOpen : boolean
+  +menuRequested
+  +searchToggled
+  +navigate
+}
+class TopicMenu {
+  +topics : TopicBranch[]
+  +current : string
+  +open : string[]
+  +member : boolean
+  +branchToggled
+  +navigate
+}
+class TopicMenuDialog {
+  ~close()
+  ~follow(href)
+}
+interface TopicMenuState {
+  +open() : string[]
+  +toggle(slug)
+  +showPage(topicSlug)
+}
+class TopicMenuStore
+
+TopicFrame *-- Masthead
+TopicFrame *-- TopicMenu : rail
+TopicFrame ..> TopicMenuDialog : opens
+TopicMenuDialog *-- TopicMenu : flyout
+TopicFrame --> TopicMenuState
+TopicMenuDialog --> TopicMenuState
+TopicMenuStore ..|> TopicMenuState
+@enduml

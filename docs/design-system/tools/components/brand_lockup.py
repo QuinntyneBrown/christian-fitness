@@ -12,7 +12,7 @@ SPEC = {
 <ul>
 <li><b>Lockup</b>: top bar and site header, linking home.</li>
 <li><b>Light lockup</b> (<code>.lockup--light</code>): on bordeaux or dark chrome; the cross turns gold.</li>
-<li><b>Compact lockup</b> (<code>.lockup--compact</code>): the member top bar's. Below 28rem (448px) the seal stands alone in a 44 × 44px link and the wordmark stays in it as visually hidden text (ADR 0084).</li>
+<li><b>Compact lockup</b> (<code>.lockup--compact</code>): the member top bar's. Below 28rem (448px), and from 48rem to 62rem (768px to 991px), the seal stands alone in a 44 × 44px link and the wordmark stays in it as visually hidden text (ADR 0084).</li>
 <li><b>Seal sizes</b>: lockup (small), sign-in, verse band, hero.</li>
 </ul>""",
     "anatomy": {
@@ -60,7 +60,7 @@ SPEC = {
   <span class="lockup__name">Christian Fitness</span>
 </a>''',
              "classes": [("<code>.lockup</code> <code>.lockup--light</code>", "Lockup; light variant."),
-                         ("<code>.lockup--compact</code>", "Member top bar only: below 28rem the seal alone, with the wordmark visually hidden."), ("<code>.lockup__name</code>", "Wordmark."),
+                         ("<code>.lockup--compact</code>", "Member top bar only: below 28rem and from 48rem to 62rem the seal alone, with the wordmark visually hidden."), ("<code>.lockup__name</code>", "Wordmark."),
                          ("<code>.seal</code> <code>.seal--lockup|signin|verse|hero</code> <code>.seal--light</code>", "Seal and sizes.")]},
     "sources": {"mocks": [mock("pages/home/default", "lockup"), mock("pages/landing/default", "hero and verse seals"),
                           mock("pages/sign-in/default", "sign-in seal"), mock("pages/admin-dashboard/default", "light seal")],

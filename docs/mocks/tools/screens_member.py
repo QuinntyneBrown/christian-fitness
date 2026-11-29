@@ -3,10 +3,11 @@ Layout and copy follow the Magic Patterns prototype "Christian Fitness" frame fo
 from __future__ import annotations
 
 from cf_data import (EXTERNAL_EVENT, EXTERNAL_LONG, SEE_ORGANIZER, SOURCED_LONG, SOURCED_PRO, CONVERSATIONS, CV, EV, EVENT_CATEGORIES, EVENTS, INTERESTS, LS, ME, MEMBER_EVENTS, MICHAEL, MOST_READ,
-                     NEWSLETTER, SCHEDULE, SECTIONS, SERIES, SERVICE_CATEGORIES, SERVICES, SR, STORIES, SV)
+                     NEWSLETTER, SCHEDULE, SERIES, SERVICE_CATEGORIES, SERVICES, SR, STORIES, SV,
+                     PUBLIC_STORIES, TOPIC_LABEL, stories_for, topic_of)
 from cf_ui import (CUR, avatar, busy_label, document, empty_block, error_block, error_summary, field, form_alert,
                    google_button, google_g, href, icon, image, listing_mark, loading_region, lockup, member_shell, note,
-                   or_divider, screen, seal, service_avatar, banner, verified_badge)
+                   or_divider, public_shell, screen, seal, service_avatar, banner, topic_href, verified_badge)
 
 SRC = "Magic Patterns · prototype Christian Fitness · frame "
 
@@ -28,9 +29,6 @@ def svc_link(s: dict) -> str:
 # ===========================================================================
 # Landing: the news front page
 # ===========================================================================
-SECTION_STATE = {"Latest": "default", "Events": "section", "Training": "section-empty"}
-
-
 def story_link(st: dict) -> str:
     return href("story", {"sabbath-rest": "plain", "how-we-vet-every-listing": "vetting"}.get(st["id"], "default"))
 
@@ -43,7 +41,7 @@ def top_stories() -> str:
     lead, stack = STORIES[0], STORIES[1:5]
     heads = "".join(f"""<li class="headline">
             <div class="headline__body">
-              <p class="story__section">{st["section"]}</p>
+              <p class="story__section">{topic_of(st)}</p>
               <h2 class="headline__title"><a class="story-link" href="{story_link(st)}">{st["title"]}</a></h2>
               {story_meta(st)}
             </div>
@@ -52,7 +50,7 @@ def top_stories() -> str:
     return f"""<section class="top-stories" aria-label="Top stories">
         <article class="story-lead">
           {image(lead["image"], "story-lead__image")}
-          <p class="story__section story-lead__section">{lead["section"]}</p>
+          <p class="story__section story-lead__section">{topic_of(lead)}</p>
           <h1 class="story-lead__title"><a class="story-link" href="{story_link(lead)}">{lead["title"]}</a></h1>
           <p class="story-lead__dek">{lead["dek"]}</p>
           <p class="story__meta story-lead__meta"><strong>{lead["author"]}</strong> · {lead["ago"]}</p>
@@ -64,7 +62,7 @@ def top_stories() -> str:
 def river(stories, title: str, *, tag: str = "h2") -> str:
     rows = "".join(f"""<li class="story-row">
               <div class="story-row__body">
-                <p class="story__section">{st["section"]} <span class="story__ago">· {st["ago"]}</span></p>
+                <p class="story__section">{topic_of(st)} <span class="story__ago">· {st["ago"]}</span></p>
                 <h3 class="story-row__title"><a class="story-link" href="{story_link(st)}">{st["title"]}</a></h3>
                 {f'<p class="story-row__dek">{st["dek"]}</p>' if st.get("dek") else ""}
                 <p class="story__meta">{st["author"]}</p>
@@ -84,9 +82,32 @@ def rail_events(events=None) -> str:
     return f'<ul class="list-divided">{rows}</ul>'
 
 
-def landing(top: str, stories: str, *, section: str = "Latest", events: str | None = None, most_read: str = "shown") -> str:
-    tabs = "".join(f'<a class="section-nav__link" href="{SECTION_STATE.get(s_, "section")}.html"{CUR if s_ == section else ""}>{s_}</a>'
-                   for s_ in SECTIONS)
+# Topics that get a row of three stories near the foot of the front page.
+FRONT_TOPICS = ["training", "life-stages", "faith-body"]
+
+
+def topic_rows() -> str:
+    out = []
+    for hub in FRONT_TOPICS:
+        cards = "".join(f"""<li><a class="story-card" href="{story_link(x)}">
+              {image(x["image"], "story-card__image")}
+              <span class="story__section story-card__section">{topic_of(x)}</span>
+              <span class="story-card__title">{x["title"]}</span>
+              <span class="story__meta">{x["author"]} · {x["ago"]}</span>
+            </a></li>""" for x in stories_for(hub)[:3])
+        label = TOPIC_LABEL[hub]
+        out.append(f"""<section class="topic-row" aria-labelledby="row-{hub}">
+          <div class="topic-row__head">
+            <h2 class="display topic-row__title" id="row-{hub}"><a href="{topic_href(hub)}">{label}</a></h2>
+            <a class="topic-row__all" href="{topic_href(hub)}">See all<span class="visually-hidden"> {label}</span> {icon("arrow-right")}</a>
+          </div>
+          <ul class="topic-row__list">{cards}</ul>
+        </section>""")
+    return f'<div class="topic-rows">{"".join(out)}</div>'
+
+
+def landing(top: str, stories: str, *, events: str | None = None, most_read: str = "shown", search: str = "",
+            rows: bool = True) -> str:
     ranked = "".join(f'<li><span class="ranked__n" aria-hidden="true">{i}</span><p class="ranked__title"><a href="{href("story", "default")}">{t}</a></p></li>'
                      for i, t in enumerate(MOST_READ, 1))
     most_read_html = {
@@ -101,19 +122,7 @@ def landing(top: str, stories: str, *, section: str = "Latest", events: str | No
         </section>""",
         "hidden": "",
     }[most_read]
-    return f"""<div class="site">
-  <header class="masthead">
-    <div class="masthead__bar">
-      {lockup(href("landing"))}
-      <div class="site-header__actions">
-        <a class="btn btn--ghost site-header__signin" href="{href("sign-in")}">Sign in</a>
-        <a class="btn btn--primary" href="{href("join")}">Join free</a>
-      </div>
-    </div>
-    <nav class="section-nav" aria-label="Sections">{tabs}</nav>
-  </header>
-  <main id="main">
-    {top}
+    return public_shell(f"""    {top}
     <div class="news{'' if top.strip() else ' news--flush'}">
       <section class="river" aria-label="Stories">
           {stories}
@@ -123,7 +132,6 @@ def landing(top: str, stories: str, *, section: str = "Latest", events: str | No
           <p class="display join-card__title">Life to the full.</p>
           <p class="join-card__text">A Christian community for health in body and spirit. Find events, train with friends, and find health and fitness professionals in the GTA.</p>
           <a class="btn btn--inverse" href="{href("join")}">Join the community {icon("arrow-right")}</a>
-          <p class="join-card__proof">2,400+ members across the GTA</p>
         </div>
         <section aria-labelledby="rail-events">
           <h2 class="display rule-title" id="rail-events">Upcoming events</h2>
@@ -142,6 +150,7 @@ def landing(top: str, stories: str, *, section: str = "Latest", events: str | No
         {most_read_html}
       </aside>
     </div>
+    {topic_rows() if rows else ""}
     <section class="verse" aria-label="Scripture">
       <div class="verse__inner">
         {seal("verse", light=True, uid="landing-seal")}
@@ -151,21 +160,11 @@ def landing(top: str, stories: str, *, section: str = "Latest", events: str | No
         </blockquote>
       </div>
     </section>
-  </main>
-  <footer class="site-footer">
-    <p>© 2026 Christian Fitness · Toronto</p>
-    <p class="site-footer__links">
-      <a href="{href("newsletter")}">Newsletter</a>
-      <a href="{href("subscribe", "default", "rss")}">{icon("rss", "icon--xs")} RSS</a>
-      <a href="{href("feedback")}">Send feedback</a>
-      <a href="{href("privacy")}">Privacy</a>
-      <a href="{href("terms")}">Terms</a>
-    </p>
-  </footer>
-</div>"""
+""", search=search)
 
 
-s = screen("landing", "page", "Landing", route="/", source=SRC + "Landing (m6TmegBz1WUe34iTU1vouC)", group="Public")
+s = screen("landing", "page", "Landing", route="/", source=SRC + "Landing (m6TmegBz1WUe34iTU1vouC)", group="Public",
+           requirements=["L2-001", "L2-002", "L2-088", "L2-090"])
 
 
 @s("default", "The news front page, Latest: one lead story and four headlines, the latest stories, and a rail with Join, upcoming events, the newsletter and most read.")
@@ -173,18 +172,7 @@ def _():
     return landing(top_stories(), river(STORIES[5:], "The latest"))
 
 
-@s("section", "The Events section chosen: only that section's stories, newest first, under its name; the rail stays.")
-def _():
-    return landing("", river([x for x in STORIES if x["section"] == "Events"], "Events", tag="h1"), section="Events")
-
-
-@s("section-empty", "Derived: a section with no stories this week says so; the rail stays.")
-def _():
-    return landing("", '<h1 class="display river__title">Training</h1><p class="river__empty">No stories in Training yet this week.</p>',
-                   section="Training")
-
-
-@s("loading", "Landing while stories and events load: the masthead and Join card are static; stories, event rows and Most read show skeletons; Most read loads with the stories, from the same request.")
+@s("loading", "Landing while stories and events load: the masthead, topic menu and Join card are static; stories, event rows and Most read show skeletons; Most read loads with the stories, from the same request.")
 def _():
     lead = ('<div class="top-stories"><div class="story-lead skeleton-stack"><span class="skeleton skeleton--block skeleton--image-16x9"></span>'
             '<span class="skeleton skeleton--text-sm w-20"></span><span class="skeleton skeleton--title-lg"></span>'
@@ -199,13 +187,13 @@ def _():
           '<span class="skeleton skeleton--text w-55"></span><span class="skeleton skeleton--text-sm w-80"></span></div></li>')
     return landing('<h1 class="visually-hidden">Christian Fitness news</h1>' + loading_region("Loading top stories", lead),
                    loading_region("Loading stories", f'<h2 class="display river__title">The latest</h2><ul class="river__list">{rows * 3}</ul>'),
-                   events=loading_region("Loading upcoming events", f'<ul class="list-divided">{ev * 4}</ul>'), most_read="loading")
+                   events=loading_region("Loading upcoming events", f'<ul class="list-divided">{ev * 4}</ul>'), most_read="loading", rows=False)
 
 
 @s("empty", "Nothing published yet: no stories and no events. Each list says so and the page still invites joining and subscribing.")
 def _():
     return landing("", '<h1 class="display river__title">The latest</h1><p class="river__empty">No stories yet. Check back soon.</p>',
-                   events='<p class="rail__empty">No events posted yet. Check back soon.</p>')
+                   events='<p class="rail__empty">No events posted yet. Check back soon.</p>', rows=False)
 
 
 @s("error", "Stories failed to load: the story area offers a retry; upcoming events, the newsletter box and the rest of the page work.")
@@ -216,7 +204,7 @@ def _():
             <div class="inline-error__body"><p class="inline-error__title">Stories didn't load.</p><p>Check your connection, then try again.</p>
             <button type="button" data-mock-href="default.html">Try again</button></div>
           </div>"""
-    return landing("", err)
+    return landing("", err, rows=False)
 
 
 @s("events-error", "Upcoming events failed to load while stories worked: the rail's list offers a retry in place.")
@@ -241,32 +229,103 @@ def _():
         "Failed: the section is hidden and the stories, events and newsletter box work as usual; nothing is announced.", "top: 5rem; left: 1rem;")
 
 
+def feed_end(kind: str, capped: str = "") -> str:
+    """Under a paged list of stories: More stories, loading it, its failure, or the cap (L2-001 AC11, L2-089 AC3)."""
+    inner = {
+        "more": '<button class="btn btn--secondary" type="button" data-mock-href="more-stories-loading.html">More stories</button>',
+        "loading": ('<span class="spinner" role="status"><span class="spinner__ring" aria-hidden="true"></span>'
+                    '<span>Loading more stories…</span></span>'),
+        "failed": ('<div class="inline-error" role="alert">' + icon("alert-circle") +
+                   '<div class="inline-error__body"><p class="inline-error__title">More stories didn\'t load.</p>'
+                   '<p>The ones above are still here.</p><button class="inline-error__retry" type="button">Try again</button></div></div>'),
+        "capped": f"<p>{capped}</p>",
+    }[kind]
+    return f'<div class="feed-end">{inner}</div>'
+
+
 @s("more-stories", "The river shows its first 12 stories; \"More stories\" loads the next 12 (L2-037).")
 def _():
-    more = '<div class="feed-end"><button class="btn btn--secondary" type="button" data-mock-href="more-stories-loading.html">More stories</button></div>'
-    return landing(top_stories(), river(STORIES[5:], "The latest") + more) + note(
+    return landing(top_stories(), river(STORIES[5:], "The latest") + feed_end("more")) + note(
         "12 stories in the river, then More stories: 12 more each time.", "top: 5rem; left: 1rem;")
 
 
 @s("more-stories-loading", "More stories pressed: the next 12 are on their way, a spinner under the stories; the button is gone until they arrive.")
 def _():
-    more = ('<div class="feed-end"><span class="spinner" role="status"><span class="spinner__ring" aria-hidden="true"></span>'
-            '<span>Loading more stories…</span></span></div>')
-    return landing(top_stories(), river(STORIES[5:], "The latest") + more)
+    return landing(top_stories(), river(STORIES[5:], "The latest") + feed_end("loading"))
 
 
 @s("more-stories-failed", "The next 12 did not load: the stories stay, with Try again under them.")
 def _():
-    more = ('<div class="feed-end"><div class="inline-error" role="alert">' + icon("alert-circle") +
-            '<div class="inline-error__body"><p class="inline-error__title">More stories didn\'t load.</p>'
-            '<p>The ones above are still here.</p><button class="inline-error__retry" type="button">Try again</button></div></div></div>')
-    return landing(top_stories(), river(STORIES[5:], "The latest") + more)
+    return landing(top_stories(), river(STORIES[5:], "The latest") + feed_end("failed"))
 
 
-@s("river-capped", "60 stories shown: the river stops with a note and a way to the sections, since more would slow the page (L2-037).")
+@s("river-capped", "60 stories shown: the river stops with a note pointing to the topics, since more would slow the page (L2-037).")
 def _():
-    end = '<div class="feed-end"><p>That\'s the latest 60 stories. Choose a section above to see older ones.</p></div>'
-    return landing(top_stories(), river(STORIES[5:], "The latest") + end)
+    return landing(top_stories(), river(STORIES[5:], "The latest")
+                   + feed_end("capped", "That's the latest 60 stories. Choose a topic to see older ones."))
+
+
+def search_panel(term: str = "", *, state: str = "ready", close: str = "default.html") -> str:
+    """Site search under the masthead: topics and stories that match, or the latest stories."""
+    t = term.lower()
+    topics = [i for i, label in TOPIC_LABEL.items() if t and t in label.lower()][:4]
+    hits = ([x for x in PUBLIC_STORIES if t in f'{x["title"]} {x.get("dek", "")} {x["author"]}'.lower()][:6]
+            if t else PUBLIC_STORIES[:4])
+    chips = "".join(f'<li><a class="search-panel__topic" href="{topic_href(i)}">{TOPIC_LABEL[i]}</a></li>' for i in topics)
+    chips_html = f'<ul class="search-panel__topics" aria-label="Matching topics">{chips}</ul>' if chips else ""
+    rows = "".join(f'<li><a class="search-panel__result" href="{story_link(x)}"><span class="search-panel__kicker">{topic_of(x)}</span>'
+                   f'<span class="search-panel__title">{x["title"]}</span></a></li>' for x in hits)
+    status = ("Stories" if hits else f"No stories match “{term}”") if t else "Latest stories"
+    body = f'{chips_html}<p class="search-panel__status" role="status">{status}</p>' + (
+        f'<ul class="search-panel__results">{rows}</ul>' if rows else "")
+    if state == "loading":
+        body = ('<div class="search-panel__wait"><span class="spinner" role="status"><span class="spinner__ring" aria-hidden="true"></span>'
+                '<span>Searching…</span></span></div>')
+    if state == "failed":
+        body = ('<div class="search-panel__wait"><div class="inline-error" role="alert">' + icon("alert-circle") +
+                '<div class="inline-error__body"><p class="inline-error__title">Search didn\'t work.</p>'
+                '<p>Your words are still here. Check your connection, then try again.</p>'
+                '<button class="inline-error__retry" type="button" data-mock-href="search-results.html">Try again</button></div></div></div>')
+    value = f' value="{term}"' if term else ""
+    return f"""<div class="search-panel" id="site-search-panel" data-escape-href="{close}">
+      <div class="search-panel__inner" role="search" aria-label="Site">
+        <label class="visually-hidden" for="site-search">Search Christian Fitness</label>
+        <div class="search-panel__field">
+          {icon("search", "icon--md")}
+          <input class="search-panel__input" id="site-search" type="search" name="q" autocomplete="off" placeholder="Search stories and topics"{value} autofocus>
+        </div>
+        {body}
+      </div>
+    </div>"""
+
+
+def searching(term: str = "", *, state: str = "ready") -> str:
+    return landing(top_stories(), river(STORIES[5:], "The latest"), search=search_panel(term, state=state))
+
+
+@s("search", "Search opened from the button at the far right of the topic row: the field has focus and the four latest stories show under it. The button is now Close search; Escape closes too.")
+def _():
+    return searching()
+
+
+@s("search-results", "Typing \"run\": up to four matching topics as pills, then up to six matching stories, each with its topic.")
+def _():
+    return searching("run")
+
+
+@s("search-no-results", "Derived from the frame: nothing matches: the status line names the words typed; the field keeps them.")
+def _():
+    return searching("pickleball")
+
+
+@s("search-loading", "Derived: results are on their way: a spinner under the field, which stays editable.")
+def _():
+    return searching("run", state="loading")
+
+
+@s("search-failed", "Derived: the search request failed: the words stay, with Try again under the field.")
+def _():
+    return searching("run", state="failed")
 
 
 # ===========================================================================

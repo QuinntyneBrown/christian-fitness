@@ -38,7 +38,7 @@ alt no story, or status is not Published
   page --> actor : Not-found view, address kept
 else published
   h -> db : Pointed event or listing, if still published (L2-061 AC4)
-  h -> db : 3 other published stories, same section first, newest first (L2-061 AC6)
+  h -> db : 3 other published stories, same main topic first, newest first (L2-061 AC6)
   db --> h : Rows
   h --> ctrl : PublishedStoryDto (text as written)
   ctrl --> client : 200 JSON
@@ -48,7 +48,7 @@ else published
   end
   page -> page : Title and description from headline and summary (L2-061 AC11)
   page -> page : storyBlocks(text); storyReadingMinutes(text) at 220 a minute (L2-061 AC2)
-  page --> actor : Section, h1, summary, byline, age, reading time, image, text as text (L2-061 AC1, AC10)
+  page --> actor : Breadcrumb, h1, summary, byline, age, reading time, image, text as text (L2-061 AC1, AC10)
   page -> reads : count(id)
   reads -> reads : SHA-256 of id; storyReadLog over cf-story-reads (L2-061 AC12)
   opt not counted in the last 24 hours
