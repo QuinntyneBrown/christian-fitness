@@ -6,10 +6,12 @@ title Containers — Search the site
 Person(reader, "Visitor or member", "Searches")
 System_Boundary(cf, "Christian Fitness") {
   Container(spa, "Member web app", "Angular", "Search panel and topic matching")
-  Container(api, "Christian Fitness API", "ASP.NET Core", "Story search")
-  ContainerDb(db, "Database", "PostgreSQL", "Stories and bylines")
+  Container(api, "Christian Fitness API", "ASP.NET Core", "Site search")
+  ContainerDb(db, "Database", "PostgreSQL + pgvector", "Content and its embeddings")
 }
+System_Ext(aoai, "Azure OpenAI", "Embedding model")
 Rel(reader, spa, "Types", "Touch or keyboard")
-Rel(spa, api, "GET api/public/story-search", "JSON/HTTPS")
-Rel(api, db, "Queries", "EF Core")
+Rel(spa, api, "GET api/public/search", "JSON/HTTPS")
+Rel(api, aoai, "Embeds the text", "HTTPS")
+Rel(api, db, "Ranks by cosine distance", "EF Core / SQL")
 @enduml

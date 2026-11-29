@@ -14,17 +14,30 @@ actor Reader as reader
 box "Frontend — Member web app" #E0F2FE
   participant "TopicFrame" as frame
   participant "cf-search-panel" as panel
-  participant "StorySearchState" as state
+  participant "SiteSearchStore" as state
 end box
 box "Backend — Christian Fitness API" #D1FADF
-  participant "PublicStoriesController" as controller
+  participant "PublicSearchController" as controller
 end box
+box "Backend — Application and Domain" #ECFDF3
+  participant "SearchSiteHandler" as handler
+end box
+box "Backend — Infrastructure" #FFF4E5
+  participant "AzureOpenAiEmbeddings" as embed
+  database "PostgreSQL + pgvector" as db
+end box
+participant "Azure OpenAI" as aoai
+
 reader -> frame : Press Search
 frame -> panel : Show; the button reads Close search
 panel --> reader : Focus on the field (L2-090 AC1)
 panel -> state : type("")
-state -> controller : GET api/public/story-search
-controller --> state : The four newest stories
+state -> controller : GET api/public/search
+controller -> handler : Send SearchSiteQuery (blank)
+handler -> db : Four newest published stories
+db --> handler : Stories
+handler --> controller : SiteSearchDto, no embedding made
+controller --> state : 200
 state --> panel : Latest stories (L2-090 AC3)
 reader -> panel : Press Escape or Close search
 frame -> state : dispose

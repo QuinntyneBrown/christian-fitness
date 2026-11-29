@@ -13,32 +13,39 @@ skinparam package {
 actor Reader as reader
 box "Frontend — Member web app" #E0F2FE
   participant "cf-search-panel" as panel
-  participant "StorySearchState" as state
+  participant "SiteSearchStore" as state
 end box
 box "Backend — Christian Fitness API" #D1FADF
-  participant "PublicStoriesController" as controller
+  participant "PublicSearchController" as controller
 end box
 box "Backend — Application and Domain" #ECFDF3
-  participant "SearchStoriesHandler" as handler
+  participant "SearchSiteHandler" as handler
 end box
 box "Backend — Infrastructure" #FFF4E5
-  database "Database" as db
+  participant "AzureOpenAiEmbeddings" as embed
+  database "PostgreSQL + pgvector" as db
 end box
+participant "Azure OpenAI" as aoai
+
 reader -> panel : Type
 panel -> state : type(text)
 state -> state : Cancel the earlier wait and request
 state --> panel : Searching…
 state -> state : Wait 300 ms
-state -> controller : GET api/public/story-search?q=text
+state -> controller : GET api/public/search?q=text
 controller -> controller : Count against public-reads (L2-090 AC12)
-controller -> handler : Send SearchStoriesQuery
-handler -> db : Six newest published matches
-db --> handler : Stories
-handler --> controller : StorySearchDto
+controller -> handler : Send SearchSiteQuery
+handler -> embed : EmbedAsync(trimmed text)
+embed -> aoai : POST embeddings (L2-091 AC2)
+aoai --> embed : Embedding
+embed --> handler : Embedding
+handler -> db : Closest 6 stories, 4 events, 4 listings at or above the floor (L2-091 AC3)
+db --> handler : Visible items only (L2-090 AC10)
+handler --> controller : SiteSearchDto
 controller --> state : 200
 opt the text is still in the field (L2-090 AC7)
   state -> state : Match topic names
-  state --> panel : Topics and stories, or no match
+  state --> panel : Topics and results, or nothing matches
   panel --> reader : The status line is announced
 end
 @enduml

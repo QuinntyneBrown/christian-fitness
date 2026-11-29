@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Index content by meaning
+
+Person(staff, "Staff or listing owner", "Publishes and edits content")
+Person(ops, "Release", "Runs cf embed")
+System(cf, "Christian Fitness", "Stories, events and listings")
+System_Ext(aoai, "Azure OpenAI", "Embedding model")
+
+Rel(staff, cf, "Publishes and edits")
+Rel(ops, cf, "Backfills embeddings")
+Rel(cf, aoai, "Embeds published text", "HTTPS")
+@enduml

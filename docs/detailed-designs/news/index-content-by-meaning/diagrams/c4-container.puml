@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Index content by meaning
+
+Person(staff, "Staff or listing owner", "Publishes and edits")
+System_Boundary(cf, "Christian Fitness") {
+  Container(admin, "Admin web app", "Angular", "Story, event and listing editors")
+  Container(api, "Christian Fitness API", "ASP.NET Core", "Saves content; the clock embeds what is pending")
+  Container(cli, "cf CLI", ".NET", "cf embed at release")
+  ContainerDb(db, "Database", "PostgreSQL + pgvector", "Content and search_embeddings")
+}
+System_Ext(aoai, "Azure OpenAI", "Embedding model")
+Rel(staff, admin, "Publishes")
+Rel(admin, api, "Saves", "JSON/HTTPS")
+Rel(api, db, "Saves content; marks it pending", "EF Core")
+Rel(api, aoai, "Embeds pending items", "HTTPS")
+Rel(cli, db, "Reads pending, writes embeddings", "EF Core")
+Rel(cli, aoai, "Embeds", "HTTPS")
+@enduml
