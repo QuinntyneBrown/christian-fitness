@@ -8,9 +8,11 @@ import {
   NEXT_FOUR,
   riverPage,
 } from '../fixtures/front-page';
-import { STORY_NOW } from '../fixtures/stories';
+import { answerStories, CHURCH_GYM, STORY_NOW } from '../fixtures/stories';
 import { expect, test, type ApiHandlers, type ApiReply } from '../fixtures/test';
+import { WebHomePage } from '../page-objects/web/home.page';
 import { WebLandingPage } from '../page-objects/web/landing.page';
+import { WebStoryPage } from '../page-objects/web/story.page';
 import { WebTopicMenu } from '../page-objects/web/topic-menu';
 import { WebTopicMenuDialog } from '../page-objects/web/topic-menu-dialog';
 import { WebTopicPage } from '../page-objects/web/topic.page';
@@ -306,5 +308,121 @@ test.describe('Member app, a topic page', () => {
 
     await expect(topic.heading).toHaveText('Page not found');
     await expect(topic.popularTopics).toHaveCount(0);
+  });
+});
+
+// L2-088 AC1, AC2 and L2-061 AC13: a visitor reads a story under the topic navigation.
+test.describe('Member app, topic navigation on a story', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test(
+    'a visitor has the popular topics and the menu beside the story, none of them current',
+    { tag: '@critical' },
+    async ({ page, api }) => {
+      await asVisitor(page, api);
+      answerStories(api, [CHURCH_GYM]);
+      const story = new WebStoryPage(page);
+      const topic = new WebTopicPage(page);
+      const menu = new WebTopicMenu(page);
+
+      await story.open(CHURCH_GYM.slug);
+
+      await expect(story.headlines).toHaveText(CHURCH_GYM.headline);
+      await expect(story.mastheadSignIn).toBeVisible();
+      await expect(story.mastheadJoin).toBeVisible();
+      await expect(topic.popularTopics.getByRole('link')).toHaveCount(8);
+      await expect(menu.link('Latest stories')).toBeVisible();
+      await expect(menu.current).toHaveCount(0);
+      await expect(topic.currentPopular).toHaveCount(0);
+
+      await menu.link('Pros').click();
+
+      await expect(topic.headings).toHaveText(['Pros']);
+    },
+  );
+
+  test('below 1280 px a story opens the flyout, and Latest stories leads home', async ({
+    page,
+    api,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 700 });
+    await asVisitor(page, api);
+    answerStories(api, [CHURCH_GYM]);
+    const flyout = new WebTopicMenuDialog(page);
+    const story = new WebStoryPage(page);
+    await story.open(CHURCH_GYM.slug);
+    await flyout.open();
+    await expect(flyout.menu.link('Latest stories')).toBeVisible();
+
+    await flyout.menu.link('Latest stories').click();
+
+    await expect(page).toHaveURL(/\/$/);
+    await expect(flyout.dialog).toHaveCount(0);
+  });
+});
+
+// L2-088 AC7 and L2-008 AC6: a member has the topic navigation on stories and topic pages only.
+test.describe('Member app, topic navigation for a member', () => {
+  test.beforeEach(async ({ page, api }) => {
+    await page.clock.setFixedTime(STORY_NOW);
+    answerStoryImages(api);
+    answerStories(api, [CHURCH_GYM]);
+  });
+
+  test(
+    'a member keeps their header on a topic page and gets the topic row and rail, without joining links',
+    { tag: '@critical' },
+    async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      const topic = new WebTopicPage(page);
+      const menu = new WebTopicMenu(page);
+      const flyout = new WebTopicMenuDialog(page);
+
+      await topic.open('strength');
+
+      await expect(topic.headings).toHaveText(['Strength']);
+      await expect(topic.memberHeader).toBeVisible();
+      await expect(topic.memberFooter).toHaveCount(1);
+      await expect(topic.currentPopular).toHaveText('Strength');
+      await expect(menu.current).toHaveText('Strength');
+      await expect(menu.link('Latest stories')).toHaveCount(0);
+      await expect(topic.signIn).toHaveCount(0);
+      await expect(topic.joinFree).toHaveCount(0);
+      await expect(flyout.openMenu).toBeHidden();
+    },
+  );
+
+  test('on a phone a member opens the menu from the topic row and keeps the bottom bar', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 760 });
+    const story = new WebStoryPage(page);
+    const topic = new WebTopicPage(page);
+    const flyout = new WebTopicMenuDialog(page);
+    await story.open(CHURCH_GYM.slug);
+    await expect(story.memberHeader).toBeVisible();
+    await expect(topic.memberTabBar).toBeVisible();
+    await expect(story.mastheadSignIn).toHaveCount(0);
+
+    await flyout.open();
+
+    await expect(flyout.menu.link('Latest stories')).toHaveCount(0);
+    await flyout.menu.link('Community').click();
+    await expect(topic.headings).toHaveText(['Community']);
+    await expect(topic.memberHeader).toBeVisible();
+    await expect(flyout.dialog).toHaveCount(0);
+  });
+
+  test('Home has no topic navigation', async ({ page }) => {
+    const home = new WebHomePage(page);
+    const topic = new WebTopicPage(page);
+    const flyout = new WebTopicMenuDialog(page);
+
+    await page.goto('/home');
+
+    await expect(home.greeting).toBeVisible();
+    await expect(topic.popularTopics).toHaveCount(0);
+    await expect(flyout.openMenu).toHaveCount(0);
+    await expect(flyout.rail).toHaveCount(0);
   });
 });

@@ -20,7 +20,6 @@ import {
   Story,
   type StoryMoreCard,
   type StoryNextCard,
-  TopBar,
 } from '@cf/components';
 import {
   CopiedFlag,
@@ -34,10 +33,12 @@ import type { Subscription } from 'rxjs';
 import { HttpStoriesService } from '../../services/http-stories.service';
 import { LocalStoryReads } from '../../services/local-story-reads';
 import { NavigatorClipboard } from '../../services/navigator-clipboard';
+import { TopicFrame } from '../../topic-frame/topic-frame';
 
 /**
  * A published story at `/stories/:slug` (L2-061; ADR 0105; mock `story/`), for anyone. Routed
- * twice: for a visitor with the masthead (route data `masthead`), and inside the member shell
+ * twice, both under the topic navigation (L2-088): for a visitor with the masthead (route data
+ * `masthead`), and inside the member shell
  * under the member navigation (AC13). While it loads, skeletons stand in for the headline, image
  * and text; a slug that is no published story's shows the not-found view at its address; any other
  * failure shows "This story didn't load" with Try again and All stories (a 5xx is the
@@ -50,7 +51,7 @@ import { NavigatorClipboard } from '../../services/navigator-clipboard';
  */
 @Component({
   selector: 'cf-story-page',
-  imports: [Button, Container, EmptyState, ErrorPage, SkipLink, Story, TopBar],
+  imports: [Button, Container, EmptyState, ErrorPage, SkipLink, Story, TopicFrame],
   providers: [
     { provide: STORIES_SERVICE, useClass: HttpStoriesService },
     { provide: CLIPBOARD_SERVICE, useClass: NavigatorClipboard },
@@ -73,7 +74,7 @@ export default class StoryPage {
   private request: Subscription | null = null;
 
   /** True for a visitor: the masthead heads the page; a member has the shell's header. */
-  protected readonly masthead = inject(ActivatedRoute).snapshot.data['masthead'] === true;
+  protected readonly visitor = inject(ActivatedRoute).snapshot.data['masthead'] === true;
   protected readonly state = signal<'loading' | 'loaded' | 'not-found' | 'failed'>('loading');
   protected readonly story = signal<PublishedStoryDto | null>(null);
   private readonly now = signal(new Date());

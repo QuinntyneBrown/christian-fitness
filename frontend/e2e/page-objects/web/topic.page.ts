@@ -21,6 +21,7 @@ export class WebTopicPage extends ErrorScreen {
   /** The signed-in member's header, bottom bar and footer. */
   readonly memberHeader: Locator;
   readonly memberFooter: Locator;
+  readonly memberTabBar: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -37,6 +38,7 @@ export class WebTopicPage extends ErrorScreen {
     this.currentTab = this.tabNavs.locator('[aria-current="page"]');
     this.memberHeader = page.locator('.app-header');
     this.memberFooter = page.getByRole('contentinfo');
+    this.memberTabBar = page.locator('.tab-bar');
   }
 
   /** The tabs' navigation by its name, "<main topic> topics". */
