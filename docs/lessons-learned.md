@@ -3906,6 +3906,9 @@ Requirements `L2-081` to `L2-085`; ADR 0119 to 0124. 100% of the journey.
 - When content changes what the product does, search the legal text for claims about it.
 - After removing CSS for a budget, look at the screen at 320 px.
 - After breaking code to see a spec fail, rebuild before using `CF_SERVE_BUILT` again.
+- A static host's folder beats a client route of the same name: `/privacy` and `/terms` answered 403
+  in production because their dated copies live in folders so named. No spec saw it, since the
+  fixtures' server falls back to the app. After a release, request each public address directly.
 
 **How earlier lessons worked**
 
