@@ -38,6 +38,8 @@ requests promptly. No reply email is sent unless staff choose to reply.
 
 ## What goes stale
 
-Events leave the upcoming list when they start. An event that has started is named as left out
-(`start_in_past`) on every later release until its entry is deleted from the file. Prices, dates and
+Events leave the upcoming list when they start. An imported event is skipped silently by later
+releases. A shipped event that started before it was ever imported is named as left out
+(`start_in_past`) on each release, and on every new deployment, until its entry is deleted from the
+file. Prices, dates and
 professionals' details change: re-check sources before relying on them. Nothing refreshes by itself.
