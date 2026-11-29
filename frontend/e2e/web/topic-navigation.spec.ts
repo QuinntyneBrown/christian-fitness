@@ -426,3 +426,51 @@ test.describe('Member app, topic navigation for a member', () => {
     await expect(flyout.rail).toHaveCount(0);
   });
 });
+
+// L2-088 AC8: touch and keyboard, 44 px targets, and no sideways scrolling at 320 px.
+test.describe('Member app, topic navigation on a small touch screen', () => {
+  test.use({ viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true });
+
+  for (const [who, member] of [
+    ['a visitor', false],
+    ['a member', true],
+  ] as const) {
+    test(`${who} taps through the topics with nothing scrolling the page sideways`, async ({
+      page,
+      api,
+    }) => {
+      if (member) await page.clock.setFixedTime(STORY_NOW);
+      else await asVisitor(page, api);
+      const topic = new WebTopicPage(page);
+      const flyout = new WebTopicMenuDialog(page);
+
+      await topic.open('mental-health');
+
+      await expect(topic.headings).toHaveText(['Mental Health']);
+      expect(await topic.overflowsHorizontally()).toBe(false);
+      expect(await topic.scrollsSideways(topic.popularTopics)).toBe(true);
+      expect(await topic.scrollsSideways(topic.tabNavs)).toBe(true);
+      expect(await topic.smallTargets(topic.popularTopics.getByRole('link'))).toEqual([]);
+      expect(await topic.smallTargets(topic.head.getByRole('link'))).toEqual([]);
+      expect(await topic.smallTargets(flyout.openMenu)).toEqual([]);
+
+      await flyout.openMenu.tap();
+
+      await expect(flyout.closeMenu).toBeFocused();
+      await flyout.menu.toggle('Life Stages').tap();
+      await expect(flyout.menu.link('Seniors')).toBeVisible();
+      const targets = flyout.dialog.locator('a:visible, button:visible');
+      expect(await topic.smallTargets(targets)).toEqual([]);
+      expect(await topic.overflowsHorizontally()).toBe(false);
+
+      // By keyboard: Space opens a branch, Enter follows a link.
+      await flyout.menu.toggle('Nutrition').focus();
+      await page.keyboard.press('Space');
+      await flyout.menu.link('Fasting').focus();
+      await page.keyboard.press('Enter');
+
+      await expect(topic.headings).toHaveText(['Fasting']);
+      await expect(flyout.dialog).toHaveCount(0);
+    });
+  }
+});

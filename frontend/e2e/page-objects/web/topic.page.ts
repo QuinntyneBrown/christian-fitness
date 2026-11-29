@@ -50,6 +50,30 @@ export class WebTopicPage extends ErrorScreen {
     return this.tabNavs.getByRole('link', { name, exact: true });
   }
 
+  /** Whether the page is wider than the viewport. */
+  overflowsHorizontally(): Promise<boolean> {
+    return this.page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+  }
+
+  /** Whether a row holds more than it shows, so it scrolls inside itself. */
+  scrollsSideways(row: Locator): Promise<boolean> {
+    return row.evaluate((element) => element.scrollWidth > element.clientWidth);
+  }
+
+  /** The names of the targets under 44 × 44 px. */
+  smallTargets(targets: Locator): Promise<string[]> {
+    return targets.evaluateAll((elements) =>
+      elements
+        .filter((element) => {
+          const { width, height } = element.getBoundingClientRect();
+          return Math.round(width) < 44 || Math.round(height) < 44;
+        })
+        .map((element) => element.getAttribute('aria-label') ?? element.textContent!.trim()),
+    );
+  }
+
   async open(slug: string): Promise<void> {
     await this.page.goto(`/topics/${slug}`);
   }
