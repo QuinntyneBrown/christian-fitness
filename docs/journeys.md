@@ -9,7 +9,7 @@ Angular screen, and acceptance tests (ATDD). Each journey also carries its share
 cross-cutting requirements in `specs/L2.md` (security, performance, accessibility, telemetry,
 audit), so those are not listed on their own.
 
-**% complete:** 100% (36 of 36 journeys; 113 of 113 days)
+**% complete:** 100% (37 of 37 journeys; 121 of 121 days)
 
 | #   | Journey                                | App    | Description                                                                                                    | Effort (days) |
 | --- | -------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------- | ------------- |
@@ -49,6 +49,7 @@ audit), so those are not listed on their own.
 | 34  | ✅ Set privacy and suggestion preferences | Member | Choose who sees my profile, lists me and messages me, and what orders Home's suggestions.                      | 4             |
 | 35  | ✅ Download my data                    | Member | Request a .zip of my data and download it from a private link.                                                 | 3             |
 | 36  | ✅ Delete my account                   | Member | Delete my account, restore it within 30 days, and have it erased after.                                        | 4             |
+| 37  | ✅ Fill the site with sourced content   | Both   | Real, sourced events, stories, listings and professionals, brought in by `cf seed`; other organizers' events link to their sign-up. | 8             |
 
 ## Where each journey is specified
 
@@ -93,6 +94,7 @@ under `detailed-designs/` and the mocks under `mocks/` (pages, dialogs and notif
 | 34  | L2-065; L2-005 AC3–4; L2-006 AC4; L2-007 AC1; L2-056 AC7; ADR 0075, 0076 | preferences/set-privacy-and-suggestion-preferences                | preferences, profile, home                                              |
 | 35  | L2-066 AC1–3, AC10                                                       | preferences/download-and-delete-data                              | preferences, download, email-download-ready                             |
 | 36  | L2-066 AC4–9, AC11; ADR 0078                                             | preferences/download-and-delete-data                              | delete-account, email-deletion-requested, email-deletion-done, sign-in  |
+| 37  | L2-081 to L2-085                                                         | operations/import-shipped-content                                 | events, event-detail, services, directory-listing                       |
 
 ## Notes
 

@@ -79,3 +79,5 @@ The Member web app reads listings from the Christian Fitness API, which reads pu
 The page loads published listings and filters by category; selecting a row shows the detail beside the list at LG or wider, or navigates to the detail screen below LG.
 
 ![Sequence diagram: browse, filter and select a listing](diagrams/sequence-browse.png)
+
+**Professionals listed from public pages (journey 37; `L2-083`, ADR 0121).** They have no application or member account. The rows carry `sourceUrl`; the screen shows it, says their contact link is their own website and offers a correction or removal route. The "Also in the directory" match by owner requires an owner.

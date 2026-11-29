@@ -99,3 +99,5 @@ The page shows skeletons, then the profile; Hosting lists series before one-off 
 Message asks the API for the member who receives the listing's messages and opens that conversation in Messages; a refusal shows a generic message.
 
 ![Sequence diagram: message a listing](diagrams/sequence-message.png)
+
+**Imported listings (journey 37; `L2-081`, ADR 0122).** The profile carries `sourceUrl`, shown as a Source link. For these, Verified means only that public sources confirm the listing exists.

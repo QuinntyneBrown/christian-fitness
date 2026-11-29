@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Sequence — cf seed imports the shipped content
+
+participant "release job" as Job
+participant "cf seed" as Cli
+participant MockContentCleanup as Clean
+participant ContentImporter as Import
+database PostgreSQL as Db
+
+Job -> Cli : cf seed
+Cli -> Db : seeds (system account, CF Team byline, ...)
+Cli -> Clean : RunAsync
+Clean -> Db : once: remove unused, unchanged mock bylines + audit + record
+Cli -> Import : RunAsync(ContentSet.Shipped())
+Import -> Db : read recorded keys
+loop each piece whose key is not recorded
+  Import -> Import : staff validator, https source
+  alt valid
+    Import -> Db : piece + ImportedContent + audit (one save)
+  else invalid or event started
+    Import -> Import : report key and rule code
+  end
+end
+Import --> Cli : added, left out
+Cli --> Job : exit 0
+@enduml

@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Import shipped content
+
+class "cf seed" as Seed
+class MockContentCleanup {
+  +RunAsync(ct): int removed
+}
+class ContentImporter {
+  +RunAsync(content, ct): ContentImportReport
+}
+class ContentSet {
+  +Listings, Events, Professionals, Stories
+  +{static} Shipped(): ContentSet
+  +{static} IdOf(key): Guid
+}
+class ContentImportReport {
+  +Added: int
+  +Skipped: ContentSkip[]
+}
+class ContentSkip {
+  +Key: string
+  +Reason: string
+}
+class ImportedContent {
+  +Key: string
+  +ImportedAt: DateTimeOffset
+}
+class "staff editor validators" as Validators
+interface IAppDbContext
+
+Seed --> MockContentCleanup : 1
+Seed --> ContentImporter : 2
+Seed ..> ContentSet : Shipped()
+ContentImporter ..> ContentSet
+ContentImporter ..> Validators
+ContentImporter --> IAppDbContext
+ContentImporter ..> ContentImportReport
+ContentImportReport *-- ContentSkip
+MockContentCleanup --> IAppDbContext
+IAppDbContext o-- ImportedContent
+@enduml

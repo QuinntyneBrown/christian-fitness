@@ -45,7 +45,8 @@ A commit reaches `main`; `CI` runs; when it is green, `Deploy` (`.github/workflo
    both apps) and pushes them to the registry, tagged with the commit;
 2. adds the extensions the migrations create (`POSTGRES_EXTENSIONS`, today `PG_TRGM`) to the
    database server's `azure.extensions` allow-list, keeping any already there;
-3. starts the release job, which runs `cf migrate`, then `cf seed`, and waits for it;
+3. starts the release job, which runs `cf migrate`, then `cf seed`, and waits for it (`cf seed`
+   also imports the shipped content and sends no email; see the [content guide](../content/README.md));
 4. applies `tools/deploy/containerapp.yaml` as a new revision and waits for its probes;
 5. asks the new revision for the member app's page and for `/api/public/events/upcoming`.
 
