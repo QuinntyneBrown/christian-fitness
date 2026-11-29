@@ -92,6 +92,36 @@ public sealed class StoryShellTests(StoryShellTests.Factory factory) : IClassFix
     }
 
     [Fact]
+    public async Task Given_a_shell_that_carries_the_home_pages_share_tags_When_a_story_shell_is_served_Then_the_story_replaces_them_rather_than_joining_them()
+    {
+        factory.Shell.Html = Shell.Replace(
+            "</head>",
+            "<meta name=\"description\" content=\"Home description\">\n" +
+            "<meta property=\"og:title\" content=\"Home title\">\n" +
+            "<meta property=\"og:image\" content=\"https://www.christian.fitness/images/share.png\">\n" +
+            "<meta name=\"twitter:card\" content=\"summary_large_image\">\n" +
+            "<link rel=\"canonical\" href=\"https://www.christian.fitness/\"></head>",
+            StringComparison.Ordinal);
+        try
+        {
+            await factory.PutStoryAsync("Only one preview", StoryStatus.Published, slug: "only-one-preview");
+            using var client = factory.CreateClient();
+
+            var (_, body) = await OpenAsync(client, "only-one-preview");
+
+            Assert.DoesNotContain("Home", body, StringComparison.Ordinal);
+            Assert.DoesNotContain("share.png", body, StringComparison.Ordinal);
+            Assert.Single(System.Text.RegularExpressions.Regex.Matches(body, "og:title"));
+            Assert.Single(System.Text.RegularExpressions.Regex.Matches(body, "rel=\"canonical\""));
+            Assert.Single(System.Text.RegularExpressions.Regex.Matches(body, "name=\"twitter:card\""));
+        }
+        finally
+        {
+            factory.Shell.Html = Shell;
+        }
+    }
+
+    [Fact]
     public async Task Given_a_story_whose_words_hold_markup_and_no_summary_or_image_When_its_shell_is_served_Then_every_value_is_encoded_and_the_description_is_empty()
     {
         await factory.PutStoryAsync("Fasting & \"training\" <script>alert(1)</script>", StoryStatus.Published, slug: "fasting-and-training");

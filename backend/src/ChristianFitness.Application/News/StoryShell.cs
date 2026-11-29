@@ -1,4 +1,5 @@
 using System.Text.Encodings.Web;
+using System.Text.RegularExpressions;
 using ChristianFitness.Application.Abstractions;
 using ChristianFitness.Application.Email;
 using ChristianFitness.Domain.News;
@@ -39,7 +40,7 @@ public sealed record StoryShellAnswer(StoryShellOutcome Outcome, string? Html, U
 /// </summary>
 public sealed record GetStoryShellQuery(string Slug) : IRequest<StoryShellAnswer>;
 
-internal sealed class GetStoryShellHandler(IAppDbContext db, IStoryShell shell, MemberAppAddress app, TimeProvider time) : IRequestHandler<GetStoryShellQuery, StoryShellAnswer>
+internal sealed partial class GetStoryShellHandler(IAppDbContext db, IStoryShell shell, MemberAppAddress app, TimeProvider time) : IRequestHandler<GetStoryShellQuery, StoryShellAnswer>
 {
     private const string Title = "<title>Christian Fitness</title>";
 
@@ -87,10 +88,15 @@ internal sealed class GetStoryShellHandler(IAppDbContext db, IStoryShell shell, 
             $"<link rel=\"canonical\" href=\"{link}\" />",
         ];
         var tags = string.Concat(lines.OfType<string>().Select(line => line + "\n"));
+        html = HomeShareTags().Replace(html, string.Empty);
         var titled = html.Contains(Title, StringComparison.Ordinal)
             ? html.Replace(Title, $"<title>{headline}</title>", StringComparison.Ordinal)
             : html;
         var head = titled.IndexOf("</head>", StringComparison.OrdinalIgnoreCase);
         return head < 0 ? titled : titled.Insert(head, tags);
     }
+
+    /// <summary>The shell's own description, Open Graph, Twitter and canonical tags for the home page; a story replaces them.</summary>
+    [GeneratedRegex("""<(meta\s+(?:name|property)\s*=\s*["']?(?:description|og:[^"'\s>]*|twitter:[^"'\s>]*)["']?|link\s+rel\s*=\s*["']?canonical["']?)\s[^>]*>\s*""", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 1000)]
+    private static partial Regex HomeShareTags();
 }
