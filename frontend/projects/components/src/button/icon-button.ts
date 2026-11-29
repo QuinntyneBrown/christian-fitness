@@ -2,7 +2,7 @@ import { booleanAttribute, Component, input } from '@angular/core';
 import type { ButtonType } from './button';
 
 /** The design system's icon button sizes. */
-export type IconButtonSize = 'default' | 'sm';
+export type IconButtonSize = 'default' | 'sm' | 'comfortable';
 
 /**
  * The design system's `icon-button` block (docs/design-system/components/button.html, "Icons,
@@ -23,4 +23,8 @@ export class IconButton {
   readonly type = input<ButtonType>('button');
   readonly size = input<IconButtonSize>('default');
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** What the button opens, for `aria-haspopup`. */
+  readonly popup = input<'dialog'>();
+  /** Whether what it opens is showing; unset for a button that opens nothing. */
+  readonly expanded = input<boolean>();
 }

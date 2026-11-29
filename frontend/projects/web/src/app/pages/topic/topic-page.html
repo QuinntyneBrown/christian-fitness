@@ -1,0 +1,18 @@
+@if (visitor) {
+  <cf-skip-link />
+}
+<cf-topic-frame [topic]="view().topic.slug" [member]="!visitor">
+  <main id="main">
+    <cf-topic-head
+      [heading]="view().topic.name"
+      [tagline]="view().topic.description"
+      [parent]="view().parent"
+      [tabs]="view().tabs"
+      [tabsLabel]="view().tabsLabel"
+      (navigate)="go($event)"
+    />
+  </main>
+  @if (visitor) {
+    <cf-footer variant="news" />
+  }
+</cf-topic-frame>

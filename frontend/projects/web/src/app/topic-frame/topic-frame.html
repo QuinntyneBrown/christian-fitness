@@ -1,0 +1,20 @@
+<cf-masthead
+  [topics]="popular()"
+  [member]="member()"
+  [menuOpen]="menuOpen()"
+  (navigate)="go($event)"
+  (menuRequested)="openMenu()"
+/>
+<div [attr.class]="member() ? 'site__body site__body--app' : 'site__body'">
+  <div class="site__rail">
+    <cf-topic-menu
+      [topics]="branches"
+      [currentHref]="currentHref()"
+      [open]="menu.open()"
+      [member]="member()"
+      (branchToggled)="menu.toggle($event)"
+      (navigate)="go($event)"
+    />
+  </div>
+  <div class="site__content"><ng-content /></div>
+</div>

@@ -1,6 +1,6 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import {
   type EventSummaryDto,
   type LandingEventDto,
@@ -18,8 +18,6 @@ import {
   JoinCard,
   NewsletterBox,
   List,
-  Masthead,
-  type MastheadSection,
   type NewsStoryView,
   RankedList,
   type RankedStory,
@@ -33,8 +31,6 @@ import {
 } from '@cf/components';
 import {
   eventCardViewOf,
-  NEWS_SECTIONS,
-  newsSectionOf,
   RIVER_MAX,
   RIVER_PAGE,
   riverEndOf,
@@ -44,6 +40,7 @@ import {
 import type { Subscription } from 'rxjs';
 import { HttpPublicEventsService } from '../../services/http-public-events.service';
 import { HttpStoriesService } from '../../services/http-stories.service';
+import { TopicFrame } from '../../topic-frame/topic-frame';
 
 /** How many events the rail asks for (L2-001 AC5). */
 const TAKE = 4;
@@ -63,10 +60,9 @@ type Load = 'loading' | 'loaded' | 'failed';
 
 /**
  * The news front page at `/` (L2-001, L2-002; ADR 0107; mock `landing/`), for visitors: a
- * signed-in member never sees it (`redirectSignedInGuard`). The masthead lists the sections;
- * `?section=<slug>` chooses one, and an unknown one is Latest. Latest shows the lead, four
- * headlines and the river under "The latest"; a section shows only its river under its name. The
- * river grows 12 stories at a time up to 60 with More stories. The rail holds the join card, the
+ * signed-in member never sees it (`redirectSignedInGuard`). The masthead lists the popular
+ * topics (L2-088). It shows the lead, four headlines and the river under "The latest"; an old
+ * `?section=` address shows the same (L2-001 AC3). The river grows 12 stories at a time up to 60 with More stories. The rail holds the join card, the
  * next four events and "Most read". Stories, events and most read load and fail apart, and Try
  * again asks for the part that failed alone. `STORIES_SERVICE` and `PUBLIC_EVENTS_SERVICE` are
  * bound here, so their clients and requests live only while the page does. Every word a story
@@ -83,7 +79,6 @@ type Load = 'loading' | 'loaded' | 'failed';
     JoinCard,
     NewsletterBox,
     List,
-    Masthead,
     RankedList,
     River,
     Seal,
@@ -92,6 +87,7 @@ type Load = 'loading' | 'loaded' | 'failed';
     SkipLink,
     Spinner,
     StoryLead,
+    TopicFrame,
   ],
   providers: [
     { provide: PUBLIC_EVENTS_SERVICE, useClass: HttpPublicEventsService },
@@ -110,15 +106,6 @@ export default class LandingPage {
   private now = new Date();
 
   protected readonly skeletons = SKELETON_ROWS;
-  protected readonly section = signal(newsSectionOf(null));
-  protected readonly latest = computed(() => this.section().story === null);
-  protected readonly sections = computed<MastheadSection[]>(() =>
-    NEWS_SECTIONS.map((s) => ({
-      label: s.label,
-      href: s.href,
-      current: s.slug === this.section().slug,
-    })),
-  );
 
   protected readonly storiesState = signal<Load>('loading');
   protected readonly lead = signal<NewsStoryView | null>(null);
@@ -133,7 +120,7 @@ export default class LandingPage {
   protected readonly riverEnd = computed(() => riverEndOf(this.river().length, this.more()));
   /** The river's title is the page's `h1` unless the lead is. */
   protected readonly riverIsHeading = computed(
-    () => !this.latest() || (this.storiesState() !== 'loading' && this.lead() === null),
+    () => this.storiesState() !== 'loading' && this.lead() === null,
   );
 
   protected readonly eventsState = signal<Load>('loading');
@@ -142,17 +129,12 @@ export default class LandingPage {
   protected readonly mostRead = signal<RankedStory[]>([]);
 
   constructor() {
-    inject(ActivatedRoute)
-      .queryParamMap.pipe(takeUntilDestroyed())
-      .subscribe((params) => {
-        this.section.set(newsSectionOf(params.get('section')));
-        this.loadStories();
-      });
+    this.loadStories();
     this.loadEvents();
     this.loadMostRead();
   }
 
-  /** Follows a section or a story inside the app. */
+  /** Follows a topic or a story inside the app. */
   protected go(href: string): void {
     void this.router.navigateByUrl(href);
   }
@@ -165,13 +147,13 @@ export default class LandingPage {
     void this.router.navigateByUrl('/subscribe', { state: { email } });
   }
 
-  /** Asks for the section's front page again, from the top. */
+  /** Asks for the front page again, from the top. */
   protected loadStories(): void {
     this.storiesRequest?.unsubscribe();
     this.storiesState.set('loading');
     this.moreState.set('idle');
     this.storiesRequest = this.stories
-      .frontPage(this.section().story, 0)
+      .frontPage(null, 0)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (page) => {
@@ -193,7 +175,7 @@ export default class LandingPage {
     this.storiesRequest?.unsubscribe();
     this.moreState.set('loading');
     this.storiesRequest = this.stories
-      .frontPage(this.section().story, shown)
+      .frontPage(null, shown)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (page) => {

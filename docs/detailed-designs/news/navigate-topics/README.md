@@ -5,9 +5,11 @@
 The front page, topic pages and stories share one way around the community's news (`L1-024`). A
 header row offers the popular topics and search. A _topic menu_ reaches every topic. This feature
 is that navigation, for visitors and for signed-in members (mocks `docs/mocks/pages/landing/`,
-`pages/topic-landing/`, `pages/story/` and `dialogs/topic-menu/`). It is **designed, not yet
-built**: the built masthead lists the six sections. The topics themselves belong to
-`file-stories-by-topic`; the search the row opens belongs to `search-site`.
+`pages/topic-landing/`, `pages/story/` and `dialogs/topic-menu/`). It is **built**, with two
+parts waiting on other features. The search button comes with `search-site` (`L2-090`): until then
+the row has none, because a button that opens nothing would report a panel that is not there. A
+story opens no branch until stories are filed under topics (`file-stories-by-topic`, `L2-087`).
+A topic page so far shows its head only.
 [ADR 0126](../../../adr/0126-topics-replace-sections-and-site-search.md) records the decisions.
 
 - **masthead** — header of a public news page: the lockup, "Sign in", "Join free" and the topic row
@@ -45,12 +47,12 @@ No other member screen has it (`L2-008` AC6).
 
 ### Masthead and topic row
 
-- **`Masthead`** (`cf-masthead`, library) — replaces its `sections` input with `topics`: label,
+- **`Masthead`** (`cf-masthead`, library) — takes `topics` (it took `sections`): label,
   address and whether it is current. The row is a `nav` named "Popular topics" (it was
   "Sections"). A new `member` input draws the design system's `masthead--member` variant: the topic
   row alone, with no lockup, "Sign in" or "Join free". The "Open menu" button emits
-  `menuRequested`. The search button is named "Search" or "Close search", carries
-  `aria-expanded`, and emits `searchToggled`. The search button sits outside the scrolling row. A
+  `menuRequested`. The search button is designed, to come with `L2-090`: named "Search" or "Close
+  search", it carries `aria-expanded`, emits `searchToggled` and sits outside the scrolling row. A
   popular topic matching the page's topic has `aria-current="page"` and an underline, so colour is
   not the only mark. `MastheadSection` becomes `MastheadTopic`.
 - The masthead stays at the top while the page scrolls. The member topic row sticks under the app
@@ -61,7 +63,7 @@ No other member screen has it (`L2-008` AC6).
 
 ### Topic menu
 
-- **`TopicMenu`** (new, `components/src/topic-menu/`, `cf-topic-menu`, block `topic-menu`) — a
+- **`TopicMenu`** (`components/src/topic-menu/`, `cf-topic-menu`, block `topic-menu`) — a
   `nav` named "All topics". Inputs: the main topics with their sub-topics, the current address, the
   open branches and whether the reader is a member. It holds, in order: "Latest stories" (visitors
   only); the heading "Topics" over the seven main topics; "The Abundant Weekly", to `/newsletter`;
@@ -70,7 +72,8 @@ No other member screen has it (`L2-008` AC6).
   sub-topics; pressing it navigates nowhere and keeps focus. Pros has no button. Outputs:
   `branchToggled` and `navigate` (plain clicks only; a modified click is the browser's). Names are
   rendered as text.
-- **`TopicMenuState` / `TOPIC_MENU_STATE`** (new, contract and token in the domain library) — the
+- **`TopicMenuState` / `TOPIC_MENU_STATE`** (contract and token in the api library, as every
+  contract is; `TopicMenuStore` in the domain library implements it) — the
   open branches, `toggle(slug)` and `showPage(topicSlug)`. `showPage` opens the branch that is, or
   holds, the page's topic and leaves the others as the reader set them (`L2-088` AC6). A story
   passes its filed main topic. The state holds at most seven slugs in memory and is lost on reload.
@@ -92,7 +95,9 @@ No other member screen has it (`L2-008` AC6).
   topics", with the lockup, "Close menu" and `cf-topic-menu`. Focus starts on "Close menu" and
   returns to "Open menu". The scrim, Escape and "Close menu" close it. A chosen link closes the
   dialog by its ref and then navigates (`AGENTS.md`). The page that opened it closes it when
-  destroyed. The design system's `drawer` is a right-hand editing panel and is not used.
+  destroyed, and it closes when the window widens to 1280 px. The panel is the design system's
+  `drawer` from the left (`drawer--start`): `cf-drawer` with `side="start"`, `flush` and the
+  lockup in its head.
 
 ### Routes
 
@@ -103,13 +108,13 @@ No other member screen has it (`L2-008` AC6).
 
 Every link and button is a native element with a target of at least 44 × 44 px. The popular topics
 scroll inside their own row, and the page does not scroll sideways at 320 px (`L2-088` AC8). From
-768 px to 991 px the member header above the topic row keeps all its destinations in view
-(`member-home/navigate-member-app`).
+768 px to 991 px the member header above the topic row is designed to keep all its destinations
+in view; the built header does not yet (`member-home/navigate-member-app`).
 
-### Open questions
+### A window that widens with the flyout open
 
-- **A window that widens with the flyout open.** The requirement does not say whether the flyout
-  closes when the window reaches 1280 px: `<TO SUPPLY>`.
+The requirement does not say what happens. The flyout closes, because from 1280 px the rail shows
+the same menu and the Menu button that opened it is gone.
 
 ## Requirements
 

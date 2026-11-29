@@ -16,14 +16,12 @@ class TopicFrame {
   +member : boolean
   +latestCurrent : boolean
   ~openMenu()
-  ~toggleSearch()
 }
 class Masthead {
   +topics : MastheadTopic[]
   +member : boolean
-  +searchOpen : boolean
+  +menuOpen : boolean
   +menuRequested
-  +searchToggled
   +navigate
 }
 class TopicMenu {
@@ -34,9 +32,12 @@ class TopicMenu {
   +branchToggled
   +navigate
 }
+class Drawer {
+  +side : start | end
+  +flush : boolean
+}
 class TopicMenuDialog {
-  ~close()
-  ~follow(href)
+  +result : string?
 }
 interface TopicMenuState {
   +open() : string[]
@@ -48,7 +49,8 @@ class TopicMenuStore
 TopicFrame *-- Masthead
 TopicFrame *-- TopicMenu : rail
 TopicFrame ..> TopicMenuDialog : opens
-TopicMenuDialog *-- TopicMenu : flyout
+TopicMenuDialog *-- Drawer
+Drawer *-- TopicMenu : flyout
 TopicFrame --> TopicMenuState
 TopicMenuDialog --> TopicMenuState
 TopicMenuStore ..|> TopicMenuState

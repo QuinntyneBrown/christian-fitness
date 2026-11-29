@@ -11,14 +11,14 @@ export interface StoryHeadView {
 }
 
 /**
- * The member app's story page at `/stories/:slug` (mock `docs/mocks/pages/story/`): the masthead
- * for a visitor or the member header, the back link, the head with Copy link, the figure, the
+ * The member app's story page at `/stories/:slug` (mock `docs/mocks/pages/story/`): the topics
+ * masthead for a visitor or the member header and topic row, the back link, the head with Copy link, the figure, the
  * body, the next step card, Keep reading and the Weekly box, and the loading, error and not-found
  * states. Owns the selectors of that screen; the not-found view is read through
  * {@link ErrorScreen}.
  */
 export class WebStoryPage extends ErrorScreen {
-  /** The visitor's masthead (the top bar's `site` form). */
+  /** The visitor's topics masthead (not the member's topic row). */
   readonly masthead: Locator;
   readonly mastheadSignIn: Locator;
   readonly mastheadJoin: Locator;
@@ -50,7 +50,7 @@ export class WebStoryPage extends ErrorScreen {
 
   constructor(page: Page) {
     super(page);
-    this.masthead = page.locator('.site-header');
+    this.masthead = page.locator('header.masthead');
     this.mastheadSignIn = this.masthead.getByRole('link', { name: 'Sign in' });
     this.mastheadJoin = this.masthead.getByRole('link', { name: 'Join free' });
     this.memberHeader = page.locator('.app-header');

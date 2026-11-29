@@ -1,4 +1,5 @@
-import type { Routes } from '@angular/router';
+import type { CanMatchFn, ResolveFn, Routes } from '@angular/router';
+import { TOPIC_MENU_STATE } from '@cf/api';
 import {
   eventLinkGuard,
   type HoldsUnsavedChanges,
@@ -6,6 +7,8 @@ import {
   memberAuthGuard,
   redirectSignedInGuard,
   signedOutGuard,
+  TopicMenuStore,
+  topicOf,
 } from '@cf/domain';
 
 /**
@@ -17,8 +20,13 @@ const eventChat = () => import('./pages/event-chat/event-chat-page');
 const offline = () => import('./pages/offline/offline-page');
 const story = () => import('./pages/story/story-page');
 const memberProfile = () => import('./pages/member-profile/member-profile-page');
+const topic = () => import('./pages/topic/topic-page');
+// An address that names no topic matches no topic route, so the wildcard's not-found view shows
+// (L2-089 AC10).
+const knownTopic: CanMatchFn = (_route, segments) => topicOf(segments[1]?.path ?? null) !== null;
+const topicTitle: ResolveFn<string> = (route) => titled(topicOf(route.paramMap.get('slug'))!.name);
 
-const routes: Routes = [
+const pages: Routes = [
   {
     path: '',
     pathMatch: 'full',
@@ -63,6 +71,14 @@ const routes: Routes = [
     canMatch: [signedOutGuard],
     data: { masthead: true },
     loadComponent: story,
+  },
+  {
+    // A topic's page for a visitor, under the topic navigation (L2-089; ADR 0126).
+    path: 'topics/:slug',
+    title: topicTitle,
+    canMatch: [knownTopic, signedOutGuard],
+    data: { visitor: true },
+    loadComponent: topic,
   },
   {
     // A member's profile for a visitor, under the masthead: an Anyone profile, or the not-found
@@ -211,6 +227,13 @@ const routes: Routes = [
         loadComponent: story,
       },
       {
+        // A topic's page for a member, under the member navigation (L2-088 AC7).
+        path: 'topics/:slug',
+        title: topicTitle,
+        canMatch: [knownTopic],
+        loadComponent: topic,
+      },
+      {
         // What the member is sent and notified of, saved together (journey 33; L2-064). Leaving
         // with unsaved changes asks first.
         path: 'preferences',
@@ -255,6 +278,17 @@ const routes: Routes = [
     path: '**',
     title: titled('Page not found'),
     loadComponent: () => import('./pages/not-found/not-found-page'),
+  },
+];
+
+// One parent without a component holds every page, so the news pages of the visitor routes and of
+// the member shell, which are siblings, share the topic menu's open branches (L2-088 AC6). It is
+// bound here, not in app.config.ts, to stay out of the initial bundle.
+const routes: Routes = [
+  {
+    path: '',
+    providers: [{ provide: TOPIC_MENU_STATE, useClass: TopicMenuStore }],
+    children: pages,
   },
 ];
 

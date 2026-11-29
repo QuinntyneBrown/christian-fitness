@@ -1,0 +1,44 @@
+// The design system's section nav (docs/design-system/assets/components.css): sideways-scrolling
+// links, the current one marked by colour and a 2px underline. The masthead's popular topics and
+// a topic head's tabs both use it, each in its own encapsulated stylesheet.
+@mixin section-nav {
+  .section-nav {
+    display: flex;
+    gap: var(--space-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-inline: var(--space-2);
+
+    @media (min-width: 40rem) {
+      padding-inline: var(--space-4);
+    }
+  }
+
+  .section-nav__link {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    min-height: var(--target-comfortable);
+    white-space: nowrap;
+    border-bottom: var(--border-width-thick) solid transparent;
+    padding-inline: var(--space-3);
+    font-size: var(--font-size-ui);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-fg-muted);
+
+    &:hover {
+      color: var(--color-fg-default);
+    }
+
+    &:focus-visible {
+      outline: var(--border-width-thick) solid var(--color-focus-ring);
+      outline-offset: calc(var(--border-width-thick) * -1);
+    }
+
+    // Current is colour and an underline, never colour alone.
+    &[aria-current='page'] {
+      border-bottom-color: var(--color-fg-accent);
+      color: var(--color-fg-accent);
+    }
+  }
+}

@@ -31,6 +31,12 @@
   padding: var(--space-1-5);
 }
 
+// 44 × 44 px with any pointer, for the masthead's and the topic menu's buttons (L2-088 AC8).
+.icon-button--comfortable {
+  width: var(--target-comfortable);
+  height: var(--target-comfortable);
+}
+
 // Touch: a 44 × 44 px target without changing the look (L2-038 AC4).
 @media (pointer: coarse) {
   .icon-button {

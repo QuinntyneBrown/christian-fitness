@@ -5,7 +5,7 @@ added before it merges. Read this file before starting a journey and apply what 
 
 Each entry records what slowed the work, the new lessons it taught and how earlier lessons
 worked when applied. Newest entries go at the bottom.
-**% complete:** 100% (36 of 36 journeys; 113 of 113 days)
+**% complete:** 100% (38 of 38 journeys; 124 of 124 days)
 
 ## Slice 1.1: Frontend workspace
 
@@ -3918,3 +3918,34 @@ Requirements `L2-081` to `L2-085`; ADR 0119 to 0124. 100% of the journey.
 - The release job has none of the app's storage: ship a release's images inside the assembly
   (ADR 0125). A second guard can hide a broken rule from its test (the slug check hid re-importing),
   so break the exact rule the test is about.
+
+## Journey 38: Move between topics
+
+Requirements `L2-088` (without search), `L2-089` AC1 and AC10; ADR 0126. 100% of the journey.
+
+**What slowed it**
+
+- One `[class]="..."` binding in the new frame grew the initial bundle by 5.5 kB, past the warning:
+  it brings Angular's class-map instructions into `main`. `[attr.class]` costs nothing.
+- The design said the flyout does not use the design system's drawer, which the same commit had
+  given a left-hand variant; and it put a contract in the domain library. Both were corrected.
+- A projected icon takes the declaring component's styles, so `icon--md` did nothing until the
+  masthead defined it. Only a screenshot showed it.
+- Long shell heredocs failed to parse on Windows; edit scripts went to the scratchpad as files.
+
+**New lessons**
+
+- Bind a whole class list with `[attr.class]`, never `[class]`.
+- A route that should be not-found for an unknown parameter needs only a `canMatch`: the address
+  falls through to the wildcard.
+- `evaluateAll` does not wait for rendering; poll it, or expect a locator first.
+- Do not draw a control before it does anything: its states would be false.
+
+**How earlier lessons worked**
+
+- "Read the initial total after each slice, against the base" caught the `[class]` growth in the
+  slice that made it (279.30 kB before and, once fixed, after; 279.35 kB at the end).
+- "Prove a test by breaking the rule": the not-found, member-row, target-size and sideways-scroll
+  specs passed at once, and each failed once its rule was broken.
+- "Run the full suite against the built apps": all 1,069 specs passed.
+
