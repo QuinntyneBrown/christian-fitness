@@ -539,6 +539,22 @@
     "sourceUrl": "https://www.merrithew.com/about"
   },
   {
+    "key": "ccc-sports-coptic-volleyball",
+    "kind": "church-ministry",
+    "name": "CCC Sports Volleyball League (Virgin Mary and St Athanasius Coptic Orthodox Church)",
+    "tagline": "Recreational co-ed volleyball on Monday nights, presented as a church league",
+    "area": "Mississauga",
+    "description": "CCC Sports runs a recreational co-ed volleyball league. Its volleyball page calls it a church league and has an \"About our church\" section on the Church of Virgin Mary and St Athanasius, a Coptic Orthodox congregation it says serves Mississauga and the surrounding area. For the 2026-2027 season, the pages checked in November 2026 list Monday play from 7 to 10 p.m. between October and March, teams of eight and a price of $160 per person. The rules require two girls on each team's roster and at least one female on court at all times. The venues named are Church of the Resurrection and St Mary and St Athanasius; the page gives no street address for either. Only registered players may play. The volleyball page does not state age or membership requirements or whether you can still join, so check with the organizers before planning to play.",
+    "focus": [
+      "Volleyball",
+      "Co-ed",
+      "Recreational league",
+      "Coptic Orthodox"
+    ],
+    "websiteUrl": "https://cccsports.ca/volleyball/",
+    "sourceUrl": "https://cccsports.ca/volleyball/calendar/league-schedule/"
+  },
+  {
     "key": "salvation-army",
     "kind": "church-ministry",
     "name": "The Salvation Army (Santa Shuffle)",
@@ -879,5 +895,19 @@
     ],
     "websiteUrl": "https://www.runforwomen.ca/",
     "sourceUrl": "https://www.runforwomen.ca/"
+  },
+  {
+    "key": "racquetsup",
+    "kind": "organization",
+    "name": "RacquetsUp Expo",
+    "tagline": "A racquet sports expo and industry summit in Toronto.",
+    "area": "Toronto",
+    "description": "RacquetsUp Expo presents itself as a three-day platform for tennis, pickleball, padel, squash, badminton and table tennis, bringing the whole racquet sports community together.",
+    "focus": [
+      "Pickleball",
+      "Racquet sports"
+    ],
+    "websiteUrl": "https://racquetsupexpo.com/",
+    "sourceUrl": "https://racquetsupexpo.com/"
   }
 ]

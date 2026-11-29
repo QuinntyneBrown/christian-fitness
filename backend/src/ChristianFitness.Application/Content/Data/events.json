@@ -1,5 +1,35 @@
 [
   {
+    "key": "seniors-fitness-class-55-in-cooksville-2026-12-01",
+    "title": "Seniors Fitness Class (55+) in Cooksville",
+    "category": "workout",
+    "date": "2026-12-01",
+    "startTime": "11:00",
+    "place": "67 Hillcrest Avenue, Mississauga",
+    "area": "Cooksville, Mississauga",
+    "price": "Free",
+    "summary": "A free one-hour fitness class for people aged 55 and over, open to all levels. It has a warm-up, functional exercises and a cool-down with stretching, using body weight and equipment, with mat and standing work. Many standing exercises can be done in a chair, weights are optional and changes are offered for physical limitations. Equipment is provided. Arrive 15 minutes early.",
+    "hostKey": "heart-comonos",
+    "signUpUrl": "https://www.eventbrite.ca/e/seniors-fitness-classes-in-cooksville-mississauga-tickets-2005301731460",
+    "sourceUrl": "https://www.eventbrite.ca/e/seniors-fitness-classes-in-cooksville-mississauga-tickets-2005301731460",
+    "suggestionArea": null
+  },
+  {
+    "key": "chair-yoga-for-adults-and-seniors-in-cooksville-2026-12-02",
+    "title": "Chair Yoga for Adults and Seniors in Cooksville",
+    "category": "mobility",
+    "date": "2026-12-02",
+    "startTime": "11:00",
+    "place": "67 Hillcrest Avenue, Mississauga",
+    "area": "Cooksville, Mississauga",
+    "price": "Free",
+    "summary": "A free one-hour, beginner-friendly chair yoga class for adults and seniors. The organizer says changes are offered for joint issues and limits from surgery or injury, and using weights is optional. Needed equipment is provided. Wear comfortable clothing, bring water as needed and arrive 15 minutes early.",
+    "hostKey": "heart-comonos",
+    "signUpUrl": "https://www.eventbrite.ca/e/chair-yoga-classes-in-cooksville-mississauga-tickets-2005301783616",
+    "sourceUrl": "https://www.eventbrite.ca/e/chair-yoga-classes-in-cooksville-mississauga-tickets-2005301783616",
+    "suggestionArea": null
+  },
+  {
     "key": "mindset-mobility-training-in-cooksville-2026-12-02",
     "title": "Mindset & Mobility Training in Cooksville",
     "category": "mobility",
@@ -105,6 +135,21 @@
     "suggestionArea": null
   },
   {
+    "key": "strength-training-in-cooksville-adults-and-seniors-2026-12-14",
+    "title": "Strength Training in Cooksville (Adults and Seniors)",
+    "category": "workout",
+    "date": "2026-12-14",
+    "startTime": "11:00",
+    "place": "67 Hillcrest Avenue, Mississauga",
+    "area": "Cooksville, Mississauga",
+    "price": "Free",
+    "summary": "A free one-hour group strength class for adults and seniors, listed for ages 14 and up. The organizer calls it beginner-friendly and open to all fitness levels, with varied workouts. All equipment is provided. Arrive 15 minutes early.",
+    "hostKey": "heart-comonos",
+    "signUpUrl": "https://www.eventbrite.ca/e/strength-training-in-cooksville-tickets-2005391644392",
+    "sourceUrl": "https://www.eventbrite.ca/e/strength-training-in-cooksville-tickets-2005391644392",
+    "suggestionArea": null
+  },
+  {
     "key": "keep-moving-osteoarthritis-joint-health-workshop-2026-12-16",
     "title": "Keep Moving! Osteoarthritis & Joint Health Workshop",
     "category": "workshop",
@@ -177,6 +222,21 @@
     "hostKey": "get-well-fht",
     "signUpUrl": "https://www.eventbrite.ca/e/navigating-seasonal-depression-workshop-tickets-2004320618926",
     "sourceUrl": "https://www.eventbrite.ca/e/navigating-seasonal-depression-workshop-tickets-2004320618926",
+    "suggestionArea": null
+  },
+  {
+    "key": "racquetsup-expo-2027-pickleball-and-racquet-sports-show-2027-02-19",
+    "title": "RacquetsUp Expo 2027: pickleball and racquet sports show",
+    "category": "workshop",
+    "date": "2027-02-19",
+    "startTime": "13:00",
+    "place": "Enercare Centre, Hall D, Exhibition Place, Toronto",
+    "area": "Exhibition Place, Toronto",
+    "price": null,
+    "summary": "A three-day expo for tennis, pickleball, padel, squash, badminton and table tennis, for players and the industry. Plans include product and court demos, talks and workshops, with some discussion of technology. Show hours (Eastern): February 19, 1-8 p.m.; February 20, 9 a.m.-6 p.m.; February 21, 9 a.m.-5 p.m. Some extras need their own ticket or registration.",
+    "hostKey": "racquetsup",
+    "signUpUrl": "https://racquetsupexpo.com/",
+    "sourceUrl": "https://racquetsupexpo.com/",
     "suggestionArea": null
   },
   {
