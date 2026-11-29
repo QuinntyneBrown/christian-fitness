@@ -12,6 +12,7 @@ import { STORY_NOW } from '../fixtures/stories';
 import { expect, test, type ApiHandlers, type ApiReply } from '../fixtures/test';
 import { WebLandingPage } from '../page-objects/web/landing.page';
 import { WebTopicMenu } from '../page-objects/web/topic-menu';
+import { WebTopicMenuDialog } from '../page-objects/web/topic-menu-dialog';
 
 const SIGNED_OUT: ApiReply = {
   status: 401,
@@ -115,5 +116,96 @@ test.describe('Member app, topic menu rail', () => {
     await menu.link('The Abundant Weekly').click();
 
     await expect(page).toHaveURL(/\/newsletter$/);
+  });
+});
+
+// L2-088 AC2, AC3: below 1280 px the menu flies out from the left over a scrim.
+test.describe('Member app, topic menu flyout', () => {
+  test.use({ viewport: { width: 1279, height: 800 } });
+
+  test(
+    'below 1280 px "Open menu" opens the topics as a modal dialog from the left',
+    { tag: '@critical' },
+    async ({ page, api }) => {
+      await asVisitor(page, api);
+      const flyout = new WebTopicMenuDialog(page);
+      await new WebLandingPage(page).open();
+      await expect(flyout.openMenu).toHaveAttribute('aria-expanded', 'false');
+      await expect(flyout.rail).toBeHidden();
+
+      await flyout.open();
+
+      await expect(flyout.openMenu).toHaveAttribute('aria-expanded', 'true');
+      await expect(flyout.dialog).toHaveAttribute('aria-modal', 'true');
+      await expect(flyout.closeMenu).toBeFocused();
+      await expect(flyout.lockup).toBeVisible();
+      await expect(flyout.menu.current).toHaveText('Latest stories');
+      await expect.poll(() => flyout.panel()).toEqual({ x: 0, width: 300 });
+      // Focus stays inside, both ways round.
+      for (let i = 0; i < 14; i++) {
+        await page.keyboard.press('Tab');
+        expect(await flyout.focusInside()).toBe(true);
+      }
+      for (let i = 0; i < 14; i++) {
+        await page.keyboard.press('Shift+Tab');
+        expect(await flyout.focusInside()).toBe(true);
+      }
+    },
+  );
+
+  test('Close menu, Escape and the scrim each close it and return focus to Open menu', async ({
+    page,
+    api,
+  }) => {
+    await asVisitor(page, api);
+    const flyout = new WebTopicMenuDialog(page);
+    await new WebLandingPage(page).open();
+
+    for (const close of [
+      () => flyout.closeMenu.click(),
+      () => page.keyboard.press('Escape'),
+      () => flyout.clickScrim(),
+    ]) {
+      await flyout.open();
+      await close();
+      await expect(flyout.dialog).toHaveCount(0);
+      await expect(flyout.openMenu).toBeFocused();
+      await expect(flyout.openMenu).toHaveAttribute('aria-expanded', 'false');
+    }
+  });
+
+  test('a chosen topic closes the menu and opens its page', async ({ page, api }) => {
+    await asVisitor(page, api);
+    const flyout = new WebTopicMenuDialog(page);
+    await new WebLandingPage(page).open();
+    await flyout.open();
+
+    await flyout.menu.link('Nutrition').click();
+
+    await expect(page).toHaveURL(/\/topics\/nutrition$/);
+    await expect(flyout.dialog).toHaveCount(0);
+  });
+
+  test('the branches stay as the reader set them, in the flyout and in the rail', async ({
+    page,
+    api,
+  }) => {
+    await asVisitor(page, api);
+    const flyout = new WebTopicMenuDialog(page);
+    const rail = new WebTopicMenu(page);
+    await new WebLandingPage(page).open();
+    await flyout.open();
+    await flyout.menu.toggle('Training').click();
+    await expect(flyout.menu.subtopics).toHaveCount(4);
+    await flyout.closeMenu.click();
+
+    await flyout.open();
+    await expect(flyout.menu.toggle('Training')).toHaveAttribute('aria-expanded', 'true');
+    // A window that reaches 1280 px closes the flyout; the rail takes over.
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    await expect(flyout.dialog).toHaveCount(0);
+    await expect(rail.toggle('Training')).toHaveAttribute('aria-expanded', 'true');
+    await expect(rail.subtopics).toHaveCount(4);
   });
 });

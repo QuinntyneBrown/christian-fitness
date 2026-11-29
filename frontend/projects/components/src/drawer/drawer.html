@@ -1,7 +1,10 @@
 <div class="scrim" aria-hidden="true" (click)="closed.emit()"></div>
-<div class="drawer">
-  <div class="drawer__head">
-    <h2 class="drawer__title" [id]="titleId()">{{ heading() }}</h2>
+<div [attr.class]="side() === 'start' ? 'drawer drawer--start' : 'drawer'">
+  <div [attr.class]="heading() ? 'drawer__head' : 'drawer__head drawer__head--brand'">
+    @if (heading(); as title) {
+      <h2 class="drawer__title" [id]="titleId()">{{ title }}</h2>
+    }
+    <ng-content select="[slot=brand]" />
     <button
       class="drawer__close"
       type="button"
@@ -14,6 +17,8 @@
       </svg>
     </button>
   </div>
-  <div class="drawer__body"><ng-content /></div>
+  <div [attr.class]="flush() ? 'drawer__body drawer__body--flush' : 'drawer__body'">
+    <ng-content />
+  </div>
   <div class="drawer__foot"><ng-content select="[slot=foot]" /></div>
 </div>

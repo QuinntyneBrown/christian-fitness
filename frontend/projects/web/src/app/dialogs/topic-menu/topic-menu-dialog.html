@@ -1,0 +1,11 @@
+<cf-drawer side="start" flush closeLabel="Close menu" (closed)="ref.close()">
+  <cf-brand-lockup slot="brand" href="/" />
+  <cf-topic-menu
+    [topics]="branches"
+    [currentHref]="data.currentHref"
+    [open]="menu.open()"
+    [member]="data.member"
+    (branchToggled)="menu.toggle($event)"
+    (navigate)="ref.close($event)"
+  />
+</cf-drawer>

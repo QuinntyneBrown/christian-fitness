@@ -286,6 +286,7 @@
   --layout-landing-header-height: 4.5rem;
   --layout-tabbar-height: 4rem;
   --layout-sidebar-width: 16rem;
+  --layout-nav-drawer-width: 18.75rem; /* public topic menu drawer */
   --layout-conversations-width: 20rem;
   --layout-search-width: 18rem;
   --layout-meter-width: 14rem;
