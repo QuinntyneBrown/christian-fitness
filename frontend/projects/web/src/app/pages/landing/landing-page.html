@@ -1,14 +1,14 @@
 <cf-skip-link />
-<cf-masthead [sections]="sections()" (navigate)="go($event)" />
+<cf-masthead [topics]="topics" (navigate)="go($event)" />
 <main id="main" class="landing">
-  @if (latest() && storiesState() === 'loading') {
+  @if (storiesState() === 'loading') {
     <cf-skeleton-region label="Christian Fitness news" heading>
       <div class="top-stories">
         <cf-story-lead loading />
         <cf-headline-list loading />
       </div>
     </cf-skeleton-region>
-  } @else if (latest() && storiesState() === 'loaded' && lead(); as shown) {
+  } @else if (storiesState() === 'loaded' && lead(); as shown) {
     <section class="top-stories" aria-label="Top stories">
       <cf-story-lead [story]="shown" (navigate)="go($event)" />
       <cf-headline-list [stories]="headlines()" (navigate)="go($event)" />
@@ -17,7 +17,7 @@
   <div [attr.class]="riverIsHeading() ? 'news news--flush' : 'news'">
     <section class="river" aria-label="Stories">
       <cf-river
-        [heading]="latest() ? 'The latest' : section().label"
+        heading="The latest"
         [pageHeading]="riverIsHeading()"
         [stories]="riverRows()"
         [loading]="storiesState() === 'loading'"
@@ -33,13 +33,7 @@
           </div>
         } @else if (storiesState() === 'loaded') {
           @if (!lead() && !river().length) {
-            <p class="river__empty">
-              {{
-                latest()
-                  ? 'No stories yet. Check back soon.'
-                  : 'No stories in ' + section().label + ' yet this week.'
-              }}
-            </p>
+            <p class="river__empty">No stories yet. Check back soon.</p>
           } @else if (moreState() === 'loading') {
             <div class="feed-end">
               <cf-spinner label="Loading more stories…" [delay]="0" />
@@ -58,10 +52,7 @@
             </div>
           } @else if (riverEnd() === 'capped') {
             <div class="feed-end">
-              <p>
-                That's the latest 60 stories.
-                {{ latest() ? 'Choose a section above to see older ones.' : '' }}
-              </p>
+              <p>That's the latest 60 stories. Choose a topic to see older ones.</p>
             </div>
           }
         }

@@ -1,7 +1,9 @@
 <button
-  [attr.class]="size() === 'sm' ? 'icon-button icon-button--sm' : 'icon-button'"
+  [attr.class]="size() === 'default' ? 'icon-button' : 'icon-button icon-button--' + size()"
   [type]="type()"
   [disabled]="disabled()"
+  [attr.aria-haspopup]="popup() ?? null"
+  [attr.aria-expanded]="expanded() ?? null"
   [attr.aria-labelledby]="labelledBy() ?? null"
   [attr.aria-label]="labelledBy() ? null : (label() ?? null)"
 >

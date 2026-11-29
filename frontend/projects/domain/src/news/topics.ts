@@ -143,3 +143,14 @@ export const POPULAR_TOPICS: readonly Topic[] = [
 export function topicHref(slug: string): string {
   return `/topics/${slug}`;
 }
+
+/** The popular topics as links; the one a page's topic names is current (L2-088 AC1). */
+export function popularTopicLinks(
+  pageTopic: string | null,
+): { label: string; href: string; current: boolean }[] {
+  return POPULAR_TOPICS.map(({ slug, name }) => ({
+    label: name,
+    href: topicHref(slug),
+    current: slug === pageTopic,
+  }));
+}

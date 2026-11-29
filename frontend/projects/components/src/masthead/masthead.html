@@ -1,33 +1,68 @@
-<header [attr.class]="backHref() ? 'masthead masthead--plain' : 'masthead'">
-  <div class="masthead__bar">
-    <cf-brand-lockup [href]="homeHref()" />
-    <div class="masthead__actions">
-      @if (backHref(); as back) {
-        <cf-button variant="ghost" [href]="back"
-          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m12 19-7-7 7-7" />
-            <path d="M19 12H5" /></svg
-          >Back to news</cf-button
-        >
-      } @else {
-        <span class="masthead__signin">
-          <cf-button variant="ghost" [href]="signInHref()">Sign in</cf-button>
-        </span>
-        <cf-button [href]="joinHref()">Join free</cf-button>
-      }
+<ng-template #menu>
+  <span class="masthead__menu">
+    <cf-icon-button
+      label="Open menu"
+      size="comfortable"
+      popup="dialog"
+      [expanded]="menuOpen()"
+      (click)="menuRequested.emit()"
+    >
+      <svg class="icon icon--md" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 6h16" />
+        <path d="M4 12h16" />
+        <path d="M4 18h16" />
+      </svg>
+    </cf-icon-button>
+  </span>
+</ng-template>
+<ng-template #row>
+  <nav class="section-nav masthead__popular" aria-label="Popular topics">
+    @for (topic of topics(); track topic.href) {
+      <a
+        class="section-nav__link"
+        [href]="topic.href"
+        [attr.aria-current]="topic.current ? 'page' : null"
+        (click)="follow($event, topic.href)"
+        >{{ topic.label }}</a
+      >
+    }
+  </nav>
+</ng-template>
+@if (member()) {
+  <!-- The member header is the page's banner, so this row is not a second one. -->
+  <div class="masthead masthead--topics masthead--member">
+    <div class="masthead__topics">
+      <ng-container [ngTemplateOutlet]="menu" />
+      <ng-container [ngTemplateOutlet]="row" />
     </div>
   </div>
-  @if (sections().length) {
-    <nav class="section-nav" aria-label="Sections">
-      @for (section of sections(); track section.href) {
-        <a
-          class="section-nav__link"
-          [href]="section.href"
-          [attr.aria-current]="section.current ? 'page' : null"
-          (click)="follow($event, section.href)"
-          >{{ section.label }}</a
-        >
+} @else {
+  <header [attr.class]="classes()">
+    <div class="masthead__bar">
+      @if (topics().length) {
+        <ng-container [ngTemplateOutlet]="menu" />
       }
-    </nav>
-  }
-</header>
+      <cf-brand-lockup [href]="homeHref()" [fit]="topics().length > 0" />
+      <div class="masthead__actions">
+        @if (backHref(); as back) {
+          <cf-button variant="ghost" [href]="back"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" /></svg
+            >Back to news</cf-button
+          >
+        } @else {
+          <span class="masthead__signin">
+            <cf-button variant="ghost" [href]="signInHref()">Sign in</cf-button>
+          </span>
+          <cf-button [href]="joinHref()">Join free</cf-button>
+        }
+      </div>
+    </div>
+    @if (topics().length) {
+      <div class="masthead__topics">
+        <ng-container [ngTemplateOutlet]="row" />
+      </div>
+    }
+  </header>
+}

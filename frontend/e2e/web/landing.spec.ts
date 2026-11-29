@@ -3,7 +3,6 @@ import {
   answerFrontPage,
   answerMostRead,
   answerRailEvents,
-  EVENTS_SECTION,
   FRONT_PAGE,
   HEADLINES,
   LATEST,
@@ -34,7 +33,16 @@ async function asVisitor(page: import('@playwright/test').Page, api: ApiHandlers
   answerMostRead(api, MOST_READ);
 }
 
-const SECTIONS = ['Latest', 'Events', 'Training', 'Nutrition', 'Faith & Body', 'Community', 'Pros'];
+const POPULAR = [
+  ['Running', 'running'],
+  ['Strength', 'strength'],
+  ['Workouts', 'workouts'],
+  ['Meal Prep', 'meal-prep'],
+  ['Fasting', 'fasting'],
+  ['Mental Health', 'mental-health'],
+  ['Church Sports', 'church-sports'],
+  ['Events', 'events'],
+];
 
 // L2-001 and L2-002 (journey 25; ADR 0107): the news front page.
 test.describe('Member app, news front page', () => {
@@ -51,8 +59,11 @@ test.describe('Member app, news front page', () => {
 
       await expect(landing.signIn).toHaveAttribute('href', '/sign-in');
       await expect(landing.joinFree).toHaveAttribute('href', '/join');
-      await expect(landing.sections.getByRole('link')).toHaveText(SECTIONS);
-      await expect(landing.currentSection).toHaveText('Latest');
+      await expect(landing.popularTopics.getByRole('link')).toHaveText(POPULAR.map(([n]) => n));
+      for (const [name, slug] of POPULAR) {
+        await expect(landing.popularTopic(name)).toHaveAttribute('href', `/topics/${slug}`);
+      }
+      await expect(landing.currentTopic).toHaveCount(0);
       await expect(landing.heading).toHaveText(LEAD.headline);
       expect(await landing.stories('lead')).toEqual([
         {
@@ -167,64 +178,25 @@ test.describe('Member app, news front page', () => {
     },
   );
 
-  test('choosing a section shows only its stories under its name, with no top stories', async ({
-    page,
-    api,
-  }) => {
+  test('an old section address shows the front page as at /', async ({ page, api }) => {
     await asVisitor(page, api);
-    const stories = answerFrontPage(api, (query) =>
-      query.get('section') === 'events' ? EVENTS_SECTION : FRONT_PAGE,
-    );
-    const landing = new WebLandingPage(page);
-    await landing.open();
-    await expect(landing.lead).toBeVisible();
-
-    await landing.section('Events').click();
-
-    await expect(page).toHaveURL(/\/\?section=events$/);
-    await expect(landing.currentSection).toHaveText('Events');
-    await expect(landing.heading).toHaveText('Events');
-    await expect(landing.topStories).toHaveCount(0);
-    expect((await landing.stories('river')).map((s) => s.title)).toEqual([
-      HEADLINES[0].headline,
-      LATEST[0].headline,
-      LATEST[2].headline,
-    ]);
-    await expect(landing.rows).toHaveCount(4);
-    expect(stories.asked).toEqual(['', 'section=events']);
-  });
-
-  test('Faith & Body is addressed by its feed slug, and an unknown section shows Latest', async ({
-    page,
-    api,
-  }) => {
-    await asVisitor(page, api);
-    const stories = answerFrontPage(api, (query) =>
-      query.get('section') ? EVENTS_SECTION : FRONT_PAGE,
-    );
+    const stories = answerFrontPage(api, FRONT_PAGE);
     const landing = new WebLandingPage(page);
 
-    await landing.open('?section=faith-body');
-    await expect(landing.currentSection).toHaveText('Faith & Body');
-    await expect(landing.section('Faith & Body')).toHaveAttribute('href', '/?section=faith-body');
-    await landing.open('?section=sports');
+    await landing.open('?section=events');
 
-    await expect(landing.currentSection).toHaveText('Latest');
     await expect(landing.heading).toHaveText(LEAD.headline);
-    expect(stories.asked).toEqual(['section=faith-and-body', '']);
+    await expect(landing.riverTitle).toHaveText('The latest');
+    await expect(landing.currentTopic).toHaveCount(0);
+    await expect(page).toHaveURL(/\/\?section=events$/);
+    expect(stories.asked).toEqual(['']);
   });
 
-  test('a section with no stories says so, and so does Latest with none at all', async ({
-    page,
-    api,
-  }) => {
+  test('with no stories at all it says so', async ({ page, api }) => {
     await asVisitor(page, api);
     answerFrontPage(api, NO_STORIES);
     const landing = new WebLandingPage(page);
 
-    await landing.open('?section=training');
-    await expect(landing.heading).toHaveText('Training');
-    await expect(landing.riverEmpty).toHaveText('No stories in Training yet this week.');
     await landing.open();
 
     await expect(landing.heading).toHaveText('The latest');
@@ -279,7 +251,7 @@ test.describe('Member app, news front page', () => {
     await expect(landing.rows).toHaveCount(2);
     await expect(landing.events).not.toContainText('No events posted yet.');
     answerRailEvents(api, []);
-    await landing.open('?section=events');
+    await landing.open();
 
     await expect(landing.events).toContainText('No events posted yet. Check back soon.');
     await expect(landing.rows).toHaveCount(0);
@@ -297,7 +269,7 @@ test.describe('Member app, news front page', () => {
     await expect(landing.rows).toHaveCount(4);
     await expect(landing.mostRead).toHaveCount(0);
     answerMostRead(api, [], 404);
-    await landing.open('?section=events');
+    await landing.open();
 
     await expect(landing.rows).toHaveCount(4);
     await expect(landing.riverRows).not.toHaveCount(0);
@@ -339,7 +311,7 @@ test.describe('Member app, news front page', () => {
     await expect(landing.riverRows).toHaveCount(60);
     await expect(landing.moreStories).toHaveCount(0);
     await expect(landing.riverEnd).toHaveText(
-      "That's the latest 60 stories. Choose a section above to see older ones.",
+      "That's the latest 60 stories. Choose a topic to see older ones.",
     );
     expect(stories.asked).toEqual(['', 'skip=12', 'skip=24', 'skip=24', 'skip=36', 'skip=48']);
   });
@@ -374,7 +346,7 @@ test.describe('Member app, news front page', () => {
 
 // L2-002 (journey 25): one column on a phone, two at LG, and the masthead always at the top.
 test.describe('Member app, news front page layout', () => {
-  test('on a phone everything stacks in order, the sections scroll inside the masthead and nothing overflows', async ({
+  test('on a phone everything stacks in order, the popular topics scroll inside the masthead and nothing overflows', async ({
     page,
     api,
   }) => {
@@ -387,7 +359,9 @@ test.describe('Member app, news front page layout', () => {
 
     expect(await landing.overflowsHorizontally()).toBe(false);
     await expect(landing.joinFree).toBeVisible();
-    expect(await landing.sections.evaluate((nav) => nav.scrollWidth > nav.clientWidth)).toBe(true);
+    expect(await landing.popularTopics.evaluate((nav) => nav.scrollWidth > nav.clientWidth)).toBe(
+      true,
+    );
     const order = [landing.lead, landing.headlines.first(), landing.river, landing.rail];
     const tops = await Promise.all(order.map(async (part) => (await part.boundingBox())!.y));
     expect(tops).toEqual([...tops].sort((a, b) => a - b));

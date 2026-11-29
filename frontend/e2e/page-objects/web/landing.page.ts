@@ -25,8 +25,8 @@ export class WebLandingPage {
   readonly masthead: Locator;
   readonly joinFree: Locator;
   readonly signIn: Locator;
-  readonly sections: Locator;
-  readonly currentSection: Locator;
+  readonly popularTopics: Locator;
+  readonly currentTopic: Locator;
   readonly topStories: Locator;
   readonly lead: Locator;
   readonly headlines: Locator;
@@ -60,8 +60,8 @@ export class WebLandingPage {
     return this.page.getByRole('contentinfo').getByRole('link', { name, exact: true });
   }
 
-  section(name: string): Locator {
-    return this.sections.getByRole('link', { name, exact: true });
+  popularTopic(name: string): Locator {
+    return this.popularTopics.getByRole('link', { name, exact: true });
   }
 
   constructor(private readonly page: Page) {
@@ -69,8 +69,8 @@ export class WebLandingPage {
     this.masthead = page.locator('.masthead');
     this.joinFree = this.masthead.getByRole('link', { name: 'Join free' });
     this.signIn = this.masthead.getByRole('link', { name: 'Sign in' });
-    this.sections = page.getByRole('navigation', { name: 'Sections' });
-    this.currentSection = this.sections.locator('[aria-current="page"]');
+    this.popularTopics = page.getByRole('navigation', { name: 'Popular topics' });
+    this.currentTopic = this.popularTopics.locator('[aria-current="page"]');
     this.topStories = page.getByRole('region', { name: 'Top stories' });
     this.lead = page.locator('.story-lead');
     this.headlines = page.locator('.headline-list .headline');
