@@ -1,0 +1,85 @@
+<nav class="topic-menu" aria-label="All topics">
+  @if (!member()) {
+    <a
+      class="topic-menu__link"
+      href="/"
+      [attr.aria-current]="current('/')"
+      (click)="follow($event, '/')"
+      >Latest stories</a
+    >
+  }
+  <p class="topic-menu__heading" [id]="id + '-heading'">Topics</p>
+  <ul class="topic-menu__list" [attr.aria-labelledby]="id + '-heading'">
+    @for (topic of topics(); track topic.slug) {
+      <li>
+        <div class="topic-menu__row">
+          <a
+            class="topic-menu__link"
+            [href]="topic.href"
+            [attr.aria-current]="current(topic.href)"
+            (click)="follow($event, topic.href)"
+            >{{ topic.name }}</a
+          >
+          @if (topic.subtopics.length) {
+            <button
+              class="topic-menu__toggle"
+              type="button"
+              [attr.aria-label]="topic.name + ' sub-topics'"
+              [attr.aria-expanded]="open().has(topic.slug)"
+              [attr.aria-controls]="id + '-' + topic.slug"
+              (click)="branchToggled.emit(topic.slug)"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          }
+        </div>
+        @if (topic.subtopics.length) {
+          <ul
+            class="topic-menu__sub"
+            [id]="id + '-' + topic.slug"
+            [hidden]="!open().has(topic.slug)"
+          >
+            @for (sub of topic.subtopics; track sub.href) {
+              <li>
+                <a
+                  class="topic-menu__sublink"
+                  [href]="sub.href"
+                  [attr.aria-current]="current(sub.href)"
+                  (click)="follow($event, sub.href)"
+                  >{{ sub.name }}</a
+                >
+              </li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ul>
+  <ul class="topic-menu__more">
+    <li>
+      <a
+        class="topic-menu__link topic-menu__link--quiet"
+        href="/newsletter"
+        [attr.aria-current]="current('/newsletter')"
+        (click)="follow($event, '/newsletter')"
+        >The Abundant Weekly</a
+      >
+    </li>
+    <li>
+      <a
+        class="topic-menu__link topic-menu__link--quiet"
+        href="/subscribe#rss"
+        (click)="follow($event, '/subscribe#rss')"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 11a9 9 0 0 1 9 9" />
+          <path d="M4 4a16 16 0 0 1 16 16" />
+          <circle cx="5" cy="19" r="1" />
+        </svg>
+        Subscribe &amp; RSS</a
+      >
+    </li>
+  </ul>
+</nav>

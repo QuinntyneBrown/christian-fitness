@@ -18,7 +18,6 @@ import {
   JoinCard,
   NewsletterBox,
   List,
-  Masthead,
   type NewsStoryView,
   RankedList,
   type RankedStory,
@@ -32,7 +31,6 @@ import {
 } from '@cf/components';
 import {
   eventCardViewOf,
-  popularTopicLinks,
   RIVER_MAX,
   RIVER_PAGE,
   riverEndOf,
@@ -42,6 +40,7 @@ import {
 import type { Subscription } from 'rxjs';
 import { HttpPublicEventsService } from '../../services/http-public-events.service';
 import { HttpStoriesService } from '../../services/http-stories.service';
+import { TopicFrame } from '../../topic-frame/topic-frame';
 
 /** How many events the rail asks for (L2-001 AC5). */
 const TAKE = 4;
@@ -80,7 +79,6 @@ type Load = 'loading' | 'loaded' | 'failed';
     JoinCard,
     NewsletterBox,
     List,
-    Masthead,
     RankedList,
     River,
     Seal,
@@ -89,6 +87,7 @@ type Load = 'loading' | 'loaded' | 'failed';
     SkipLink,
     Spinner,
     StoryLead,
+    TopicFrame,
   ],
   providers: [
     { provide: PUBLIC_EVENTS_SERVICE, useClass: HttpPublicEventsService },
@@ -107,7 +106,6 @@ export default class LandingPage {
   private now = new Date();
 
   protected readonly skeletons = SKELETON_ROWS;
-  protected readonly topics = popularTopicLinks(null);
 
   protected readonly storiesState = signal<Load>('loading');
   protected readonly lead = signal<NewsStoryView | null>(null);

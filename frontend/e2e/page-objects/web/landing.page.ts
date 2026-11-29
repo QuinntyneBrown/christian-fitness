@@ -26,6 +26,7 @@ export class WebLandingPage {
   readonly joinFree: Locator;
   readonly signIn: Locator;
   readonly popularTopics: Locator;
+  readonly openMenu: Locator;
   readonly currentTopic: Locator;
   readonly topStories: Locator;
   readonly lead: Locator;
@@ -69,6 +70,7 @@ export class WebLandingPage {
     this.masthead = page.locator('.masthead');
     this.joinFree = this.masthead.getByRole('link', { name: 'Join free' });
     this.signIn = this.masthead.getByRole('link', { name: 'Sign in' });
+    this.openMenu = this.masthead.getByRole('button', { name: 'Open menu' });
     this.popularTopics = page.getByRole('navigation', { name: 'Popular topics' });
     this.currentTopic = this.popularTopics.locator('[aria-current="page"]');
     this.topStories = page.getByRole('region', { name: 'Top stories' });
@@ -188,6 +190,10 @@ export class WebLandingPage {
   async mastheadTopAfterScrolling(): Promise<number> {
     await this.page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     return this.masthead.evaluate((element) => Math.round(element.getBoundingClientRect().top));
+  }
+
+  mastheadHeight(): Promise<number> {
+    return this.masthead.evaluate((element) => Math.round(element.getBoundingClientRect().height));
   }
 
   /** The bounding boxes of `a` and `b`, to compare their places. */

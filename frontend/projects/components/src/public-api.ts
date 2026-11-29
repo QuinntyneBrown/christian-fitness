@@ -76,6 +76,7 @@ export * from './listing-row/listing-row';
 export * from './listing-row/verified-mark';
 export * from './service-detail/service-detail';
 export * from './masthead/masthead';
+export * from './topic-menu/topic-menu';
 export * from './menu/menu';
 export * from './menu/menu-keys';
 export * from './message/composer';

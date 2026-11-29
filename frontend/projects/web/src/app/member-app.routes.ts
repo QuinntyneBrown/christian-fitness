@@ -1,4 +1,5 @@
 import type { Routes } from '@angular/router';
+import { TOPIC_MENU_STATE } from '@cf/api';
 import {
   eventLinkGuard,
   type HoldsUnsavedChanges,
@@ -6,6 +7,7 @@ import {
   memberAuthGuard,
   redirectSignedInGuard,
   signedOutGuard,
+  TopicMenuStore,
 } from '@cf/domain';
 
 /**
@@ -18,7 +20,7 @@ const offline = () => import('./pages/offline/offline-page');
 const story = () => import('./pages/story/story-page');
 const memberProfile = () => import('./pages/member-profile/member-profile-page');
 
-const routes: Routes = [
+const pages: Routes = [
   {
     path: '',
     pathMatch: 'full',
@@ -255,6 +257,17 @@ const routes: Routes = [
     path: '**',
     title: titled('Page not found'),
     loadComponent: () => import('./pages/not-found/not-found-page'),
+  },
+];
+
+// One parent without a component holds every page, so the news pages of the visitor routes and of
+// the member shell, which are siblings, share the topic menu's open branches (L2-088 AC6). It is
+// bound here, not in app.config.ts, to stay out of the initial bundle.
+const routes: Routes = [
+  {
+    path: '',
+    providers: [{ provide: TOPIC_MENU_STATE, useClass: TopicMenuStore }],
+    children: pages,
   },
 ];
 

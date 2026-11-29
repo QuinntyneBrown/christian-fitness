@@ -144,6 +144,21 @@ export function topicHref(slug: string): string {
   return `/topics/${slug}`;
 }
 
+/** The topic menu's main topics with their sub-topics, as links, in order (L2-088 AC4). */
+export function topicMenuBranches(): {
+  slug: string;
+  name: string;
+  href: string;
+  subtopics: { name: string; href: string }[];
+}[] {
+  return MAIN_TOPICS.map(({ slug, name, subtopics }) => ({
+    slug,
+    name,
+    href: topicHref(slug),
+    subtopics: subtopics.map((sub) => ({ name: sub.name, href: topicHref(sub.slug) })),
+  }));
+}
+
 /** The popular topics as links; the one a page's topic names is current (L2-088 AC1). */
 export function popularTopicLinks(
   pageTopic: string | null,
