@@ -100,8 +100,8 @@
     "price": null,
     "summary": "Drop-in church basketball for all levels on Monday evening, 7:30 to 10:00 p.m. People of any faith background are welcome, and the church describes the evening as a way to connect through the game, with one another and with the gospel message. Space is limited: reserve a spot (the sign-up site asks for a Google sign-in) and sign the waiver linked from the church page.",
     "hostKey": "north-toronto-chinese-baptist-sports",
-    "signUpUrl": "https://ntcbc.org/en/sports-ministries/",
-    "sourceUrl": "https://ntcbc.org/en/sports-ministries/",
+    "signUpUrl": "https://ntcbc-sports.vercel.app/basketball",
+    "sourceUrl": "https://ntcbc-sports.vercel.app/basketball",
     "suggestionArea": null
   },
   {
