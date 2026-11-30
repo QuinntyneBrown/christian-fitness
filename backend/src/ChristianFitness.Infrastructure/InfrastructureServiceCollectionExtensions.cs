@@ -46,6 +46,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddHttpClient(Search.AzureOpenAiEmbeddings.ClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
         services.AddSingleton<ChristianFitness.Application.Search.IEmbeddings, Search.AzureOpenAiEmbeddings>();
         services.AddScoped<ChristianFitness.Application.Search.ISimilarSearch, Search.PgvectorSimilarSearch>();
+        services.AddScoped<ChristianFitness.Application.Search.SearchIndexer>();
         services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database", tags: [HealthTags.Ready]);
         return services;
     }

@@ -29,11 +29,14 @@ public sealed class AzureOpenAiEmbeddings(IHttpClientFactory clients, IOptions<E
 
     private const string ApiVersion = "2024-10-21";
 
+    public bool IsConfigured =>
+        options.Value is { Endpoint: not null } settings && !string.IsNullOrWhiteSpace(settings.Deployment) && !string.IsNullOrWhiteSpace(settings.ApiKey);
+
     public async Task<IReadOnlyList<float[]>> EmbedAsync(IReadOnlyList<string> texts, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(texts);
         var settings = options.Value;
-        if (settings.Endpoint is null || string.IsNullOrWhiteSpace(settings.Deployment) || string.IsNullOrWhiteSpace(settings.ApiKey))
+        if (!IsConfigured)
         {
             throw new EmbeddingsUnavailableException("embeddings_not_configured");
         }
@@ -43,7 +46,7 @@ public sealed class AzureOpenAiEmbeddings(IHttpClientFactory clients, IOptions<E
             return [];
         }
 
-        var address = new Uri(settings.Endpoint, $"openai/deployments/{Uri.EscapeDataString(settings.Deployment)}/embeddings?api-version={ApiVersion}");
+        var address = new Uri(settings.Endpoint!, $"openai/deployments/{Uri.EscapeDataString(settings.Deployment!)}/embeddings?api-version={ApiVersion}");
         using var request = new HttpRequestMessage(HttpMethod.Post, address) { Content = JsonContent.Create(new EmbeddingsRequest(texts)) };
         request.Headers.Add("api-key", settings.ApiKey);
         try
