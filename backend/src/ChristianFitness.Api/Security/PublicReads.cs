@@ -11,7 +11,9 @@ namespace ChristianFitness.Api.Security;
 /// without a session counts against its client address (<see cref="ClientAddressPartition.Of"/>), at
 /// most 120 a minute in a sliding window of six 10-second segments; the next is refused with 429
 /// ProblemDetails, code <c>too_many_requests</c>, and <c>Retry-After</c> in seconds. A signed-in
-/// caller is not counted. The counts live in memory per process and hold no address beyond the window.
+/// caller is not counted, except on an endpoint marked <see cref="CountsSignedInCallersAttribute"/>,
+/// where every caller counts against the same window of its address (L2-090 AC12; ADR 0126). The
+/// counts live in memory per process and hold no address beyond the window.
 /// </summary>
 public static class PublicReads
 {
@@ -26,7 +28,7 @@ public static class PublicReads
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             options.AddPolicy(Policy, context =>
-                context.User.Identity?.IsAuthenticated == true
+                context.User.Identity?.IsAuthenticated == true && context.GetEndpoint()?.Metadata.GetMetadata<CountsSignedInCallersAttribute>() is null
                     ? RateLimitPartition.GetNoLimiter(string.Empty)
                     : RateLimitPartition.GetSlidingWindowLimiter(
                         ClientAddressPartition.Of(context.Connection.RemoteIpAddress),
@@ -50,3 +52,10 @@ public static class PublicReads
             };
         });
 }
+
+/// <summary>
+/// Puts signed-in callers of an endpoint in the <c>public-reads</c> window of their client address,
+/// with anonymous callers from it (L2-090 AC12): site search.
+/// </summary>
+[AttributeUsage(AttributeTargets.Method | AttributeTargets.Class)]
+public sealed class CountsSignedInCallersAttribute : Attribute;

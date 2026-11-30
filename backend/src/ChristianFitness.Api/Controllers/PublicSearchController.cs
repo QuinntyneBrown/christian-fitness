@@ -17,6 +17,7 @@ public sealed class PublicSearchController(ISender sender) : ControllerBase
 {
     [HttpGet("/api/public/search")]
     [EnableRateLimiting(PublicReads.Policy)]
+    [CountsSignedInCallers]
     public async Task<ActionResult<SiteSearchDto>> Search([FromQuery] string? q, CancellationToken cancellationToken) =>
         await sender.Send(new SearchSiteQuery(q), cancellationToken).ConfigureAwait(false);
 }

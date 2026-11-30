@@ -107,5 +107,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         // pgvector keeps site search's embeddings (ADR 0127).
         modelBuilder.HasPostgresExtension("vector");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        if (Database.IsNpgsql())
+        {
+            Configurations.SearchEmbeddingConfiguration.MapVector(modelBuilder);
+        }
     }
 }
