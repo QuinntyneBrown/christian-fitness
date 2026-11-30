@@ -84,6 +84,8 @@ public sealed class BylineRaceTests(BylineRaceTests.Factory factory) : IClassFix
 
         public DbSet<ChristianFitness.Domain.News.Story> Stories => db.Stories;
 
+        public DbSet<ChristianFitness.Domain.Search.SearchEmbedding> SearchEmbeddings => db.SearchEmbeddings;
+
         public DbSet<ChristianFitness.Domain.Scheduling.SchedulerLease> SchedulerLeases => db.SchedulerLeases;
         public DbSet<ChristianFitness.Domain.Events.CommunityPick> CommunityPicks => db.CommunityPicks;
 
