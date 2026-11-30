@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from cf_data import (EXTERNAL_EVENT, EXTERNAL_LONG, SEE_ORGANIZER, SOURCED_LONG, SOURCED_PRO, CONVERSATIONS, CV, EV, EVENT_CATEGORIES, EVENTS, INTERESTS, LS, ME, MEMBER_EVENTS, MICHAEL, MOST_READ,
                      NEWSLETTER, SCHEDULE, SERIES, SERVICE_CATEGORIES, SERVICES, SR, STORIES, SV,
-                     PUBLIC_STORIES, TOPIC_LABEL, stories_for, topic_of)
+                     LISTINGS, PUBLIC_STORIES, TOPIC_LABEL, stories_for, topic_of)
 from cf_ui import (CUR, avatar, busy_label, document, empty_block, error_block, error_summary, field, form_alert,
                    google_button, google_g, href, icon, image, listing_mark, loading_region, lockup, member_shell, note,
                    or_divider, public_shell, screen, seal, service_avatar, banner, topic_href, verified_badge)
@@ -265,19 +265,42 @@ def _():
                    + feed_end("capped", "That's the latest 60 stories. Choose a topic to see older ones."))
 
 
-def search_panel(term: str = "", *, state: str = "ready", close: str = "default.html") -> str:
-    """Site search under the masthead: topics and stories that match, or the latest stories."""
+def search_panel(term: str = "", *, state: str = "ready", close: str = "default.html", member: bool = False) -> str:
+    """Site search under the masthead: topics by name, then stories, events and listings close in meaning
+    (L2-090, L2-091), or the latest stories. The mock stands in for meaning with words in the text."""
     t = term.lower()
     topics = [i for i, label in TOPIC_LABEL.items() if t and t in label.lower()][:4]
-    hits = ([x for x in PUBLIC_STORIES if t in f'{x["title"]} {x.get("dek", "")} {x["author"]}'.lower()][:6]
+    hits = ([x for x in PUBLIC_STORIES if t in f'{x["title"]} {x.get("dek", "")}'.lower()][:6]
             if t else PUBLIC_STORIES[:4])
+    events = [e for e in EVENTS if t and t in f'{e["title"]} {e["summary"]}'.lower()][:4]
+    listings = [x for x in LISTINGS if t and t in f'{x["name"]} {x["tagline"]} {x["about"]}'.lower()][:4]
     chips = "".join(f'<li><a class="search-panel__topic" href="{topic_href(i)}">{TOPIC_LABEL[i]}</a></li>' for i in topics)
     chips_html = f'<ul class="search-panel__topics" aria-label="Matching topics">{chips}</ul>' if chips else ""
-    rows = "".join(f'<li><a class="search-panel__result" href="{story_link(x)}"><span class="search-panel__kicker">{topic_of(x)}</span>'
-                   f'<span class="search-panel__title">{x["title"]}</span></a></li>' for x in hits)
-    status = ("Stories" if hits else f"No stories match “{term}”") if t else "Latest stories"
-    body = f'{chips_html}<p class="search-panel__status" role="status">{status}</p>' + (
-        f'<ul class="search-panel__results">{rows}</ul>' if rows else "")
+
+    def row(link: str, kicker: str, title: str) -> str:
+        return (f'<li><a class="search-panel__result" href="{link}"><span class="search-panel__kicker">{kicker}</span>'
+                f'<span class="search-panel__title">{title}</span></a></li>')
+
+    def group(key: str, heading: str, rows: list[str]) -> str:
+        if not rows:
+            return ""
+        return (f'<h2 class="search-panel__heading" id="search-{key}">{heading}</h2>'
+                f'<ul class="search-panel__results" aria-labelledby="search-{key}">{"".join(rows)}</ul>')
+
+    join = href("join")
+    story_rows = [row(story_link(x), topic_of(x), x["title"]) for x in hits]
+    event_rows = [row(href("event-detail", "default") if member else join, f'{e["weekday"]}, {e["month"]} {e["day"]}', e["title"])
+                  for e in events]
+    listing_rows = [row(href("listing-profile", "default") if member else join, x["kind"], x["name"]) for x in listings]
+    if not t:
+        body = ('<p class="search-panel__status" role="status">Latest stories</p>'
+                f'<ul class="search-panel__results">{"".join(story_rows)}</ul>')
+    elif story_rows or event_rows or listing_rows:
+        body = (f'{chips_html}<p class="search-panel__status" role="status">Results</p>'
+                + group("stories", "Stories", story_rows) + group("events", "Events", event_rows)
+                + group("listings", "Listings", listing_rows))
+    else:
+        body = f'{chips_html}<p class="search-panel__status" role="status">Nothing matches “{term}”</p>'
     if state == "loading":
         body = ('<div class="search-panel__wait"><span class="spinner" role="status"><span class="spinner__ring" aria-hidden="true"></span>'
                 '<span>Searching…</span></span></div>')
@@ -292,7 +315,7 @@ def search_panel(term: str = "", *, state: str = "ready", close: str = "default.
         <label class="visually-hidden" for="site-search">Search Christian Fitness</label>
         <div class="search-panel__field">
           {icon("search", "icon--md")}
-          <input class="search-panel__input" id="site-search" type="search" name="q" autocomplete="off" placeholder="Search stories and topics"{value} autofocus>
+          <input class="search-panel__input" id="site-search" type="search" name="q" autocomplete="off" placeholder="Search stories, events and more"{value} autofocus>
         </div>
         {body}
       </div>
@@ -308,7 +331,7 @@ def _():
     return searching()
 
 
-@s("search-results", "Typing \"run\": up to four matching topics as pills, then up to six matching stories, each with its topic.")
+@s("search-results", "Typing \"run\": up to four matching topics as pills, then the stories (six), events (four) and listings (four) closest in meaning, each under its heading; a visitor's event or listing leads to Join.")
 def _():
     return searching("run")
 

@@ -83,8 +83,9 @@ A refusal is 429 ProblemDetails, which the panel shows as a failed search.
 - **Results** — a story leads to its page and shows its main topic and title. An event shows its
   title and date; a listing its name and kind. For a visitor an event and a listing lead to Join,
   as the front page's events do (`L2-001` AC5); for a member, to `/events/<id>` and
-  `/directory/<id>`. A kind with no result shows no list. The mocks draw stories only; the event
-  and listing rows are `<TO SUPPLY>` in `docs/mocks/` before the slice is built.
+  `/directory/<id>`. A kind with no result shows no list. Each kind sits under an `h2`
+  (`search-panel__heading`) that names its list (mock `pages/landing/search-results`; a member's in
+  `pages/topic-landing/member-search`). An event's kicker is its date, a listing's its kind.
 - **Disclosure** — the topic row's button is named "Search", then "Close search", with
   `aria-expanded` and `aria-controls`. Opening moves focus to the field. "Close search", or Escape
   in the panel or on the button, closes it and returns focus to the button. The panel is deferred,

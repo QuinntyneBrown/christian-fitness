@@ -14,6 +14,25 @@ LATEST = [("Church Sports", "A West End church turned its basement into a free g
           ("Pros", "Danielle Okafor on coaching strength without the shame")]
 HITS = [("Running", "Twelve GTA churches will run the Toronto Half as one team this fall"),
         ("Devotions", "Memorizing scripture one long run at a time")]
+EVENT_HITS = [("Sat, Apr 18", "Easter Sunrise 5K")]
+LISTING_HITS = [("Organization", "Lakeshore Runners Fellowship")]
+
+
+def groups(*named):
+    """Results under their headings: Stories, Events, Listings; a kind with none shows nothing."""
+    out = ""
+    for key, heading, rows in named:
+        if rows:
+            items = "".join(f"<li>{result(*r)}</li>" for r in rows)
+            out += (f'<h2 class="search-panel__heading" id="{key}">{heading}</h2>'
+                    f'<ul class="search-panel__results" aria-labelledby="{key}">{items}</ul>')
+    return out
+
+
+def found(uid):
+    return ('<ul class="search-panel__topics" aria-label="Matching topics"><li><a class="search-panel__topic" href="#top">Running</a></li></ul>'
+            '<p class="search-panel__status">Results</p>'
+            + groups((f"{uid}-s", "Stories", HITS), (f"{uid}-e", "Events", EVENT_HITS), (f"{uid}-l", "Listings", LISTING_HITS)))
 
 
 def panel(uid, *, term="", status="Latest stories", rows=LATEST, topics=(), body=None, h="24rem"):
@@ -26,7 +45,7 @@ def panel(uid, *, term="", status="Latest stories", rows=LATEST, topics=(), body
     inner = (f'<div class="search-panel__inner" role="search" aria-label="Site, example {uid}">'
              f'<label class="visually-hidden" for="{uid}-q">Search Christian Fitness</label>'
              f'<div class="search-panel__field">{icon("search", "icon--md")}<input class="search-panel__input" id="{uid}-q" type="search" '
-             f'placeholder="Search stories and topics"{value}></div>{body}</div>')
+             f'placeholder="Search stories, events and more"{value}></div>{body}</div>')
     return FRAME.format(h=h, inner=inner, label="")
 
 
@@ -37,24 +56,25 @@ FAILED = (f'<div class="search-panel__wait"><div class="inline-error" role="aler
           '<button class="inline-error__retry" type="button">Try again</button></div></div></div>')
 
 SPEC = {
-    "lead": "Site search opens as a panel under the masthead: type, and matching topics and stories appear without leaving the page.",
-    "meta": ["Status: new", "<code>role=\"search\"</code> disclosure", "Stories and topics"],
-    "overview": """<p>The search button at the far right of the <a href="masthead.html">masthead</a>'s topic row opens the panel and becomes Close search. Before anything is typed it lists the four latest stories; as the reader types it shows up to four matching topics and six matching stories.</p>
+    "lead": "Site search opens as a panel under the masthead: type, and matching topics, then the stories, events and listings closest in meaning, appear without leaving the page.",
+    "meta": ["Status: new", "<code>role=\"search\"</code> disclosure", "Stories, events, listings and topics"],
+    "overview": """<p>The search button at the far right of the <a href="masthead.html">masthead</a>'s topic row opens the panel and becomes Close search. Before anything is typed it lists the four latest stories; as the reader types it shows up to four topics whose name matches, then, each under its heading, up to six stories, four events and four listings closest in meaning to the words.</p>
 <p>A signed-in member opens the same panel from the member topic row on stories and topic pages. It is a disclosure, not a dialog: the page stays readable and nothing is trapped.</p>""",
     "anatomy": {
-        "figure": panel("an", term="run", status="Stories", rows=HITS, topics=["Running"]),
+        "figure": panel("an", term="run", body=found("an"), h="30rem"),
         "callouts": [(75, 18), (35, 31), (35, 42), (3, 50), (97, 50)],
         "parts": [
             ("Field", "<code>.search-panel__field</code>: icon and a large <code>type=\"search\"</code> input over a 2px rule."),
             ("Matching topics", "<code>.search-panel__topic</code> pills; absent when none match."),
-            ("Status", "<code>.search-panel__status</code>: \"Latest stories\", \"Stories\" or \"No stories match …\"."),
-            ("Kicker", "<code>.search-panel__kicker</code>, the story's topic."),
-            ("Result", "<code>.search-panel__result</code>, one link per story."),
+            ("Status", "<code>.search-panel__status</code>: \"Latest stories\", \"Results\" or \"Nothing matches …\"."),
+            ("Heading", "<code>.search-panel__heading</code>: Stories, Events or Listings, naming the list below it."),
+            ("Kicker", "<code>.search-panel__kicker</code>: a story's topic, an event's date or a listing's kind."),
+            ("Result", "<code>.search-panel__result</code>, one link per story, event or listing."),
         ],
     },
     "variants": "<h3>Latest stories</h3>" + ex(panel("v1"), "Nothing typed yet.", True)
-    + "<h3>Results</h3>" + ex(panel("v2", term="run", status="Stories", rows=HITS, topics=["Running"]), "Topics, then stories.", True)
-    + "<h3>No results</h3>" + ex(panel("v3", term="pickleball", status="No stories match “pickleball”", rows=[], h="9rem"), "The status names the words typed.", True),
+    + "<h3>Results</h3>" + ex(panel("v2", term="run", body=found("v2"), h="30rem"), "Topics, then stories, events and listings, each under its heading.", True)
+    + "<h3>No results</h3>" + ex(panel("v3", term="pickleball", status="Nothing matches “pickleball”", rows=[], h="9rem"), "The status names the words typed.", True),
     "sizes": "<p>One size: full width under the masthead, content up to <code>--layout-measure</code>; at most the height left under the masthead, scrolling inside itself.</p>",
     "states": {
         "intro": "<p>Latest, results and no results above; loading and failed below. The field stays editable in all of them.</p>",
@@ -63,7 +83,7 @@ SPEC = {
             ("Result", result("Running", "Twelve GTA churches will run the Toronto Half", "{a}")),
         ]) + "<h3>Loading</h3>" + ex(panel("st1", term="run", body=WAIT, h="12rem"), "A spinner under the field.")
         + "<h3>Failed</h3>" + ex(panel("st2", term="run", body=FAILED, h="16rem"), "The words stay, with Try again."),
-        "themes": themes(panel("th", term="run", status="Stories", rows=HITS, topics=["Running"]), "block"),
+        "themes": themes(panel("th", term="run", body=found("th"), h="30rem"), "block"),
         "notes": "<ul><li>The focused field turns its rule to <code>--color-focus-ring</code> and doubles it, in place of an outline around the input.</li></ul>",
     },
     "responsive": "<ul><li><b>Below 640px</b>: each result stacks its topic over its title; padding 16px.</li><li><b>From 640px</b>: the topic sits in a fixed column beside the title; padding 24px.</li></ul>",
@@ -72,7 +92,7 @@ SPEC = {
         "pattern": "<p>The button carries <code>aria-expanded</code> and <code>aria-controls</code>. The panel is a <code>role=\"search\"</code> landmark. The status line is a live region (<code>role=\"status\"</code>), so results are announced without moving focus.</p>",
         "keys": [
             (kbd("Enter") + " / " + kbd("Space"), "On the search button, opens or closes the panel."),
-            (kbd("Tab"), "From the field through the topic pills, then the results."),
+            (kbd("Tab"), "From the field through the topic pills, then the results, kind by kind."),
             (kbd("Esc"), "Closes the panel and returns focus to the search button."),
         ],
         "focus": "<p>Opening moves focus to the field. Closing returns it to the button.</p>",
@@ -80,6 +100,7 @@ SPEC = {
         "pairs": [
             ("Result title", "--color-fg-default", "--color-bg-surface-raised", 4.5),
             ("Kicker", "--color-fg-accent", "--color-bg-surface-raised", 4.5),
+            ("Heading", "--color-fg-muted", "--color-bg-surface-raised", 4.5),
             ("Status and placeholder", "--color-fg-muted", "--color-bg-surface-raised", 4.5),
             ("Topic pill", "--color-fg-accent", "--color-accent-subtle", 4.5),
             ("Focused rule", "--color-focus-ring", "--color-bg-surface-raised", 3),
@@ -87,9 +108,9 @@ SPEC = {
         "motion": "<p>Fades in over <code>--duration-base</code>; reduced motion shows it at once.</p>",
         "touch": "<p>The field, pills and results are at least 44px tall.</p>",
     },
-    "content": "<ul><li>Placeholder: \"Search stories and topics\".</li><li>No results: \"No stories match “…”\", with the reader's words as text, never as HTML.</li></ul>",
+    "content": "<ul><li>Placeholder: \"Search stories, events and more\".</li><li>Headings: \"Stories\", \"Events\", \"Listings\"; a kind with no result has no heading.</li><li>An event's kicker is its date (\"Sat, Apr 18\"); a listing's, its kind.</li><li>No results: \"Nothing matches “…”\", with the reader's words as text, never as HTML.</li></ul>",
     "dodont": [
-        ("do", panel("do1", term="pickleball", status="No stories match “pickleball”", rows=[], h="9rem"), "Keep the words and say nothing matched."),
+        ("do", panel("do1", term="pickleball", status="Nothing matches “pickleball”", rows=[], h="9rem"), "Keep the words and say nothing matched."),
         ("dont", panel("dont1", term="pickleball", body="", h="7rem"), "An empty panel: the reader cannot tell a miss from a wait."),
         ("do", panel("do2", term="run", body=FAILED, h="16rem"), "A failure keeps the words and offers a retry."),
         ("dont", panel("dont2", term="run", status="Error: request failed (500)", rows=[], h="9rem"), "The server's own words."),
@@ -108,26 +129,29 @@ SPEC = {
     <label class="visually-hidden" for="site-search">Search Christian Fitness</label>
     <div class="search-panel__field">
       <svg class="icon icon--md" aria-hidden="true">…</svg>
-      <input class="search-panel__input" id="site-search" type="search" placeholder="Search stories and topics">
+      <input class="search-panel__input" id="site-search" type="search" placeholder="Search stories, events and more">
     </div>
     <ul class="search-panel__topics" aria-label="Matching topics"><li><a class="search-panel__topic" href="/topics/running">Running</a></li></ul>
-    <p class="search-panel__status" role="status">Stories</p>
-    <ul class="search-panel__results">
+    <p class="search-panel__status" role="status">Results</p>
+    <h2 class="search-panel__heading" id="search-stories">Stories</h2>
+    <ul class="search-panel__results" aria-labelledby="search-stories">
       <li><a class="search-panel__result" href="/stories/…"><span class="search-panel__kicker">Running</span><span class="search-panel__title">…</span></a></li>
     </ul>
+    <h2 class="search-panel__heading" id="search-events">Events</h2>
+    <ul class="search-panel__results" aria-labelledby="search-events">…</ul>
   </div>
 </div>''',
         "classes": [
             ("<code>.search-panel</code> <code>__inner</code> <code>__field</code> <code>__input</code>", "The panel and its field."),
             ("<code>__topics</code> <code>__topic</code>", "Matching topics."),
-            ("<code>__status</code> <code>__results</code> <code>__result</code> <code>__kicker</code> <code>__title</code>", "The list."),
+            ("<code>__status</code> <code>__heading</code> <code>__results</code> <code>__result</code> <code>__kicker</code> <code>__title</code>", "The lists, one per kind."),
             ("<code>__wait</code>", "Holds the spinner or the inline error."),
         ],
     },
     "sources": {
         "mocks": [
             mock("pages/landing/search", "latest stories"),
-            mock("pages/landing/search-results", "topics and stories"),
+            mock("pages/landing/search-results", "topics, stories, events and listings"),
             mock("pages/landing/search-no-results", "no match"),
             mock("pages/landing/search-loading", "searching"),
             mock("pages/landing/search-failed", "failed, with retry"),
