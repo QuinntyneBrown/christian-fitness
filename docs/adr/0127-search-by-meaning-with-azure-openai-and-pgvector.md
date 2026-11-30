@@ -55,6 +55,12 @@ before the new code is served (`L2-041`).
   `PgvectorSimilarSearch` is therefore not covered by the acceptance tests; how it is proven is
   not yet decided.
 
+- **Region and tier.** The resource `oai-christian-fitness` is in Canada Central, with the model
+  deployed as `GlobalStandard`, the only tier Azure offers for `text-embedding-3-small` there. The
+  resource and its data at rest stay in Canada. Azure may process each request in any of its regions,
+  whether the request carries published text or the words a member searched for. The owner accepted
+  this on 2026-11-29.
+
 ## Alternatives considered
 
 - **Azure AI Search.** It offers vector and hybrid search as a service, but adds a second store to
