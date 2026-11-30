@@ -27,8 +27,10 @@ public sealed class SchedulerLeaseTests(StoriesFactory factory) : IClassFixture<
         factory.Time.Advance(TimeSpan.FromMinutes(5));
         var story = await factory.PutStoryAsync("Lease story", StoryStatus.Scheduled, at: factory.Time.GetUtcNow().AddHours(-1), publishAt: factory.Time.GetUtcNow().AddSeconds(10));
 
+        // Held, nothing yet due. Other jobs' counts (such as items embedded for search) depend on
+        // what other tests of the class left in the shared store, so only the lease and publishing count.
         var held = await first.TickAsync(TestContext.Current.CancellationToken);
-        Assert.Equal(new PublishingTick(true, 0), held);
+        Assert.Equal((true, 0), (held.Held, held.Published));
 
         factory.Time.Advance(TimeSpan.FromSeconds(30));
         var skipped = await second.TickAsync(TestContext.Current.CancellationToken);
