@@ -27,7 +27,7 @@ public static class InfrastructureServiceCollectionExtensions
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("Default");
-        services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
+        services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString, npgsql => npgsql.UseVector()));
         services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
         services.AddSingleton<IPasswordHasherService, IdentityPasswordHasher>();
         services.TryAddSingleton(TimeProvider.System);
@@ -40,6 +40,12 @@ public static class InfrastructureServiceCollectionExtensions
         // The member app's shell for a story's address, read over loopback (ADR 0105).
         services.AddHttpClient(HttpStoryShell.ClientName, client => client.Timeout = TimeSpan.FromSeconds(5));
         services.AddSingleton<IStoryShell, HttpStoryShell>();
+        // Site search by meaning: Azure OpenAI embeddings ranked with pgvector (ADR 0127).
+        services.Configure<ChristianFitness.Application.Search.SearchOptions>(configuration.GetSection(ChristianFitness.Application.Search.SearchOptions.Section));
+        services.Configure<Search.EmbeddingsOptions>(configuration.GetSection(Search.EmbeddingsOptions.Section));
+        services.AddHttpClient(Search.AzureOpenAiEmbeddings.ClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
+        services.AddSingleton<ChristianFitness.Application.Search.IEmbeddings, Search.AzureOpenAiEmbeddings>();
+        services.AddScoped<ChristianFitness.Application.Search.ISimilarSearch, Search.PgvectorSimilarSearch>();
         services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database", tags: [HealthTags.Ready]);
         return services;
     }

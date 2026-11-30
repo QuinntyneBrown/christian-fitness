@@ -95,6 +95,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     /// <summary>The signed-in sessions (<see cref="Security.DatabaseTicketStore"/>); only the cookie scheme reads them.</summary>
     public DbSet<SessionRecord> Sessions => Set<SessionRecord>();
 
+    public DbSet<ChristianFitness.Domain.Search.SearchEmbedding> SearchEmbeddings => Set<ChristianFitness.Domain.Search.SearchEmbedding>();
+
     public Task<bool> CanConnectAsync(CancellationToken cancellationToken) =>
         Database.CanConnectAsync(cancellationToken);
 
@@ -102,6 +104,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     {
         // Trigram indexes serve the directory's "contains" search (ADR 0082).
         modelBuilder.HasPostgresExtension("pg_trgm");
+        // pgvector keeps site search's embeddings (ADR 0127).
+        modelBuilder.HasPostgresExtension("vector");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }

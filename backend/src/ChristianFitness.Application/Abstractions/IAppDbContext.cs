@@ -96,6 +96,9 @@ public interface IAppDbContext
     /// <summary>The stories Admins write; for now only each one's byline (ADR 0094).</summary>
     DbSet<Story> Stories { get; }
 
+    /// <summary>The embeddings site search ranks by meaning (L2-091; ADR 0127).</summary>
+    DbSet<ChristianFitness.Domain.Search.SearchEmbedding> SearchEmbeddings { get; }
+
     /// <summary>The exclusive, expiring rights to run scheduled work (ADR 0069, ADR 0104).</summary>
     DbSet<SchedulerLease> SchedulerLeases { get; }
     /// <summary>The events staff picked to promote, with the note and who and when (L2-072 AC13; ADR 0098).</summary>

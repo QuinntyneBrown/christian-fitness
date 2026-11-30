@@ -56,6 +56,9 @@ public class ApiFactory : WebApplicationFactory<Program>
     /// <summary>Members' data archives, kept in memory (ADR 0117).</summary>
     public InMemoryArchiveStore Archives { get; } = new();
 
+    /// <summary>Azure OpenAI, faked: site search and its index never leave the process (ADR 0127).</summary>
+    public Search.FakeEmbeddings Embeddings { get; } = new();
+
     /// <summary>Google, faked: both apps' OpenID Connect schemes talk to it, never to Google (ADR 0099).</summary>
     public FakeGoogle Google { get; } = new();
 
@@ -86,6 +89,10 @@ public class ApiFactory : WebApplicationFactory<Program>
             services.AddSingleton<IFeedbackScreenshotStore>(Screenshots);
             services.RemoveAll<IArchiveStore>();
             services.AddSingleton<IArchiveStore>(Archives);
+            services.RemoveAll<ChristianFitness.Application.Search.IEmbeddings>();
+            services.AddSingleton<ChristianFitness.Application.Search.IEmbeddings>(Embeddings);
+            services.RemoveAll<ChristianFitness.Application.Search.ISimilarSearch>();
+            services.AddScoped<ChristianFitness.Application.Search.ISimilarSearch, Search.InMemorySimilarSearch>();
             services.AddHttpClient(GoogleAuthentication.PhotoClient).ConfigurePrimaryHttpMessageHandler(Google.PhotoHandler);
             // No background service in the shared host (AGENTS.md): nothing is queued to deliver, and
             // no publishing clock ticks unless a fixture runs one (PublishingClockTests).

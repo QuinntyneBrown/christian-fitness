@@ -11,6 +11,6 @@ internal sealed class DesignTimeAppDbContextFactory : IDesignTimeDbContextFactor
 {
     public AppDbContext CreateDbContext(string[] args) =>
         new(new DbContextOptionsBuilder<AppDbContext>()
-            .UseNpgsql(Environment.GetEnvironmentVariable("ConnectionStrings__Default") ?? "Host=localhost;Database=christian_fitness")
+            .UseNpgsql(Environment.GetEnvironmentVariable("ConnectionStrings__Default") ?? "Host=localhost;Database=christian_fitness", npgsql => npgsql.UseVector())
             .Options);
 }
