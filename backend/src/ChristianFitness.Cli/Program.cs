@@ -16,7 +16,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 // cf: the Christian Fitness CLI. The API never migrates on startup (L2-041 AC1); a release runs
-// `cf migrate`, then `cf seed`, then starts the API. Settings: docs/operations/settings.md.
+// `cf migrate`, then `cf seed`, then `cf embed`, then starts the API. Settings: docs/operations/settings.md.
 const string Usage = """
     Usage: cf <command>
 
@@ -24,8 +24,11 @@ const string Usage = """
       migrate           Apply the pending database migrations.
       seed              Insert the seed data that is missing, remove the mock bylines once and import the
                         shipped content that is missing; a second run changes nothing. Sends no email.
+      embed             Make the search embedding of every published story, event and listing that has
+                        none or whose text changed; a second run makes none. Never fails the release.
 
-    Settings (environment variables): ConnectionStrings__Default; for seed also
+    Settings (environment variables): ConnectionStrings__Default; for embed also
+    Search__Embeddings__Endpoint, Search__Embeddings__Deployment and Search__Embeddings__ApiKey; for seed also
     Seed__AdminEmail (the first Admin's Google Workspace account; without it no
     Admin is made and the rest is seeded) and optionally Seed__AdminName; Seed__DirectorySamples=true adds the sample directory listings.
     """;
@@ -35,7 +38,7 @@ var announce = command == "announce-legal-change";
 var version = default(DateOnly);
 if ((announce && (args.Length != 3 || args[1] is not ("privacy" or "terms") ||
     !DateOnly.TryParseExact(args[2], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out version))) ||
-    command is not ("migrate" or "seed" or "announce-legal-change"))
+    command is not ("migrate" or "seed" or "embed" or "announce-legal-change"))
 {
     await Console.Error.WriteLineAsync(Usage).ConfigureAwait(false);
     return 1;
@@ -116,6 +119,35 @@ if (announce)
         // Mail exceptions can include a recipient or SMTP credentials.
         await Console.Error.WriteLineAsync("Legal announcement failed. Check the schedule and mail configuration.").ConfigureAwait(false);
         return 3;
+    }
+}
+else if (command == "embed")
+{
+    // Every published item without a current embedding gets one; a second run makes none (L2-091 AC6).
+    // Azure OpenAI missing or failing does not fail the release: the publishing clock catches up (ADR 0127).
+    var indexer = scope.ServiceProvider.GetRequiredService<ChristianFitness.Application.Search.SearchIndexer>();
+    var made = 0;
+    while (true)
+    {
+        var result = await indexer.EmbedPendingAsync(32, CancellationToken.None).ConfigureAwait(false);
+        made += result.Made;
+        if (!result.Configured)
+        {
+            Console.WriteLine($"Embedded: none; Azure OpenAI is not configured, {result.Pending} item(s) wait for it.");
+            break;
+        }
+
+        if (result.Failed)
+        {
+            Console.WriteLine($"Embedded: {made}; Azure OpenAI unavailable, {result.Pending} item(s) left for the publishing clock.");
+            break;
+        }
+
+        if (result.Pending == 0)
+        {
+            Console.WriteLine($"Embedded: {made} item(s); none pending.");
+            break;
+        }
     }
 }
 else if (command == "migrate")

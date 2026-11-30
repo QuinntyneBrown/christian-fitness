@@ -3,20 +3,22 @@ using ChristianFitness.Application.News;
 using ChristianFitness.Application.Newsletter;
 using ChristianFitness.Application.Preferences;
 using ChristianFitness.Application.Scheduling;
+using ChristianFitness.Application.Search;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace ChristianFitness.Api.Scheduling;
 
 /// <summary>What one tick did: whether this replica held the lease, how many stories it published, subscriptions it purged, data archives it built and accounts it erased.</summary>
-public sealed record PublishingTick(bool Held, int Published, int Purged = 0, int Exported = 0, int Erased = 0);
+public sealed record PublishingTick(bool Held, int Published, int Purged = 0, int Exported = 0, int Erased = 0, int Embedded = 0);
 
 /// <summary>
 /// The API's one scheduler (ADR 0069, ADR 0104): every <see cref="Interval"/> of its
 /// <see cref="TimeProvider"/> it takes or renews the scheduler lease and, only while it holds it,
 /// runs each due job in a scope of its own: <see cref="PublishDueStoriesCommand"/>, then
 /// <see cref="PurgeNewsletterSubscriptionsCommand"/> (ADR 0110), then the newsletter's due issue,
-/// then <see cref="BuildDataExportsCommand"/> (ADR 0117), then <see cref="EraseAccountsCommand"/> (ADR 0118). A
+/// then <see cref="BuildDataExportsCommand"/> (ADR 0117), then <see cref="EraseAccountsCommand"/> (ADR 0118), then
+/// <see cref="EmbedPendingContentCommand"/> for site search (ADR 0127). A
 /// replica that cannot take the lease skips the tick, and one that loses it starts no more work.
 /// The lease lasts <see cref="LeaseDuration"/> from the holder's last tick, so another replica takes
 /// over within a minute of the holder stopping. A failed tick is logged by the exception's type only
@@ -85,7 +87,15 @@ public sealed partial class PublishingClock : BackgroundService
             using var eraseScope = _scopes.CreateScope();
             var erased = await eraseScope.ServiceProvider.GetRequiredService<ISender>()
                 .Send(new EraseAccountsCommand(), cancellationToken).ConfigureAwait(false);
-            return new PublishingTick(true, published, purged, exported, erased);
+            using var embedScope = _scopes.CreateScope();
+            var embedded = await embedScope.ServiceProvider.GetRequiredService<ISender>()
+                .Send(new EmbedPendingContentCommand(), cancellationToken).ConfigureAwait(false);
+            if (embedded is { Failed: true, Configured: true })
+            {
+                LogEmbeddingFailed(_logger, embedded.Pending);
+            }
+
+            return new PublishingTick(true, published, purged, exported, erased, embedded.Made);
         }
     }
 
@@ -140,6 +150,11 @@ public sealed partial class PublishingClock : BackgroundService
                 LogErased(_logger, tick.Erased);
             }
 
+            if (tick.Embedded > 0)
+            {
+                LogEmbedded(_logger, tick.Embedded);
+            }
+
             Ticked?.Invoke(this, tick);
         }
     }
@@ -156,6 +171,13 @@ public sealed partial class PublishingClock : BackgroundService
     // The count only: never whose archive, nor what it holds (L2-066 AC10).
     [LoggerMessage(Level = LogLevel.Information, Message = "The publishing clock built {Count} data archives")]
     private static partial void LogExported(ILogger logger, int count);
+
+    // Counts only: never the text embedded (L2-091 AC7).
+    [LoggerMessage(Level = LogLevel.Information, Message = "The publishing clock embedded {Count} items for search")]
+    private static partial void LogEmbedded(ILogger logger, int count);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Embeddings unavailable; {Pending} items wait for search")]
+    private static partial void LogEmbeddingFailed(ILogger logger, int pending);
 
     // The count only: never whose account (ADR 0118).
     [LoggerMessage(Level = LogLevel.Information, Message = "The publishing clock erased {Count} deleted accounts")]

@@ -8,6 +8,9 @@ namespace ChristianFitness.Application.Search;
 /// </summary>
 public interface IEmbeddings
 {
+    /// <summary>Whether the deployment names the model; until it does, nothing is embedded or searched.</summary>
+    bool IsConfigured { get; }
+
     /// <summary>One embedding per text, in the same order.</summary>
     Task<IReadOnlyList<float[]>> EmbedAsync(IReadOnlyList<string> texts, CancellationToken cancellationToken);
 }

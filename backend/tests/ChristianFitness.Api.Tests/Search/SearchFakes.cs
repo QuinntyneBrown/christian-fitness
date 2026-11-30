@@ -8,7 +8,7 @@ namespace ChristianFitness.Api.Tests.Search;
 
 /// <summary>
 /// Azure OpenAI, faked (ADR 0127): each text a test names has the vector it gives; any other text
-/// has a vector of its own made from its hash, so it is close to nothing. It records every text it
+/// has a vector of its own made from its hash, outside the dimensions tests use, so it is close to nothing they name. It records every text it
 /// was asked for, and fails every call while <see cref="Failing"/>.
 /// </summary>
 public sealed class FakeEmbeddings : IEmbeddings
@@ -18,6 +18,8 @@ public sealed class FakeEmbeddings : IEmbeddings
     public ConcurrentQueue<string> Asked { get; } = new();
 
     public bool Failing { get; set; }
+
+    public bool IsConfigured => true;
 
     public void Give(string text, params float[] vector) => _vectors[text] = vector;
 
@@ -44,7 +46,8 @@ public sealed class FakeEmbeddings : IEmbeddings
         }
 
         var hash = (uint)StringComparer.Ordinal.GetHashCode(text);
-        return [0, 0, 0, 1 + (hash % 97), 1 + (hash % 89)];
+        // Past the 12 dimensions tests rank along, so close to none of them.
+        return [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 + (hash % 97), 1 + (hash % 89)];
     }
 }
 
