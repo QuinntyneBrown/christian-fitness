@@ -219,7 +219,7 @@ def _():
 
 @s("member-search", "Derived: a member has searched for \"run\": the same panel as a visitor's, under the topic row.")
 def _():
-    return topic_page("strength", member=True, search=search_panel("run", close="member.html"))
+    return topic_page("strength", member=True, search=search_panel("run", close="member.html", member=True))
 
 
 @s("member-error", "Derived: a member's topic stories failed to load: Try again only, with no Latest stories link; the menu, popular topics and search still work.")
