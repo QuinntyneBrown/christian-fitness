@@ -1,4 +1,6 @@
 using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using ChristianFitness.Application.Search;
 using Microsoft.Extensions.Options;
@@ -47,7 +49,9 @@ public sealed class AzureOpenAiEmbeddings(IHttpClientFactory clients, IOptions<E
         }
 
         var address = new Uri(settings.Endpoint!, $"openai/deployments/{Uri.EscapeDataString(settings.Deployment!)}/embeddings?api-version={ApiVersion}");
-        using var request = new HttpRequestMessage(HttpMethod.Post, address) { Content = JsonContent.Create(new EmbeddingsRequest(texts)) };
+        // Buffered, so the request carries its length.
+        using var content = new StringContent(JsonSerializer.Serialize(new EmbeddingsRequest(texts)), Encoding.UTF8, "application/json");
+        using var request = new HttpRequestMessage(HttpMethod.Post, address) { Content = content };
         request.Headers.Add("api-key", settings.ApiKey);
         try
         {
