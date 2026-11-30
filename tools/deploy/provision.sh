@@ -27,6 +27,8 @@ DEPLOY_IDENTITY=id-christian-fitness-deploy
 ACS=acs-christian-fitness
 EMAIL_SERVICE=acs-email-christian-fitness
 SMTP_APP=christian-fitness-smtp
+OPENAI=oai-christian-fitness
+EMBEDDING_DEPLOYMENT=text-embedding-3-small
 # The first Admin's Google Workspace account (ADR 0100); without it `cf seed` makes no Admin (ADR 0111).
 ADMIN_EMAIL=${ADMIN_EMAIL:?Set ADMIN_EMAIL to the first Admin's @christian.fitness account}
 ADMIN_NAME=${ADMIN_NAME:-Christian Fitness Admin}
@@ -167,6 +169,18 @@ if ! exists az containerapp show --name "$APP" --resource-group "$RG"; then
 fi
 smtp_username="$ACS.$smtp_client.$TENANT"
 
+echo "== Azure OpenAI for site search (ADR 0127)"
+exists az cognitiveservices account show --name "$OPENAI" --resource-group "$RG" ||
+  az cognitiveservices account create --name "$OPENAI" --resource-group "$RG" --location "$LOCATION" \
+    --kind OpenAI --sku S0 --custom-domain "$OPENAI" --yes --output none
+exists az cognitiveservices account deployment show --name "$OPENAI" --resource-group "$RG" \
+    --deployment-name "$EMBEDDING_DEPLOYMENT" ||
+  az cognitiveservices account deployment create --name "$OPENAI" --resource-group "$RG" \
+    --deployment-name "$EMBEDDING_DEPLOYMENT" --model-name text-embedding-3-small --model-version 1 \
+    --model-format OpenAI --sku-name Standard --sku-capacity 120 --output none
+openai_endpoint=$(az cognitiveservices account show --name "$OPENAI" --resource-group "$RG" --query properties.endpoint --output tsv)
+openai_key=$(az cognitiveservices account keys list --name "$OPENAI" --resource-group "$RG" --query key1 --output tsv)
+
 echo "== Container Apps environment, app and release job"
 exists az containerapp env show --name "$ENVIRONMENT" --resource-group "$RG" ||
   az containerapp env create --name "$ENVIRONMENT" --resource-group "$RG" --location "$LOCATION" --output none
@@ -201,6 +215,13 @@ elif [ -n "$owner_password" ]; then
   az containerapp job secret set --name "$RELEASE_JOB" --resource-group "$RG" --output none \
     --secrets "db-owner-connection=Host=$host;Port=5432;Database=$DATABASE;Username=cf_owner;Password=$owner_password;SSL Mode=Require"
 fi
+
+# The key is set again on every run, so a rotated key reaches the app and the release job.
+az containerapp secret set --name "$APP" --resource-group "$RG" --output none --secrets "openai-key=$openai_key"
+az containerapp job secret set --name "$RELEASE_JOB" --resource-group "$RG" --output none --secrets "openai-key=$openai_key"
+az containerapp job update --name "$RELEASE_JOB" --resource-group "$RG" --output none \
+    --set-env-vars "Search__Embeddings__Endpoint=$openai_endpoint" "Search__Embeddings__Deployment=$EMBEDDING_DEPLOYMENT" \
+    "Search__Embeddings__ApiKey=secretref:openai-key"
 
 fqdn=$(az containerapp show --name "$APP" --resource-group "$RG" --query properties.configuration.ingress.fqdn --output tsv)
 verification=$(az containerapp show --name "$APP" --resource-group "$RG" --query properties.customDomainVerificationId --output tsv)

@@ -63,6 +63,15 @@ properties:
           # Named in every newsletter email's footer (L2-058 AC4; ADR 0110).
           - name: Organisation__PostalAddress
             value: 2091 Hurontario Street, Mississauga, Ontario, L5A 4E6
+          # Site search (ADR 0127): the Azure OpenAI resource and deployment provision.sh makes.
+          - name: Search__Embeddings__Endpoint
+            value: https://oai-christian-fitness.openai.azure.com/
+          - name: Search__Embeddings__Deployment
+            value: text-embedding-3-small
+          - name: Search__Embeddings__ApiKey
+            secretRef: openai-key
+          - name: Search__MinimumSimilarity
+            value: "0.3"
         volumeMounts:
           - volumeName: data
             mountPath: /data

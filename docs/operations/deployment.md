@@ -45,7 +45,7 @@ A commit reaches `main`; `CI` runs; when it is green, `Deploy` (`.github/workflo
    both apps) and pushes them to the registry, tagged with the commit;
 2. adds the extensions the migrations create (`POSTGRES_EXTENSIONS`, today `PG_TRGM`) to the
    database server's `azure.extensions` allow-list, keeping any already there;
-3. starts the release job, which runs `cf migrate`, then `cf seed`, and waits for it (`cf seed`
+3. starts the release job, which runs `cf migrate`, then `cf seed`, then `cf embed` (site search, ADR 0127; it never fails the release), and waits for it (`cf seed`
    also imports the shipped content and sends no email; see the [content guide](../content/README.md));
 4. applies `tools/deploy/containerapp.yaml` as a new revision and waits for its probes;
 5. asks the new revision for the member app's page and for `/api/public/events/upcoming`.
@@ -78,7 +78,7 @@ not held to `public-reads`.
 | Resource                                  | Purpose                                                                 |
 | ----------------------------------------- | ----------------------------------------------------------------------- |
 | `ca-christian-fitness` (container app)    | One replica: `web` (nginx, port 8080, behind the ingress) and `api` (port 5000, reached only by nginx) |
-| `caj-christian-fitness-release` (job)     | `cf migrate` and `cf seed`, as the schema owner `cf_owner`              |
+| `caj-christian-fitness-release` (job)     | `cf migrate`, `cf seed` and `cf embed`, as the schema owner `cf_owner`  |
 | `psql-christian-fitness`                  | PostgreSQL; database `christian_fitness`; the API signs in as `cf_api`  |
 | `stchristianfitness`, share `cfdata`      | Mounted at `/data`: `keys` (Data Protection) and `images` (event images) |
 | `crchristianfitness`                      | The image registry                                                      |
@@ -149,3 +149,12 @@ repository variables (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_
 | TXT   | `@`                                   | the email domain's verification value, and one SPF record: `v=spf1 include:spf.protection.outlook.com include:spf.efwd.registrar-servers.com -all` (Azure verifies SPF only when it ends in `-all`) |
 | CNAME | `selector1-azurecomm-prod-net._domainkey`, `selector2-azurecomm-prod-net._domainkey` | the email domain's DKIM targets |
 | MX    | `@`                                   | the registrar's mail forwarding (incoming mail only)     |
+
+## Site search (ADR 0127)
+
+`tools/deploy/provision.sh` makes the Azure OpenAI resource `oai-christian-fitness` with a
+`text-embedding-3-small` deployment, and sets its key as the `openai-key` secret of the app and the
+release job. The app's template names that secret, so **run provision.sh once before the first deploy
+that carries search**; until then `az containerapp update` refuses the template. The release adds
+`VECTOR` to the server's `azure.extensions` before `cf migrate` creates the extension. Rerunning
+provision.sh after rotating the key carries the new key to both.

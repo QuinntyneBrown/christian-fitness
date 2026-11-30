@@ -28,7 +28,7 @@ env:
   RELEASE_JOB: caj-christian-fitness-release
   POSTGRES: psql-christian-fitness
   # The extensions the migrations create, upper case and space-separated, as azure.extensions names them.
-  POSTGRES_EXTENSIONS: PG_TRGM
+  POSTGRES_EXTENSIONS: PG_TRGM VECTOR
 
 jobs:
   deploy:
@@ -74,7 +74,7 @@ jobs:
           done
 
       # cf migrate creates the extensions the schema uses (pg_trgm for the directory's search,
-      # ADR 0082). Azure's flexible server refuses CREATE EXTENSION, even for a trusted extension,
+      # ADR 0082; vector for site search, ADR 0127). Azure's flexible server refuses CREATE EXTENSION, even for a trusted extension,
       # unless the extension is in its azure.extensions allow-list, so the release adds any that are
       # missing and keeps the ones already there. The parameter is dynamic: no restart.
       - name: Allow the database's extensions
