@@ -30,7 +30,7 @@ SMTP_APP=christian-fitness-smtp
 OPENAI=oai-christian-fitness
 EMBEDDING_DEPLOYMENT=text-embedding-3-small
 # The first Admin's Google Workspace account (ADR 0100); without it `cf seed` makes no Admin (ADR 0111).
-ADMIN_EMAIL=${ADMIN_EMAIL:?Set ADMIN_EMAIL to the first Admin's @christian.fitness account}
+ADMIN_EMAIL=${ADMIN_EMAIL:?Set ADMIN_EMAIL to the first Admin account at christian.fitness}
 ADMIN_NAME=${ADMIN_NAME:-Christian Fitness Admin}
 PLACEHOLDER=docker.io/nginxinc/nginx-unprivileged:1.29-alpine
 
@@ -112,8 +112,8 @@ exists az postgres flexible-server show --name "$POSTGRES" --resource-group "$RG
     --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 17 \
     --admin-user cf_owner --admin-password "$(secret)" \
     --public-access 0.0.0.0 --yes --output none
-exists az postgres flexible-server db show --server-name "$POSTGRES" --resource-group "$RG" --name "$DATABASE" ||
-  az postgres flexible-server db create --server-name "$POSTGRES" --resource-group "$RG" --name "$DATABASE" --output none
+exists az postgres flexible-server db show --server-name "$POSTGRES" --resource-group "$RG" --database-name "$DATABASE" ||
+  az postgres flexible-server db create --server-name "$POSTGRES" --resource-group "$RG" --database-name "$DATABASE" --output none
 host="$POSTGRES.postgres.database.azure.com"
 # The passwords live only in the app's and the job's secrets. While either is still to be made,
 # both roles get new ones here; afterwards they are never read back or changed.
@@ -170,6 +170,8 @@ fi
 smtp_username="$ACS.$smtp_client.$TENANT"
 
 echo "== Azure OpenAI for site search (ADR 0127)"
+# Canada Central offers the model only as GlobalStandard: the resource stays in Canada, and Azure may
+# process a request (published text, or what a member searched for) in any of its regions (ADR 0127).
 exists az cognitiveservices account show --name "$OPENAI" --resource-group "$RG" ||
   az cognitiveservices account create --name "$OPENAI" --resource-group "$RG" --location "$LOCATION" \
     --kind OpenAI --sku S0 --custom-domain "$OPENAI" --yes --output none
@@ -177,7 +179,7 @@ exists az cognitiveservices account deployment show --name "$OPENAI" --resource-
     --deployment-name "$EMBEDDING_DEPLOYMENT" ||
   az cognitiveservices account deployment create --name "$OPENAI" --resource-group "$RG" \
     --deployment-name "$EMBEDDING_DEPLOYMENT" --model-name text-embedding-3-small --model-version 1 \
-    --model-format OpenAI --sku-name Standard --sku-capacity 120 --output none
+    --model-format OpenAI --sku-name GlobalStandard --sku-capacity 120 --output none
 openai_endpoint=$(az cognitiveservices account show --name "$OPENAI" --resource-group "$RG" --query properties.endpoint --output tsv)
 openai_key=$(az cognitiveservices account keys list --name "$OPENAI" --resource-group "$RG" --query key1 --output tsv)
 
