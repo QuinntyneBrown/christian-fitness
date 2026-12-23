@@ -1,0 +1,270 @@
+{
+  "asOf": "2026-12-23",
+  "timeZone": "America/Toronto",
+  "windowStart": "2026-11-24",
+  "windowEnd": "2026-12-23",
+  "items": [
+    {
+      "id": "2026-12-22-belzberg-san-diego-half",
+      "title": "How Jade Belzberg went from a 100-miler to a half-marathon win",
+      "category": "Training",
+      "tags": [
+        "running",
+        "trail-running",
+        "half-marathon",
+        "canada"
+      ],
+      "community": "fitness",
+      "summary": "After the Javelina 100, Canada’s Jade Belzberg took time off in November, then mixed easy runs with lifting and cross-training. She told Canadian Running she fit in just two longer interval sessions before winning the women’s race at the San Diego Holiday Half in 1:14:43.",
+      "sourceUrl": "https://runningmagazine.ca/sections/runs-races/this-canadian-went-from-a-100-mile-trail-race-to-a-half-marathon-win/",
+      "publisher": "Canadian Running Magazine",
+      "publishedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
+      "additionalSources": [
+        "https://world-track.org/2026/12/2026-san-diego-holiday-half-marathon-results-carvajal-belzberg/"
+      ]
+    },
+    {
+      "id": "2026-12-22-treadmill-walking-recovery",
+      "title": "Heart and breathing rates stayed higher during the treadmill cool-down",
+      "category": "Training",
+      "tags": [
+        "recovery",
+        "active-recovery",
+        "treadmill"
+      ],
+      "community": "fitness",
+      "summary": "Researchers analysed 670 treadmill tests from 584 people. When oxygen use was below 55% of the peak for that test, average heart and breathing rates were higher during the walking cool-down than at the start of exercise.",
+      "sourceUrl": "https://www.mdpi.com/2306-5354/14/1/5",
+      "publisher": "Bioengineering",
+      "publishedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
+      "additionalSources": [
+        "https://www.physionet.org/content/treadmill-exercise-cardioresp/1.0.0/"
+      ]
+    },
+    {
+      "id": "2026-12-21-intervals-steady-heart-rate",
+      "title": "Do intervals beat steady workouts for heart rate recovery?",
+      "category": "Training",
+      "tags": [
+        "workouts",
+        "interval-training",
+        "heart-rate"
+      ],
+      "community": "fitness",
+      "summary": "A review of 16 trials involving 583 adults found no clear difference in one-minute heart rate recovery between high-intensity intervals and steady, moderate exercise. Evidence was weak, and a possible advantage for intervals at two minutes disappeared in some analyses.",
+      "sourceUrl": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2033758/full",
+      "publisher": "Frontiers in Physiology",
+      "publishedOn": "2026-12-21",
+      "checkedOn": "2026-12-23",
+      "additionalSources": [
+        "https://bioengineer.org/hiit-shows-no-robust-edge-over-continuous-training-for-autonomic-outcomes/"
+      ]
+    },
+    {
+      "id": "2026-12-21-biceps-curls-set-spacing",
+      "title": "A curl study tests short and long rests, one arm at a time",
+      "category": "Training",
+      "tags": [
+        "strength",
+        "resistance-training",
+        "biceps-curls"
+      ],
+      "community": "fitness",
+      "summary": "For eight weeks, 12 women did curls with two minutes between sets on one arm and over 90 minutes on the other. Muscle thickness and endurance increased, with no clear difference between schedules. The researchers found no statistically significant gain in strength.",
+      "sourceUrl": "https://repegym.app/en/blog/news/exercise-snacks-resistance-training-distributed-sets-trial-2026/",
+      "publisher": "Repe",
+      "publishedOn": "2026-12-21",
+      "checkedOn": "2026-12-23",
+      "additionalSources": [
+        "https://www.lifescience.net/publications/2355453/exercise-snack-like-distribution-of-resistance-exe/"
+      ]
+    },
+    {
+      "id": "2026-12-21-garmin-dog-activity-profiles",
+      "title": "Garmin Connect lets runners log outings with their dogs",
+      "category": "Fitness Tech & Gear",
+      "tags": [
+        "fitness-tech",
+        "smartwatches",
+        "garmin",
+        "dog-walking"
+      ],
+      "community": "fitness",
+      "summary": "T3 reports that Garmin has begun rolling out dog profiles to the Fenix 9 and Enduro 4. Owners can tag their dog on a run or walk. The log draws on the owner’s watch data, so it records shared outings without tracking the dog’s location separately.",
+      "sourceUrl": "https://www.t3.com/active/fitness-trackers/garmin-smartwatch-dog-activity-tracking-update-1226",
+      "publisher": "T3",
+      "publishedOn": "2026-12-21",
+      "checkedOn": "2026-12-23",
+      "additionalSources": [
+        "https://www.garmin.com/en-CA/blog/news/garmin-unveils-feature-updates-for-select-smartwatches-and-cycling-computers/"
+      ]
+    },
+    {
+      "id": "venta-de-banos-cross-country",
+      "title": "Chepkwemoi repeats and Blanks wins on his Spanish debut",
+      "category": "Training",
+      "tags": [
+        "running",
+        "cross-country",
+        "women",
+        "men"
+      ],
+      "community": "fitness",
+      "summary": "Kenya’s Dorcus Chepkwemoi defended her title at Venta de Baños in cold, windy conditions. American Graham Blanks won the men’s race on his first appearance in Spain.",
+      "sourceUrl": "https://www.worldathletics.org/en/competitions/world-athletics-cross-country-tour/news/blanks-chepkwemoi-venta-de-banos-2026",
+      "publisher": "World Athletics",
+      "publishedOn": "2026-12-20",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "2026-12-19-cycling-fasting-immune-signals",
+      "title": "Canadian study tracks immune signals during fasting and cycling",
+      "category": "Nutrition",
+      "tags": [
+        "fasting",
+        "cycling",
+        "exercise-research",
+        "canada"
+      ],
+      "community": "fitness",
+      "summary": "Researchers at UBC and Université de Sherbrooke studied 16 active adults who each completed two 48-hour fasts, one with daily cycling. With cycling, levels of an immune signalling protein called IL-6 rose, while two other markers were lower on average. The study tracked short-term changes in blood.",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/43215941/",
+      "publisher": "Journal of Applied Physiology",
+      "publishedOn": "2026-12-19",
+      "checkedOn": "2026-12-23",
+      "additionalSources": [
+        "https://www.grad.ubc.ca/campus-community/meet-our-students/bushfield-nicole"
+      ]
+    },
+    {
+      "id": "2026-12-19-adidas-evo-sl-2-road-test",
+      "title": "A 45-mile test of the Adidas Evo SL 2 finds a steadier ride",
+      "category": "Fitness Tech & Gear",
+      "tags": [
+        "gear",
+        "running-shoes",
+        "road-testing"
+      ],
+      "community": "fitness",
+      "summary": "Tom’s Guide reviewer Nick Harris-Fry credited the steadier feel to a cutout Adidas filled in along the inside edge of the sole. He found the bounce similar to the original and reported a few slips on slick sidewalks.",
+      "sourceUrl": "https://www.tomsguide.com/wellness/running/adidas-adizero-evo-sl-2-review",
+      "publisher": "Tom's Guide",
+      "publishedOn": "2026-12-19",
+      "checkedOn": "2026-12-23",
+      "additionalSources": [
+        "https://news.adidas.com/adizero-range/the-next-evolution-of-fast--adidas-introduces-adizero-evo-sl-2/s/2d388d22-06eb-437d-b651-2c28f8ad55ed"
+      ]
+    },
+    {
+      "id": "2026-12-17-waterloo-cooking-together",
+      "title": "Waterloo’s Cooking Together brings two generations into the kitchen",
+      "category": "Nutrition",
+      "tags": [
+        "meal-prep",
+        "community-cooking",
+        "ontario"
+      ],
+      "community": "fitness",
+      "summary": "In its December guide, the Schlegel-UW Research Institute for Aging highlights Cooking Together, a program for younger and older cooks. Community groups can access teaching materials and take-home recipes that include squash and red lentil soup and vegetarian bean chili.",
+      "sourceUrl": "https://the-ria.ca/news/practical-tips-and-recipes-to-support-healthy-aging-this-year/",
+      "publisher": "Schlegel-UW Research Institute for Aging",
+      "publishedOn": "2026-12-17",
+      "checkedOn": "2026-12-23",
+      "additionalSources": [
+        "https://the-ria.ca/resources/cooking-together/"
+      ]
+    },
+    {
+      "id": "canada-masters-daegu",
+      "title": "Canadian masters athletes brought home 59 medals from Daegu",
+      "category": "Training",
+      "tags": [
+        "running",
+        "masters",
+        "track-and-field",
+        "canada"
+      ],
+      "community": "fitness",
+      "summary": "Athletics Canada’s season review counts 17 gold, 22 silver and 20 bronze medals for the Canadian masters team in South Korea. The competition includes athletes from age 35 onward.",
+      "sourceUrl": "https://athletics.ca/blog/2026/12/17/year-in-review-building-towards-greatness/",
+      "publisher": "Athletics Canada",
+      "publishedOn": "2026-12-17",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "oura-night-sky",
+      "title": "Oura turns a year of sleep and activity data into a night sky",
+      "category": "Fitness Tech & Gear",
+      "tags": [
+        "fitness-tech",
+        "wearables",
+        "recovery",
+        "sleep"
+      ],
+      "community": "fitness",
+      "summary": "Oura’s wrap-up gives members a visual way to spot changes in their own routines. Its Comet label, for example, highlights an unusual stretch of activity or sleep followed by a return to the usual pattern.",
+      "sourceUrl": "https://ouraring.com/blog/2026-year-in-review/",
+      "publisher": "Oura",
+      "publishedOn": "2026-12-17",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "michigan-meal-timing",
+      "title": "What a Michigan study of meal timing actually tested",
+      "category": "Nutrition",
+      "tags": [
+        "fasting",
+        "research",
+        "animal-study"
+      ],
+      "community": "fitness",
+      "summary": "A December report revisits a University of Michigan experiment on meal timing and insulin production in mice. The researchers studied diet-induced diabetes in animals. The study cannot establish that fasting treats diabetes in people.",
+      "sourceUrl": "https://sciencedaily.com/releases/2026/12/261209060235.htm",
+      "publisher": "ScienceDaily",
+      "publishedOn": "2026-12-11",
+      "checkedOn": "2026-12-23",
+      "additionalSources": [
+        "https://www.michiganmedicine.org/health-lab/intermittent-fasting-can-reverse-diabetes-mice-study-finds",
+        "https://doi.org/10.1016/j.molmet.2026.102461"
+      ]
+    },
+    {
+      "id": "december-dinner-calendar",
+      "title": "A month of dinners planned one week at a time",
+      "category": "Nutrition",
+      "tags": [
+        "meal-prep",
+        "family-and-kids",
+        "planning"
+      ],
+      "community": "fitness",
+      "summary": "Hannah Holzum and ten food writers assembled a December dinner calendar. The week-by-week list mixes slow-cooker meals with skillet dinners and includes a turkey melt for December 24.",
+      "sourceUrl": "https://wholesomenutritionco.com/monthly-meal-plan-for-december-2026/",
+      "publisher": "Wholesome Nutrition",
+      "publishedOn": "2026-12-04",
+      "checkedOn": "2026-12-23"
+    },
+    {
+      "id": "strava-strength-2026",
+      "title": "Strength takes third place in Strava’s activity logs",
+      "category": "Training",
+      "tags": [
+        "strength",
+        "workouts",
+        "women",
+        "fitness-tech"
+      ],
+      "community": "fitness",
+      "summary": "Strava reports that its users logged 50% more strength sessions year over year. Strength now trails only running and walking on the platform. The figures describe activity recorded by app users.",
+      "sourceUrl": "https://press.strava.com/articles/fads-out-future-proofing-in-stravas-13th-year-in-sport-trend-report-reveals-strength-training-is-booming-as-gen-z-focuses-on-long-term-health",
+      "publisher": "Strava",
+      "publishedOn": "2026-12-01",
+      "checkedOn": "2026-12-23"
+    }
+  ],
+  "gaps": [
+    "Coverage includes Canadian and international sources. The exercise and fasting reports describe specific studies, not individual health advice. The arm-training and fasting studies were checked through abstracts."
+  ]
+}
