@@ -1,0 +1,1144 @@
+{
+  "asOf": "2026-12-23",
+  "timeZone": "America/Toronto",
+  "area": "Mississauga, Ontario",
+  "radiusKm": 10,
+  "reviewStatus": "Public leads only. No affiliation, vetting or endorsement implied.",
+  "items": [
+    {
+      "id": "mississauga-agnes-niepsuj",
+      "title": "Agnes Niepsuj — Physiotherapist",
+      "category": "Physio",
+      "tags": [
+        "mississauga",
+        "therapist",
+        "physiotherapy",
+        "vestibular-rehabilitation",
+        "neurological-rehabilitation"
+      ],
+      "community": "fitness",
+      "summary": "Niepsuj works with people with neurological conditions in Cooksville. Her vestibular rehabilitation work with adults includes exercises for balance.",
+      "sourceUrl": "https://fiveandtenphysiotherapy.com/510-2/about-us/",
+      "publisher": "Five and Ten Physiotherapy",
+      "checkedOn": "2026-12-23",
+      "name": "Agnes Niepsuj",
+      "role": "therapist",
+      "professionalTitle": "Physiotherapist",
+      "location": "3025 Hurontario Street, Suite 203, Mississauga, ON",
+      "organization": "Five and Ten Physiotherapy",
+      "specialty": "Vestibular rehabilitation and neurological physiotherapy",
+      "evidence": "Five and Ten lists Agnes Niepsuj as an associate physiotherapist. The public practice record uses the same professional name and lists adult vestibular rehabilitation at this address.",
+      "businessProfileUrl": "https://fiveandtenphysiotherapy.com/510-2/about-us/",
+      "supportingSources": [
+        {
+          "publisher": "College of Physiotherapists of Ontario",
+          "sourceUrl": "https://publicregister.collegept.org/registrants/fb8078d1-8f02-e811-813f-480fcff40721",
+          "evidence": "The public record gives Agnes Niepsuj as the name used in practice and lists Five & Ten Physiotherapy in Suite 203."
+        },
+        {
+          "publisher": "Five and Ten Physiotherapy",
+          "sourceUrl": "https://fiveandtenphysiotherapy.com/510-2/services/",
+          "evidence": "The service page names Niepsuj in its description of vestibular rehabilitation and balance exercises."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "Under 2 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.581,
+          "longitude": -79.6168
+        },
+        "mapSourceUrl": "https://www.mississaugahaltonhealthline.ca/mapService.aspx?id=160162"
+      },
+      "proximityEvidence": "Mississauga Halton Healthline’s directions for a lab in the same building locate 3025 Hurontario Street. The clinic lists Suite 203."
+    },
+    {
+      "id": "mississauga-disha-naik",
+      "title": "Disha Naik — Physiotherapist",
+      "category": "Physio",
+      "tags": [
+        "mississauga",
+        "therapist",
+        "physiotherapy",
+        "pelvic-health",
+        "orthopaedics"
+      ],
+      "community": "fitness",
+      "summary": "Naik works in pelvic health and orthopaedics. Her profile describes combining hands-on therapy and exercise with goals set alongside each patient.",
+      "sourceUrl": "https://www.athletescare.com/portfolio/disha-naik-mscpt-bsc-857.html",
+      "publisher": "Athlete’s Care Sports Medicine Centres",
+      "checkedOn": "2026-12-23",
+      "name": "Disha Naik",
+      "role": "therapist",
+      "professionalTitle": "Physiotherapist",
+      "location": "One Health Clubs, upper level, 2021 Cliff Road, Mississauga, ON",
+      "organization": "Athlete’s Care Sports Medicine Centres",
+      "specialty": "Pelvic health and orthopaedic physiotherapy",
+      "evidence": "Naik’s clinic profile identifies One Health Clubs. The Ontario directory lists both areas of practice at the Mississauga site.",
+      "businessProfileUrl": "https://www.athletescare.com/portfolio/disha-naik-mscpt-bsc-857.html",
+      "supportingSources": [
+        {
+          "publisher": "College of Physiotherapists of Ontario",
+          "sourceUrl": "https://publicregister.collegept.org/registrants/1ae11039-285d-ec11-8f8e-000d3a0a00ab",
+          "evidence": "The register lists orthopaedics and pelvic health at 2021 Cliff Road."
+        },
+        {
+          "publisher": "Athlete’s Care Sports Medicine Centres",
+          "sourceUrl": "https://www.athletescare.com/sports-medicine-clinics/mississauga---one-health-clubs-mississauga~11.html",
+          "evidence": "The Mississauga clinic page lists the practitioner and gives the upper-level location inside One Health Clubs."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "Under 2 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.577,
+          "longitude": -79.5918
+        },
+        "mapSourceUrl": "https://www.mississaugahaltonhealthline.ca/mapService.aspx?id=169991"
+      },
+      "proximityEvidence": "Mississauga Halton Healthline’s directions for the clinic inside One Health Clubs identify the point at 2021 Cliff Road."
+    },
+    {
+      "id": "mississauga-gillian-samuel",
+      "title": "Gillian Samuel — Massage therapist",
+      "category": "Massage",
+      "tags": [
+        "mississauga",
+        "therapist",
+        "massage-therapy",
+        "sports",
+        "swedish-massage"
+      ],
+      "community": "fitness",
+      "summary": "Samuel’s massage practice includes Swedish massage and fascial techniques. A former university soccer player, she has a particular interest in athletes returning after injury.",
+      "sourceUrl": "https://www.athletescare.com/portfolio/gillian-samuel-rmt-305.html",
+      "publisher": "Athlete’s Care Sports Medicine Centres",
+      "checkedOn": "2026-12-23",
+      "name": "Gillian Samuel",
+      "role": "therapist",
+      "professionalTitle": "Massage therapist",
+      "location": "One Health Clubs, upper level, 2021 Cliff Road, Mississauga, ON",
+      "organization": "Athlete’s Care Sports Medicine Centres",
+      "specialty": "Swedish massage and fascial techniques",
+      "evidence": "Her Athlete’s Care biography names the Mississauga location and describes her massage techniques and interest in sport.",
+      "businessProfileUrl": "https://www.athletescare.com/portfolio/gillian-samuel-rmt-305.html",
+      "supportingSources": [
+        {
+          "publisher": "PainHero",
+          "sourceUrl": "https://painhero.ca/clinic/athletes-care-sports-medicine-centres-mississauga/",
+          "evidence": "The Mississauga clinic directory lists Gillian Samuel on the massage therapy team at 2021 Cliff Road."
+        },
+        {
+          "publisher": "Athlete’s Care Sports Medicine Centres",
+          "sourceUrl": "https://www.athletescare.com/sports-medicine-clinics/mississauga---one-health-clubs-mississauga~11.html",
+          "evidence": "The Mississauga clinic page lists the practitioner and gives the upper-level location inside One Health Clubs."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "Under 2 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.577,
+          "longitude": -79.5918
+        },
+        "mapSourceUrl": "https://www.mississaugahaltonhealthline.ca/mapService.aspx?id=169991"
+      },
+      "proximityEvidence": "Mississauga Halton Healthline’s directions for the clinic inside One Health Clubs identify the point at 2021 Cliff Road."
+    },
+    {
+      "id": "mississauga-manpreet-cheema",
+      "title": "Manpreet Cheema — Physiotherapist",
+      "category": "Physio",
+      "tags": [
+        "mississauga",
+        "therapist",
+        "physiotherapy",
+        "running",
+        "strength-training"
+      ],
+      "community": "fitness",
+      "summary": "Cheema works with orthopaedic injuries and takes part in the clinic’s running program. She uses individual exercise plans and helps clients adapt their training routines.",
+      "sourceUrl": "https://www.athletescare.com/portfolio/manpreet-cheema-mscpt-927.html",
+      "publisher": "Athlete’s Care Sports Medicine Centres",
+      "checkedOn": "2026-12-23",
+      "name": "Manpreet Cheema",
+      "role": "therapist",
+      "professionalTitle": "Physiotherapist",
+      "location": "One Health Clubs, upper level, 2021 Cliff Road, Mississauga, ON",
+      "organization": "Athlete’s Care Sports Medicine Centres",
+      "specialty": "Orthopaedic rehabilitation and the clinic’s running program",
+      "evidence": "Cheema’s biography lists the Mississauga clinic and running program. The Ontario practice directory confirms the Cliff Road location.",
+      "businessProfileUrl": "https://www.athletescare.com/portfolio/manpreet-cheema-mscpt-927.html",
+      "supportingSources": [
+        {
+          "publisher": "College of Physiotherapists of Ontario",
+          "sourceUrl": "https://publicregister.collegept.org/registrants/735cbffa-a4d8-ed11-a7c6-000d3a09c78c",
+          "evidence": "The public practice record lists Athlete’s Care in Mississauga at 2021 Cliff Road."
+        },
+        {
+          "publisher": "Athlete’s Care Sports Medicine Centres",
+          "sourceUrl": "https://www.athletescare.com/sports-medicine-clinics/mississauga---one-health-clubs-mississauga~11.html",
+          "evidence": "The Mississauga clinic page lists the practitioner and gives the upper-level location inside One Health Clubs."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "Under 2 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.577,
+          "longitude": -79.5918
+        },
+        "mapSourceUrl": "https://www.mississaugahaltonhealthline.ca/mapService.aspx?id=169991"
+      },
+      "proximityEvidence": "Mississauga Halton Healthline’s directions for the clinic inside One Health Clubs identify the point at 2021 Cliff Road."
+    },
+    {
+      "id": "mississauga-doug-tutty",
+      "title": "Doug Tutty — Head paddling coach",
+      "category": "Coaching",
+      "tags": [
+        "mississauga",
+        "coach",
+        "paddling",
+        "sprint-canoe",
+        "sprint-kayak"
+      ],
+      "community": "fitness",
+      "summary": "Tutty leads the coaching team at Mississauga Canoe Club. His experience ranges from coaching local paddlers to leading Canadian teams at international races.",
+      "sourceUrl": "https://mississaugacanoeclub.ca/pages/coaches",
+      "publisher": "Mississauga Canoe Club",
+      "checkedOn": "2026-12-23",
+      "name": "Doug Tutty",
+      "role": "coach",
+      "professionalTitle": "Head paddling coach",
+      "location": "Mississauga Canoe Club, 31 Front Street North, Mississauga, ON",
+      "organization": "Mississauga Canoe Club",
+      "specialty": "Competitive sprint paddling",
+      "evidence": "The club roster names Doug Tutty as head coach and describes his work at local and international levels.",
+      "businessProfileUrl": "https://mississaugacanoeclub.ca/pages/coaches",
+      "supportingSources": [
+        {
+          "publisher": "Office of the MPP for Mississauga–Lakeshore",
+          "sourceUrl": "https://cuzzetto.com/ontario-helping-mississauga-lakeshore-non-profits-improve-community-services/",
+          "evidence": "A local announcement dated 2022-12-16 also identifies Doug Tutty as a coach at the canoe club."
+        },
+        {
+          "publisher": "Mississauga Canoe Club",
+          "sourceUrl": "https://mississaugacanoeclub.ca/",
+          "evidence": "The club describes its sprint canoe and kayak programs."
+        },
+        {
+          "publisher": "Balmy Beach Canoe Club",
+          "sourceUrl": "https://www.balmybeachcanoe.com/events-and-regattas",
+          "evidence": "The regatta venue directory gives 31 Front Street North for Mississauga Canoe Club."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.55101,
+          "longitude": -79.59046
+        },
+        "mapSourceUrl": "https://mapcarta.com/W116293829"
+      },
+      "proximityEvidence": "Mapcarta marks the canoe club at 31 Front Street North on the Credit River. The regatta directions use the same address."
+    },
+    {
+      "id": "mississauga-meghan-harrington",
+      "title": "Meghan Harrington — Figure skating coach",
+      "category": "Coaching",
+      "tags": [
+        "mississauga",
+        "coach",
+        "figure-skating",
+        "pairs",
+        "choreography"
+      ],
+      "community": "fitness",
+      "summary": "Harrington teaches pairs and coaches skaters in competitive and STARSkate freeskating. She also choreographs artistic and show skating programs.",
+      "sourceUrl": "https://portcreditfsc.uplifterinc.com/pages/our-coaches/",
+      "publisher": "Port Credit Skating Club",
+      "checkedOn": "2026-12-23",
+      "name": "Meghan Harrington",
+      "role": "coach",
+      "professionalTitle": "Figure skating coach",
+      "location": "Port Credit Memorial Arena, 40 Stavebank Road North, Mississauga, ON",
+      "organization": "Port Credit Skating Club",
+      "specialty": "Freeskating, pairs and choreography",
+      "evidence": "Harrington’s entry on the club coaching page lists freeskating, pairs and choreography among the disciplines she teaches.",
+      "businessProfileUrl": "https://portcreditfsc.uplifterinc.com/pages/our-coaches/",
+      "supportingSources": [
+        {
+          "publisher": "Port Credit Skating Club",
+          "sourceUrl": "https://www.portcreditfsc.ca/pages/board-of-directors/board-of-directors/",
+          "evidence": "The club’s 2025–2026 committee list also names Harrington under skater development."
+        },
+        {
+          "publisher": "Skate Ontario",
+          "sourceUrl": "https://skateontario.org/clubs/port-credit-figure-skating-club-2/",
+          "evidence": "The club directory lists Port Credit Arena at 40 Stavebank Road."
+        },
+        {
+          "publisher": "City of Mississauga",
+          "sourceUrl": "https://www.mississauga.ca/recreation-and-sports/locations/port-credit-memorial-arena/",
+          "evidence": "The municipal facility page gives the arena’s full name and street address."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.553,
+          "longitude": -79.589
+        },
+        "mapSourceUrl": "https://mapcarta.com/W32803939"
+      },
+      "proximityEvidence": "Mapcarta places the arena on Stavebank Road North at the address listed by the City of Mississauga."
+    },
+    {
+      "id": "mississauga-sarah-rowsell",
+      "title": "Sarah Rowsell — Skating coach",
+      "category": "Coaching",
+      "tags": [
+        "mississauga",
+        "coach",
+        "figure-skating",
+        "ice-dance",
+        "power-skating"
+      ],
+      "community": "fitness",
+      "summary": "Rowsell teaches dance, interpretive skating and STARSkate freeskating. Her club profile also describes power skating work with hockey teams from house league through AA.",
+      "sourceUrl": "https://portcreditfsc.uplifterinc.com/pages/our-coaches/",
+      "publisher": "Port Credit Skating Club",
+      "checkedOn": "2026-12-23",
+      "name": "Sarah Rowsell",
+      "role": "coach",
+      "professionalTitle": "Skating coach",
+      "location": "Port Credit Memorial Arena, 40 Stavebank Road North, Mississauga, ON",
+      "organization": "Port Credit Skating Club",
+      "specialty": "Ice dance, skating skills and hockey power skating",
+      "evidence": "The club lists dance and skating skills under Rowsell’s teaching disciplines and notes her experience with hockey teams.",
+      "businessProfileUrl": "https://portcreditfsc.uplifterinc.com/pages/our-coaches/",
+      "supportingSources": [
+        {
+          "publisher": "Port Credit Skating Club",
+          "sourceUrl": "https://www.portcreditfsc.ca/pages/board-of-directors/board-of-directors/",
+          "evidence": "The 2025–2026 committee list also identifies Rowsell as a coaches’ representative."
+        },
+        {
+          "publisher": "Skate Ontario",
+          "sourceUrl": "https://skateontario.org/clubs/port-credit-figure-skating-club-2/",
+          "evidence": "The club directory lists Port Credit Arena at 40 Stavebank Road."
+        },
+        {
+          "publisher": "City of Mississauga",
+          "sourceUrl": "https://www.mississauga.ca/recreation-and-sports/locations/port-credit-memorial-arena/",
+          "evidence": "The municipal facility page gives the arena’s full name and street address."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.553,
+          "longitude": -79.589
+        },
+        "mapSourceUrl": "https://mapcarta.com/W32803939"
+      },
+      "proximityEvidence": "Mapcarta places the arena on Stavebank Road North at the address listed by the City of Mississauga."
+    },
+    {
+      "id": "mississauga-travis-mounphosay",
+      "title": "Travis Mounphosay — Muay Thai coach",
+      "category": "Coaching",
+      "tags": [
+        "mississauga",
+        "coach",
+        "muay-thai",
+        "kickboxing",
+        "padwork"
+      ],
+      "community": "fitness",
+      "summary": "Mounphosay leads group Muay Thai classes and athlete development. His profile describes private and small-group padwork for students who want to focus on technique.",
+      "sourceUrl": "https://www.mississaugaelite.com/instructors/travis-mounphosay-muay-thai/",
+      "publisher": "Mississauga Elite MMA & Fitness",
+      "checkedOn": "2026-12-23",
+      "name": "Travis Mounphosay",
+      "role": "coach",
+      "professionalTitle": "Muay Thai coach",
+      "location": "966 Dundas Street East, Unit 13, Mississauga, ON",
+      "organization": "Mississauga Elite MMA & Fitness",
+      "specialty": "Striking technique and preparation for competition",
+      "evidence": "The academy’s biography names Mounphosay as the lead for athlete development and describes both group and private instruction.",
+      "businessProfileUrl": "https://www.mississaugaelite.com/instructors/travis-mounphosay-muay-thai/",
+      "supportingSources": [
+        {
+          "publisher": "Mississauga Elite MMA & Fitness",
+          "sourceUrl": "https://www.mississaugaelite.com/instructors/",
+          "evidence": "The instructor directory pairs Travis Mounphosay with Muay Thai and shows the gym’s address."
+        },
+        {
+          "publisher": "Waze",
+          "sourceUrl": "https://www.waze.com/live-map/directions/ca/on/mississauga/mississauga-elite-mma-and-fitness-or-966-dundas-street-east?to=place.ChIJV0Y4roxHK4gRFVpqnyDV74M",
+          "evidence": "The venue listing identifies Mississauga Elite MMA & Fitness at 966 Dundas Street East, Unit 13."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.59981,
+          "longitude": -79.59313
+        },
+        "mapSourceUrl": "https://www.mississaugaelite.com/contact/"
+      },
+      "proximityEvidence": "The academy’s contact page includes a map centred on its Dundas Street East location and identifies Unit 13."
+    },
+    {
+      "id": "mississauga-erika-cassar",
+      "title": "Erika Cassar — Athletic therapist",
+      "category": "Athletic therapy",
+      "tags": [
+        "mississauga",
+        "therapist",
+        "athletic-therapy",
+        "sports-injuries",
+        "rehabilitation"
+      ],
+      "community": "fitness",
+      "summary": "Cassar combines exercise and hands-on techniques in athletic therapy. Her experience includes soccer, hockey and wrestling programs, as well as rehabilitation before and after surgery.",
+      "sourceUrl": "https://themovementlab.club/erika-cassar",
+      "publisher": "The Movement Lab",
+      "checkedOn": "2026-12-23",
+      "name": "Erika Cassar",
+      "role": "therapist",
+      "professionalTitle": "Athletic therapist",
+      "location": "3611 Mavis Road, Unit 11, Mississauga, ON",
+      "organization": "The Movement Lab",
+      "specialty": "Musculoskeletal rehabilitation before and after surgery",
+      "evidence": "The Movement Lab lists Cassar as an athletic therapist. Her biography describes experience in team sports and rehabilitation before and after operations.",
+      "businessProfileUrl": "https://themovementlab.club/erika-cassar",
+      "supportingSources": [
+        {
+          "publisher": "The Movement Lab",
+          "sourceUrl": "https://www.themovementlab.club/team",
+          "evidence": "The team roster lists Erika Cassar under athletic therapy and gives Unit 11."
+        },
+        {
+          "publisher": "Clinicly",
+          "sourceUrl": "https://clinicly.ca/c/the-movement-lab.3fv",
+          "evidence": "The directory lists Cassar for athletic therapy at the Mavis Road clinic."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.57898,
+          "longitude": -79.64914
+        },
+        "mapSourceUrl": "https://ascendrehabilitation.ca/contact-us/"
+      },
+      "proximityEvidence": "ASCEND’s directions to neighbouring Unit 12 locate the complex at 3611 Mavis Road. The Movement Lab lists Unit 11."
+    },
+    {
+      "id": "mississauga-nathan-wong",
+      "title": "Nathan Wong — Physiotherapist",
+      "category": "Physio",
+      "tags": [
+        "mississauga",
+        "therapist",
+        "physiotherapy",
+        "running",
+        "racquet-sports"
+      ],
+      "community": "fitness",
+      "summary": "Wong’s sports rehabilitation work includes running and racquet sport injuries. He lists running gait analysis and rehabilitation of the knee, foot and ankle among his interests.",
+      "sourceUrl": "https://artofmobility.com/our-team/nathan-wong/",
+      "publisher": "Art of Mobility",
+      "checkedOn": "2026-12-23",
+      "name": "Nathan Wong",
+      "role": "therapist",
+      "professionalTitle": "Physiotherapist",
+      "location": "125 Lakeshore Road East, Suite 202, Mississauga, ON",
+      "organization": "Art of Mobility",
+      "specialty": "Running gait analysis and racquet sport injuries",
+      "evidence": "Wong’s individual biography includes the Port Credit clinic. The Ontario facility roster also lists him at this site.",
+      "businessProfileUrl": "https://artofmobility.com/our-team/nathan-wong/",
+      "supportingSources": [
+        {
+          "publisher": "College of Physiotherapists of Ontario",
+          "sourceUrl": "https://publicregister.collegept.org/facilities/34530946-821c-f011-998a-000d3ae8c5b6?registrant=49e37aa7-c6aa-f011-bbd2-7ced8d36b255",
+          "evidence": "The Port Credit facility record lists Nathan Wong among the physiotherapists at 125 Lakeshore Road East, Suite 202."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.5542,
+          "longitude": -79.58254
+        },
+        "mapSourceUrl": "https://www.walkscore.com/score/125-lakeshore-rd-e-mississauga-on-canada"
+      },
+      "proximityEvidence": "The map on Walk Score’s address page locates the clinic building at 125 Lakeshore Road East in Port Credit."
+    },
+    {
+      "id": "mississauga-tharaniya-sivarajah",
+      "title": "Tharaniya Sivarajah — Pelvic health physiotherapist",
+      "category": "Physio",
+      "tags": [
+        "mississauga",
+        "therapist",
+        "physiotherapy",
+        "pelvic-health",
+        "strength-training"
+      ],
+      "community": "fitness",
+      "summary": "Sivarajah’s Port Credit practice includes pelvic health care during and after pregnancy. She also works with clients moving from rehabilitation into strength training.",
+      "sourceUrl": "https://artofmobility.com/our-team/tharaniya-sivarajah/",
+      "publisher": "Art of Mobility",
+      "checkedOn": "2026-12-23",
+      "name": "Tharaniya Sivarajah",
+      "role": "therapist",
+      "professionalTitle": "Pelvic health physiotherapist",
+      "location": "125 Lakeshore Road East, Suite 202, Mississauga, ON",
+      "organization": "Art of Mobility",
+      "specialty": "Prenatal and postnatal pelvic health and the transition to strength training",
+      "evidence": "Sivarajah’s clinic biography identifies pelvic health and strength training as areas of work. The Ontario register lists the same Port Credit practice.",
+      "businessProfileUrl": "https://artofmobility.com/our-team/tharaniya-sivarajah/",
+      "supportingSources": [
+        {
+          "publisher": "College of Physiotherapists of Ontario",
+          "sourceUrl": "https://publicregister.collegept.org/registrants/97e9c9ee-3f45-ef11-a316-6045bd5e2f3d",
+          "evidence": "The public practice record lists Art of Mobility in Suite 202 at 125 Lakeshore Road East."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.5542,
+          "longitude": -79.58254
+        },
+        "mapSourceUrl": "https://www.walkscore.com/score/125-lakeshore-rd-e-mississauga-on-canada"
+      },
+      "proximityEvidence": "The map on Walk Score’s address page locates the clinic building at 125 Lakeshore Road East in Port Credit."
+    },
+    {
+      "id": "anisa-al-busaidy",
+      "name": "Anisa Al-Busaidy",
+      "title": "Anisa Al-Busaidy — Personal trainer",
+      "category": "Training",
+      "community": "fitness",
+      "role": "trainer",
+      "organization": "StrongerNow",
+      "location": "579 Lakeshore Road East, Mississauga, ON L5G 1H9",
+      "specialty": "Functional strength, mobility",
+      "tags": [
+        "mississauga",
+        "trainer",
+        "functional-strength",
+        "mobility"
+      ],
+      "summary": "Her training profile describes work with beginners and athletes, including functional strength and mobility sessions.",
+      "sourceUrl": "https://www.strongernow.ca/coach/anisa-al-busaidy",
+      "publisher": "StrongerNow",
+      "checkedOn": "2026-12-23",
+      "professionalTitle": "Personal trainer",
+      "businessProfileUrl": "https://www.strongernow.ca/coach/anisa-al-busaidy",
+      "evidence": "The provider profile names the professional and describes their work. The location page confirms the business address.",
+      "supportingSources": [
+        {
+          "publisher": "StrongerNow",
+          "sourceUrl": "https://www.strongernow.ca/the-training-center",
+          "evidence": "Public business location"
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Straight-line distance between postal code reference points, grouped for privacy.",
+        "mapSourceUrl": "https://geocoder.ca/"
+      },
+      "proximityEvidence": "The public location page identifies the practice postal code used to estimate the distance."
+    },
+    {
+      "id": "mississauga-camila-torres",
+      "title": "Camila Torres — Personal trainer",
+      "category": "Training",
+      "tags": [
+        "mississauga",
+        "trainer",
+        "strength-and-conditioning",
+        "bodybuilding",
+        "personal-training"
+      ],
+      "community": "fitness",
+      "summary": "Torres brings a background in basketball and soccer to personal training. Her profile highlights strength and conditioning, bodybuilding and building a consistent routine.",
+      "sourceUrl": "https://www.strongernow.ca/coach/camila",
+      "publisher": "StrongerNow",
+      "checkedOn": "2026-12-23",
+      "name": "Camila Torres",
+      "role": "trainer",
+      "professionalTitle": "Personal trainer",
+      "location": "579 Lakeshore Road East, Mississauga, ON",
+      "organization": "StrongerNow",
+      "specialty": "Strength and conditioning, bodybuilding and training consistency",
+      "evidence": "StrongerNow’s biography for Camila Torres describes her training background and emphasis on accountability.",
+      "businessProfileUrl": "https://www.strongernow.ca/coach/camila",
+      "supportingSources": [
+        {
+          "publisher": "StrongerNow",
+          "sourceUrl": "https://www.strongernow.ca/service/1-on-1-personal-training",
+          "evidence": "The individual training page lists the trainer by full name and gives the studio address."
+        },
+        {
+          "publisher": "WellnessLiving",
+          "sourceUrl": "https://www.wellnessliving.com/explore/locations/open-gym/ca-on-mississauga/strongernowinc/",
+          "evidence": "The local studio listing links to StrongerNow and gives the same street number."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.56876,
+          "longitude": -79.56921
+        },
+        "mapSourceUrl": "https://www.strongernow.ca/about-us"
+      },
+      "proximityEvidence": "StrongerNow’s About page embeds a map for 579 Lakeshore Road East and describes the studio’s position behind the pharmacy."
+    },
+    {
+      "id": "chanelle-lamarche",
+      "name": "Chanelle Lamarche",
+      "title": "Chanelle Lamarche — Personal trainer",
+      "category": "Training",
+      "community": "fitness",
+      "role": "trainer",
+      "organization": "StrongerNow",
+      "location": "579 Lakeshore Road East, Mississauga, ON L5G 1H9",
+      "specialty": "Running, crossfit, personal training",
+      "tags": [
+        "mississauga",
+        "trainer",
+        "running",
+        "crossfit",
+        "personal-training"
+      ],
+      "summary": "The Port Credit studio lists Lamarche as a personal trainer with a background in running and CrossFit.",
+      "sourceUrl": "https://www.strongernow.ca/coach/chanelle-lamarche",
+      "publisher": "StrongerNow",
+      "checkedOn": "2026-12-23",
+      "professionalTitle": "Personal trainer",
+      "businessProfileUrl": "https://www.strongernow.ca/coach/chanelle-lamarche",
+      "evidence": "The provider profile names the professional and describes their work. The location page confirms the business address.",
+      "supportingSources": [
+        {
+          "publisher": "StrongerNow",
+          "sourceUrl": "https://www.strongernow.ca/the-training-center",
+          "evidence": "Public business location"
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Straight-line distance between postal code reference points, grouped for privacy.",
+        "mapSourceUrl": "https://geocoder.ca/"
+      },
+      "proximityEvidence": "The public location page identifies the practice postal code used to estimate the distance."
+    },
+    {
+      "id": "mississauga-deb-crawford",
+      "title": "Deb Crawford — Personal trainer",
+      "category": "Training",
+      "tags": [
+        "mississauga",
+        "trainer",
+        "women-s-fitness",
+        "partner-training",
+        "strength-training"
+      ],
+      "community": "fitness",
+      "summary": "Crawford offers one-to-one and partner training in Port Credit. Her sessions include strength and coordination work for women beginning a routine or returning after time away.",
+      "sourceUrl": "https://theschoolcreativearts.com/pages/personal-training",
+      "publisher": "The School Creative Arts",
+      "checkedOn": "2026-12-23",
+      "name": "Deb Crawford",
+      "role": "trainer",
+      "professionalTitle": "Personal trainer",
+      "location": "The School Creative Arts, 160 Lakeshore Road East, Mississauga, ON",
+      "organization": "Fitness by the Lake",
+      "specialty": "Individual and partner training for women starting or returning to exercise",
+      "evidence": "The host studio names Deb Crawford on its personal training page and gives the Rosewood Avenue entrance to the Lakeshore Road studio.",
+      "businessProfileUrl": "https://theschoolcreativearts.com/pages/personal-training",
+      "supportingSources": [
+        {
+          "publisher": "Fitness by the Lake",
+          "sourceUrl": "https://fitnessbythelake.com/personal-training/",
+          "evidence": "The training page describes Deb’s individual and partner options and identifies the Port Credit studio."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.55686,
+          "longitude": -79.58077
+        },
+        "mapSourceUrl": "https://classpass.com/studios/the-school-creative-arts-education-mississauga"
+      },
+      "proximityEvidence": "The ClassPass venue listing links to the map point for The School Creative Arts at 160 Lakeshore Road East."
+    },
+    {
+      "id": "mississauga-elma-ducic",
+      "title": "Elma Ducic — Personal trainer",
+      "category": "Training",
+      "tags": [
+        "mississauga",
+        "trainer",
+        "strength-training",
+        "team-training",
+        "dryland-training"
+      ],
+      "community": "fitness",
+      "summary": "Ducic offers individual and group training at Hawkestone Fitness. She also runs dryland conditioning sessions for sports teams.",
+      "sourceUrl": "https://hawkestonefitness.com/",
+      "publisher": "Hawkestone Fitness",
+      "checkedOn": "2026-12-23",
+      "name": "Elma Ducic",
+      "role": "trainer",
+      "professionalTitle": "Personal trainer",
+      "location": "3555 Hawkestone Road, Mississauga, ON",
+      "organization": "Hawkestone Fitness",
+      "specialty": "Individual training and dryland conditioning for sports teams",
+      "evidence": "The gym’s personal training section names Elma Ducic for individual, group and team sessions. The same page gives the Hawkestone Road address.",
+      "businessProfileUrl": "https://hawkestonefitness.com/",
+      "supportingSources": [
+        {
+          "publisher": "Hawkestone Fitness",
+          "sourceUrl": "https://hawkestonefitness.com/classes/personal-training/",
+          "evidence": "The program description covers individual strength sessions and dryland training for teams."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.57258,
+          "longitude": -79.65249
+        },
+        "mapSourceUrl": "https://classpass.com/studios/hawkestone-fitness-mississauga"
+      },
+      "proximityEvidence": "The map link in the ClassPass gym listing identifies 3555 Hawkestone Road, the address published by Hawkestone Fitness."
+    },
+    {
+      "id": "mississauga-idris-badoolah",
+      "title": "Idris Badoolah — Personal trainer",
+      "category": "Training",
+      "tags": [
+        "mississauga",
+        "trainer",
+        "powerlifting",
+        "strength-training",
+        "lifting-technique"
+      ],
+      "community": "fitness",
+      "summary": "A competitive powerlifter, Badoolah teaches lifting technique to clients working on strength and muscle development.",
+      "sourceUrl": "https://www.strongernow.ca/coach/idris-badoolah",
+      "publisher": "StrongerNow",
+      "checkedOn": "2026-12-23",
+      "name": "Idris Badoolah",
+      "role": "trainer",
+      "professionalTitle": "Personal trainer",
+      "location": "579 Lakeshore Road East, Mississauga, ON",
+      "organization": "StrongerNow",
+      "specialty": "Lifting technique and strength development",
+      "evidence": "The studio’s biography identifies Badoolah as a personal trainer and connects his work on lifting form to his powerlifting experience.",
+      "businessProfileUrl": "https://www.strongernow.ca/coach/idris-badoolah",
+      "supportingSources": [
+        {
+          "publisher": "StrongerNow",
+          "sourceUrl": "https://www.strongernow.ca/service/1-on-1-personal-training",
+          "evidence": "The individual training page lists the trainer by full name and gives the studio address."
+        },
+        {
+          "publisher": "WellnessLiving",
+          "sourceUrl": "https://www.wellnessliving.com/explore/locations/open-gym/ca-on-mississauga/strongernowinc/",
+          "evidence": "The local studio listing links to StrongerNow and gives the same street number."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.56876,
+          "longitude": -79.56921
+        },
+        "mapSourceUrl": "https://www.strongernow.ca/about-us"
+      },
+      "proximityEvidence": "StrongerNow’s About page embeds a map for 579 Lakeshore Road East and describes the studio’s position behind the pharmacy."
+    },
+    {
+      "id": "mississauga-thomas-fenney",
+      "title": "Thomas Fenney — Personal trainer",
+      "category": "Training",
+      "tags": [
+        "mississauga",
+        "trainer",
+        "strength-training",
+        "speed",
+        "mobility"
+      ],
+      "community": "fitness",
+      "summary": "Fenney brings a hockey and lacrosse background to his work on strength, speed and mobility. His clients’ goals can range from playing recreational sports to keeping up with grandchildren.",
+      "sourceUrl": "https://www.strongernow.ca/coach/thomas",
+      "publisher": "StrongerNow",
+      "checkedOn": "2026-12-23",
+      "name": "Thomas Fenney",
+      "role": "trainer",
+      "professionalTitle": "Personal trainer",
+      "location": "579 Lakeshore Road East, Mississauga, ON",
+      "organization": "StrongerNow",
+      "specialty": "Strength, speed and mobility for recreational activity",
+      "evidence": "Fenney’s trainer biography identifies the athletic qualities he works on and the activities clients prepare for.",
+      "businessProfileUrl": "https://www.strongernow.ca/coach/thomas",
+      "supportingSources": [
+        {
+          "publisher": "StrongerNow",
+          "sourceUrl": "https://www.strongernow.ca/service/1-on-1-personal-training",
+          "evidence": "The individual training page lists the trainer by full name and gives the studio address."
+        },
+        {
+          "publisher": "WellnessLiving",
+          "sourceUrl": "https://www.wellnessliving.com/explore/locations/open-gym/ca-on-mississauga/strongernowinc/",
+          "evidence": "The local studio listing links to StrongerNow and gives the same street number."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "2–5 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.56876,
+          "longitude": -79.56921
+        },
+        "mapSourceUrl": "https://www.strongernow.ca/about-us"
+      },
+      "proximityEvidence": "StrongerNow’s About page embeds a map for 579 Lakeshore Road East and describes the studio’s position behind the pharmacy."
+    },
+    {
+      "id": "mississauga-herbert-duff",
+      "title": "Herbert Duff — Tennis coach",
+      "category": "Coaching",
+      "tags": [
+        "mississauga",
+        "coach",
+        "tennis",
+        "junior-tennis",
+        "adult-tennis"
+      ],
+      "community": "fitness",
+      "summary": "Duff teaches juniors and adults at Applewood. His coaching covers court tactics as well as technique and conditioning. The club requires membership for lessons.",
+      "sourceUrl": "https://www.applewoodtennis.com/our-pros",
+      "publisher": "Applewood Tennis Club",
+      "checkedOn": "2026-12-23",
+      "name": "Herbert Duff",
+      "role": "coach",
+      "professionalTitle": "Tennis coach",
+      "location": "Kennedy Park, 3505 Golden Orchard Drive, Mississauga, ON",
+      "organization": "Applewood Tennis Club",
+      "specialty": "Tennis technique, tactics and conditioning",
+      "evidence": "Applewood’s tennis professional page names Duff, describes private and group instruction and states the lesson membership requirement.",
+      "businessProfileUrl": "https://www.applewoodtennis.com/our-pros",
+      "supportingSources": [
+        {
+          "publisher": "City of Mississauga",
+          "sourceUrl": "https://www.mississauga.ca/events-and-attractions/parks/kennedy-park/",
+          "evidence": "The City lists Kennedy Park at the street address on the club’s coaching page."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "5–10 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.6175,
+          "longitude": -79.5995
+        },
+        "mapSourceUrl": "https://www.mypacer.com/parks/346779/kennedy-park-mississauga"
+      },
+      "proximityEvidence": "The Pacer map gives a park-level point for Kennedy Park at 3505 Golden Orchard Drive. The club lists the same address."
+    },
+    {
+      "id": "mississauga-kerry-smith",
+      "title": "Kerry Smith — Sprint and hurdles coach",
+      "category": "Coaching",
+      "tags": [
+        "mississauga",
+        "coach",
+        "track-and-field",
+        "sprints",
+        "hurdles"
+      ],
+      "community": "fitness",
+      "summary": "Smith coaches the club’s sprint and hurdles group. Iceland Arena is one of its training sites, with sessions for the developmental group and separate weight training.",
+      "sourceUrl": "https://mississaugatrack.ca/coaches/",
+      "publisher": "Mississauga Track & Field Club",
+      "checkedOn": "2026-12-23",
+      "name": "Kerry Smith",
+      "role": "coach",
+      "professionalTitle": "Sprint and hurdles coach",
+      "location": "Iceland Arena, 705 Matheson Boulevard East, Mississauga, ON",
+      "organization": "Mississauga Track & Field Club",
+      "specialty": "Sprint and hurdle development",
+      "evidence": "The club identifies Smith as a sprint coach on its registration page. Its training schedule names Smith for the sprint and hurdles group.",
+      "businessProfileUrl": "https://mississaugatrack.ca/coaches/",
+      "supportingSources": [
+        {
+          "publisher": "Mississauga Track & Field Club",
+          "sourceUrl": "https://mississaugatrack.ca/registration/",
+          "evidence": "The registration page identifies Kerry Smith as the sprint coach."
+        },
+        {
+          "publisher": "Mississauga Track & Field Club",
+          "sourceUrl": "https://mississaugatrack.ca/training-schedule/",
+          "evidence": "The sprint and hurdle schedule names Smith and lists developmental and weight training sessions at Iceland Arena."
+        },
+        {
+          "publisher": "City of Mississauga",
+          "sourceUrl": "https://www.mississauga.ca/recreation-and-sports/locations/iceland-arena/",
+          "evidence": "The municipal facility page gives the arena’s address."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "5–10 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.62827,
+          "longitude": -79.64899
+        },
+        "mapSourceUrl": "https://mapcarta.com/W34204868"
+      },
+      "proximityEvidence": "Mapcarta’s arena coordinates match the facility at 705 Matheson Boulevard East in the City directory."
+    },
+    {
+      "id": "mississauga-ryan-borg",
+      "title": "Ryan Borg — Golf coach",
+      "category": "Coaching",
+      "tags": [
+        "mississauga",
+        "coach",
+        "golf",
+        "indoor-golf",
+        "swing-analysis"
+      ],
+      "community": "fitness",
+      "summary": "Borg uses swing video and ball-flight data in private lessons at Pace of Play. His Mississauga indoor season runs from November through April.",
+      "sourceUrl": "https://www.borggolf.com/golf-lessons-mississauga",
+      "publisher": "Borg Golf",
+      "checkedOn": "2026-12-23",
+      "name": "Ryan Borg",
+      "role": "coach",
+      "professionalTitle": "Golf coach",
+      "location": "Pace of Play, 2110 Dundas Street East, Unit 5, Mississauga, ON",
+      "organization": "Borg Golf",
+      "specialty": "Indoor swing analysis using video and launch monitor data",
+      "evidence": "Borg’s Mississauga lesson page names the indoor venue, specifies the teaching season and describes his assessment process.",
+      "businessProfileUrl": "https://www.borggolf.com/golf-lessons-mississauga",
+      "supportingSources": [
+        {
+          "publisher": "Pace of Play",
+          "sourceUrl": "https://paceofplaygolf.ca/lessons",
+          "evidence": "The facility lists Ryan Borg as a coach at its Mississauga location."
+        },
+        {
+          "publisher": "PGA of Canada",
+          "sourceUrl": "https://www.pgaofcanada.com/profiles/196254",
+          "evidence": "The professional directory associates Ryan Borg with Borg Golf in Mississauga."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "5–10 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.62358,
+          "longitude": -79.56905
+        },
+        "mapSourceUrl": "https://paceofplaygolf.ca/indoor-golf-mississauga"
+      },
+      "proximityEvidence": "Pace of Play’s Mississauga page gives Unit 5 at 2110 Dundas Street East and embeds a map of the golf facility."
+    },
+    {
+      "id": "daniel-mackinnon",
+      "name": "Daniel MacKinnon",
+      "title": "Daniel MacKinnon — Physiotherapist",
+      "category": "Physio",
+      "community": "fitness",
+      "role": "therapist",
+      "organization": "Cornerstone Physiotherapy",
+      "location": "5086 Hurontario Street, Mississauga, ON L5R 0H5",
+      "specialty": "Physiotherapy, rehabilitation",
+      "tags": [
+        "mississauga",
+        "therapist",
+        "physiotherapy",
+        "rehabilitation"
+      ],
+      "summary": "Cornerstone lists MacKinnon as a physiotherapist and director at its Square One clinic. His profile describes individual injury assessment and treatment.",
+      "sourceUrl": "https://cornerstonephysio.com/our-team/daniel-mackinnon/",
+      "publisher": "Cornerstone Physiotherapy",
+      "checkedOn": "2026-12-23",
+      "professionalTitle": "Physiotherapist",
+      "businessProfileUrl": "https://cornerstonephysio.com/our-team/daniel-mackinnon/",
+      "evidence": "The provider profile names the professional and describes their work. The location page confirms the business address.",
+      "supportingSources": [
+        {
+          "publisher": "Cornerstone Physiotherapy",
+          "sourceUrl": "https://cornerstonephysio.com/locations/mississauga-square-one/",
+          "evidence": "Public business location"
+        }
+      ],
+      "proximity": {
+        "distanceBand": "5–10 km",
+        "within10Km": true,
+        "method": "Straight-line distance between postal code reference points, grouped for privacy.",
+        "mapSourceUrl": "https://geocoder.ca/"
+      },
+      "proximityEvidence": "The public location page identifies the practice postal code used to estimate the distance."
+    },
+    {
+      "id": "mississauga-lisa-hinson",
+      "title": "Lisa Hinson — Personal trainer",
+      "category": "Training",
+      "tags": [
+        "mississauga",
+        "trainer",
+        "fitness-testing",
+        "shuttle-runs",
+        "conditioning"
+      ],
+      "community": "fitness",
+      "summary": "Lisa Hinson co-leads the studio’s training program. Her work on law enforcement fitness tests covers shuttle runs, mobility and conditioning.",
+      "sourceUrl": "https://www.foreveraesthetic.com/pages/about-us/",
+      "publisher": "Forever Aesthetic",
+      "checkedOn": "2026-12-23",
+      "name": "Lisa Hinson",
+      "role": "trainer",
+      "professionalTitle": "Personal trainer",
+      "location": "1200 Aerowood Drive, Unit 31, Mississauga, ON",
+      "organization": "Forever Aesthetic",
+      "specialty": "Fitness test preparation and shuttle run technique",
+      "evidence": "The team page names Lisa Hinson as a co-founder, identifies the founders as personal trainers and describes her focus on fitness tests.",
+      "businessProfileUrl": "https://www.foreveraesthetic.com/pages/about-us/",
+      "supportingSources": [
+        {
+          "publisher": "Forever Aesthetic",
+          "sourceUrl": "https://www.foreveraesthetic.com/pages/get-in-touch-with-fa/",
+          "evidence": "The studio gives Unit 31 as the location for in-person sessions."
+        },
+        {
+          "publisher": "Forever Aesthetic",
+          "sourceUrl": "https://www.foreveraesthetic.com/pages/forever-aesthetic-company/",
+          "evidence": "The studio’s history names both founders and describes its personal training and fitness test programs."
+        },
+        {
+          "publisher": "Better Business Bureau",
+          "sourceUrl": "https://www.bbb.org/ca/on/mississauga/profile/fitness-center/forever-aesthetic-co-training-and-apparel-ltd-0107-1385055",
+          "evidence": "The business directory lists Forever Aesthetic in Unit 31 at 1200 Aerowood Drive."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "5–10 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.63799,
+          "longitude": -79.63904
+        },
+        "mapSourceUrl": "https://mapcarta.com/N11420843895"
+      },
+      "proximityEvidence": "The distance uses a Mapcarta point for Unit 39 in the same complex at 1200 Aerowood Drive. The studio specifies Unit 31."
+    },
+    {
+      "id": "mississauga-michael-hinson",
+      "title": "Michael Hinson — Personal trainer",
+      "category": "Training",
+      "tags": [
+        "mississauga",
+        "trainer",
+        "mobility",
+        "joint-control",
+        "personal-training"
+      ],
+      "community": "fitness",
+      "summary": "Michael Hinson focuses on how clients control movement through a joint’s range of motion. As head coach, he also reviews client programs with his co-founder.",
+      "sourceUrl": "https://www.foreveraesthetic.com/pages/about-us/",
+      "publisher": "Forever Aesthetic",
+      "checkedOn": "2026-12-23",
+      "name": "Michael Hinson",
+      "role": "trainer",
+      "professionalTitle": "Personal trainer",
+      "location": "1200 Aerowood Drive, Unit 31, Mississauga, ON",
+      "organization": "Forever Aesthetic",
+      "specialty": "Mobility and joint control",
+      "evidence": "The studio’s coaching roster identifies Michael Hinson as a personal trainer and head coach with a focus on mobility and joint control.",
+      "businessProfileUrl": "https://www.foreveraesthetic.com/pages/about-us/",
+      "supportingSources": [
+        {
+          "publisher": "Forever Aesthetic",
+          "sourceUrl": "https://www.foreveraesthetic.com/pages/get-in-touch-with-fa/",
+          "evidence": "The studio gives Unit 31 as the location for in-person sessions."
+        },
+        {
+          "publisher": "Forever Aesthetic",
+          "sourceUrl": "https://www.foreveraesthetic.com/pages/forever-aesthetic-company/",
+          "evidence": "The studio’s history names both founders and describes its personal training and fitness test programs."
+        },
+        {
+          "publisher": "Better Business Bureau",
+          "sourceUrl": "https://www.bbb.org/ca/on/mississauga/profile/fitness-center/forever-aesthetic-co-training-and-apparel-ltd-0107-1385055",
+          "evidence": "The business directory lists Forever Aesthetic in Unit 31 at 1200 Aerowood Drive."
+        }
+      ],
+      "proximity": {
+        "distanceBand": "5–10 km",
+        "within10Km": true,
+        "method": "Haversine distance from an approximate MapLiv point for the search area to the mapped venue. Straight-line distances are grouped for privacy.",
+        "venuePoint": {
+          "latitude": 43.63799,
+          "longitude": -79.63904
+        },
+        "mapSourceUrl": "https://mapcarta.com/N11420843895"
+      },
+      "proximityEvidence": "The distance uses a Mapcarta point for Unit 39 in the same complex at 1200 Aerowood Drive. The studio specifies Unit 31."
+    }
+  ],
+  "gaps": [
+    "Coverage is limited to public, in-person services in Mississauga. Online-only listings, residential addresses and unresolved workplace conflicts were excluded.",
+    "Most profiles are undated. The check date records a review of public pages. Current availability, individual credentials and suitability were not assessed.",
+    "Distances are approximate and do not measure travel routes. The points for 3025 Hurontario Street, 3611 Mavis Road and 1200 Aerowood Drive come from other units at the same civic addresses.",
+    "Some people share a team page. Use the person’s name to locate the profile. For several listings, outside sources corroborate the venue only.",
+    "The site’s current service filters have no separate categories for massage or athletic therapy. Those two listings retain their specific disciplines for publication review."
+  ]
+}
